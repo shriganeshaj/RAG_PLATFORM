@@ -1,0 +1,137 @@
+# Infrastructure only. The API, workers, UI and CLI run natively on the host
+# (venv, no containers) and connect to Redis on localhost.
+#
+#   docker compose up -d
+#   docker compose ps                 # STATUS should say "healthy"
+#   docker exec rag-redis redis-cli ping            # -> PONG
+#   docker exec rag-redis redis-cli config get maxmemory-policy
+#
+# Then set REDIS_URL=redis://127.0.0.1:6380/0 in backend/.env.
+#
+# Port 6380 on purpose: 6379 is commonly taken by a local Redis/Memurai service.
+# Override with REDIS_PORT=... if you want something else.
+#
+# What Redis holds here (and what it must never hold):
+#   holds : LLM response cache (all keys have a TTL), rate-limit buckets (TTL),
+#           the RAG cache tier - query embeddings, retrieval rankings (chunk IDs
+#           and scores only) and rerank orders (all with a TTL; see
+#           backend/app/core/cache_service.py) - and its short single-flight
+#           leases (PX), stop flags and active-job progress (NO TTL while the job
+#           runs).
+#   never : users, documents, chunks, finished summaries, telemetry, traces,
+#           cache invalidation epochs - those stay in the durable store (the
+#           epochs are in the metadata DB, bumped in the same transaction as the
+#           change). Redis may lose anything it holds and the platform must keep
+#           working; that is a tested property. The one exception to "no
+#           content" is the OPTIONAL answer cache (ANSWER_CACHE_ENABLED, off by
+#           default), which stores answer text: secure Redis accordingly.
+#   sizing: a cached embedding is ~5.5 KB, a retrieval ranking ~1-3 KB, a rerank
+#           order ~1 KB. 256 MB holds on the order of 10^4-10^5 entries; raise
+#           REDIS_MAXMEMORY if the hit rate drops while evicted_keys climbs
+#           (GET /api/diagnostics shows both).
+#
+# maxmemory-policy volatile-lru evicts ONLY keys that have a TTL, least recently
+# used first. Cache keys carry TTLs, so they are the only things evicted under
+# memory pressure. Control keys carry none, so a stop request or a running job's
+# progress can never be evicted. They get a short TTL once the job finishes.
+# appendonly keeps control keys across a Redis restart.
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: rag-redis
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --maxmemory
+      - ${REDIS_MAXMEMORY:-256mb}
+      - --maxmemory-policy
+      - volatile-lru
+      - --appendonly
+      - "yes"
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6380}:6379"
+    volumes:
+      - rag-redis-data:/data
+    networks: [rag]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+
+  # --- The application stack (profile "app") -----------------------------------
+  # Not started by a plain `docker compose up -d`, which still brings up only Redis
+  # (the default workflow: infrastructure in Docker, app on the host). To run the
+  # whole thing in containers behind the nginx edge:
+  #
+  #   docker compose --profile app up -d --build
+  #
+  # See deploy/README.md for the required settings (the API refuses to start in
+  # production without a JWT secret) and for TLS certificates.
+  api:
+    profiles: ["app"]
+    build:
+      context: ./backend
+    container_name: rag-api
+    restart: unless-stopped
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      # Inside the compose network Redis is "redis:6379", not the host port.
+      REDIS_URL: redis://redis:6379/0
+      # The API is not published; only the nginx edge on this private network can
+      # reach it. So private-range peers are trusted proxies, and the real client
+      # address is read from X-Forwarded-For (core/hardening.client_ip). Narrow this
+      # if other containers share the network.
+      TRUSTED_PROXIES: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+      APP_ENV: ${APP_ENV:-production}
+    volumes:
+      - rag-data:/app/data
+    # Enforced by the container, not by application code: even if every application-level check
+    # failed, the code and prompt templates cannot be modified and nothing can gain privileges.
+    # The ONLY writable places are the data volume above and the tmpfs mounts below.
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /home/app/.cache
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks: [rag]
+    # Not published: only the edge below can reach the API.
+    expose: ["8010"]
+
+  web:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+      args:
+        # NGINX_CONF=deploy/nginx.dev.conf for a local trial without TLS.
+        NGINX_CONF: ${NGINX_CONF:-deploy/nginx.conf}
+    container_name: rag-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_HTTP_PORT:-8080}:80"
+      - "${WEB_HTTPS_PORT:-8443}:443"
+    volumes:
+      # fullchain.pem and privkey.pem (see deploy/README.md). Unused by nginx.dev.conf.
+      - ./deploy/certs:/etc/nginx/certs:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [rag]
+
+networks:
+  # A plain bridge with an automatic subnet. Pinning one would make the default
+  # `docker compose up -d` (Redis only) fail on any machine where it is taken.
+  rag: {}
+
+volumes:
+  rag-redis-data:
+  rag-data:

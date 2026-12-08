@@ -1,0 +1,13 @@
+# Build context for deploy/Dockerfile.web (the repository root). The frontend build
+# needs frontend/ and deploy/ only; everything else (and above all backend/data,
+# which holds uploaded documents and databases) stays out of the context.
+backend/
+docs/
+.git/
+.github/
+**/node_modules/
+**/__pycache__/
+**/*.zip
+**/.env
+**/.env.*
+frontend/dist/
