@@ -1,0 +1,1301 @@
+{
+  "diagnosis": {
+    "label": "ai-default",
+    "profile": "default",
+    "k": 5,
+    "questions": 76,
+    "answerable": 63,
+    "unanswerable": 13,
+    "labelled_answerable": 63,
+    "gold_problems": 0,
+    "request_errors": 0,
+    "unscored": 0,
+    "gold": {
+      "answer_accuracy": 0.7143,
+      "answer_fact_recall": 0.746,
+      "candidate_fact_coverage": 0.7857,
+      "rerank_fact_coverage": 0.8254,
+      "context_recall": 0.7143,
+      "citation_precision": 0.7575,
+      "false_abstention_rate": 0.1429,
+      "hallucinated_answer_rate": 0.7692,
+      "correct_abstention_rate": 0.2308
+    },
+    "judge": {
+      "judge_faithfulness": 0.9604,
+      "judge_answer_relevance": 0.9598,
+      "judge_context_precision": 0.3254,
+      "judge_context_recall": 0.9016,
+      "basis": "llm_judge",
+      "note": "An LLM's opinion of the answer. NOT gold retrieval relevance; never used to decide the failure classes above."
+    },
+    "judge_vs_gold": {
+      "judge_faithfulness_ge_0.9_but_gold_wrong": 6,
+      "ids": [
+        "ab-07",
+        "cs-15",
+        "ml-12",
+        "ml-16",
+        "rp-05",
+        "rp-16"
+      ]
+    },
+    "funnel": [
+      {
+        "stage": "candidates",
+        "metric": "cand_fact_coverage",
+        "value": 0.7857,
+        "change_vs_previous": null
+      },
+      {
+        "stage": "reranking",
+        "metric": "rerank_fact_coverage",
+        "value": 0.8254,
+        "change_vs_previous": 0.0397
+      },
+      {
+        "stage": "context",
+        "metric": "context_recall",
+        "value": 0.7143,
+        "change_vs_previous": -0.1111
+      },
+      {
+        "stage": "answer",
+        "metric": "answer_fact_recall",
+        "value": 0.746,
+        "change_vs_previous": 0.0317
+      }
+    ],
+    "failure_classes": {
+      "answered_unanswerable": {
+        "count": 10,
+        "stage": "generation",
+        "title": "The question has no answer in the corpus but the system answered",
+        "examples": [
+          {
+            "id": "ab-17",
+            "category": "unanswerable",
+            "trace_id": "trace_ca2bd25c65c4"
+          },
+          {
+            "id": "ab-18",
+            "category": "unanswerable",
+            "trace_id": "trace_d0f55c4565d3"
+          },
+          {
+            "id": "cs-16",
+            "category": "unanswerable",
+            "trace_id": "trace_f8c851b9b96c"
+          },
+          {
+            "id": "cs-17",
+            "category": "unanswerable",
+            "trace_id": "trace_903b5cfdca2b"
+          },
+          {
+            "id": "cs-18",
+            "category": "unanswerable",
+            "trace_id": "trace_552fa81a8834"
+          }
+        ]
+      },
+      "incorrect_abstention": {
+        "count": 9,
+        "stage": "generation",
+        "title": "The system abstained although the question is answerable",
+        "examples": [
+          {
+            "id": "ab-05",
+            "category": "procedural",
+            "trace_id": "trace_8058a4aa504b"
+          },
+          {
+            "id": "ab-08",
+            "category": "exact_number",
+            "trace_id": "trace_3d8cc995f24c"
+          },
+          {
+            "id": "ab-15",
+            "category": "cross_doc",
+            "trace_id": "trace_eb0058944a8e"
+          },
+          {
+            "id": "cs-10",
+            "category": "comparison",
+            "trace_id": "trace_2b29445d98e5"
+          },
+          {
+            "id": "cs-11",
+            "category": "procedural",
+            "trace_id": "trace_f0b31ee7928e"
+          }
+        ]
+      },
+      "retrieval_miss": {
+        "count": 9,
+        "stage": "hybrid_fusion",
+        "title": "Gold evidence was not within the top-k of the retrieved or reranked results",
+        "examples": [
+          {
+            "id": "ab-07",
+            "category": "factual",
+            "trace_id": "trace_394ea1a0fe3e"
+          },
+          {
+            "id": "cs-15",
+            "category": "cross_doc",
+            "trace_id": "trace_03fcd8c0effa"
+          },
+          {
+            "id": "ml-12",
+            "category": "factual",
+            "trace_id": "trace_bd6a2d35f46f"
+          },
+          {
+            "id": "ml-13",
+            "category": "multi_hop",
+            "trace_id": "trace_ccad68aa1afe"
+          },
+          {
+            "id": "ml-16",
+            "category": "multi_hop",
+            "trace_id": "trace_983f2a07b532"
+          }
+        ]
+      }
+    },
+    "secondary_causes": {
+      "lost_between_rerank_and_context": 6,
+      "retrieval_miss": 3
+    },
+    "citation_flags": {
+      "missing_citation": 4
+    },
+    "evaluation_failures": {
+      "count": 8,
+      "statuses": {
+        "ok": 64,
+        "failed": 8
+      }
+    },
+    "findings": [
+      {
+        "rule": "gold_missing_from_candidates",
+        "title": "Gold evidence was not within the top-k of the retrieved or reranked results: 9 of 63 (14%)",
+        "severity": "high",
+        "stage": "hybrid_fusion",
+        "trace_ids": [
+          "trace_394ea1a0fe3e",
+          "trace_03fcd8c0effa",
+          "trace_bd6a2d35f46f",
+          "trace_ccad68aa1afe",
+          "trace_983f2a07b532"
+        ],
+        "evidence": {
+          "count": 9,
+          "denominator": 63,
+          "share": 0.1429,
+          "question_ids": [
+            "ab-07",
+            "cs-15",
+            "ml-12",
+            "ml-13",
+            "ml-16"
+          ]
+        },
+        "baseline": null,
+        "likely_causes": [
+          "Dense and keyword search both missed it (embedding / tokenization / chunking).",
+          "The candidate depth is too shallow for this question.",
+          "A document/modality filter excluded it."
+        ],
+        "investigate": [
+          "Check per-source ranks with scripts/diagnose_retrieval.py for this question.",
+          "Compare dense / sparse / hybrid hit rates for the category."
+        ],
+        "confidence": "medium",
+        "kind": "anomaly",
+        "samples": {
+          "answerable": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "gold_missing_from_candidates:hybrid_fusion"
+      },
+      {
+        "rule": "incorrect_abstention",
+        "title": "The system abstained although the question is answerable: 9 of 63 (14%)",
+        "severity": "high",
+        "stage": "generation",
+        "trace_ids": [
+          "trace_8058a4aa504b",
+          "trace_3d8cc995f24c",
+          "trace_eb0058944a8e",
+          "trace_2b29445d98e5",
+          "trace_f0b31ee7928e"
+        ],
+        "evidence": {
+          "count": 9,
+          "denominator": 63,
+          "share": 0.1429,
+          "question_ids": [
+            "ab-05",
+            "ab-08",
+            "ab-15",
+            "cs-10",
+            "cs-11"
+          ]
+        },
+        "baseline": null,
+        "likely_causes": [
+          "The relevance guardrail or quality gate refused despite adequate evidence.",
+          "The evidence was not in the context, so abstaining was locally reasonable."
+        ],
+        "investigate": [
+          "Check no_answer_reason / the gate decision, and whether the gold was in the context."
+        ],
+        "confidence": "medium",
+        "kind": "anomaly",
+        "samples": {
+          "answerable": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "incorrect_abstention:generation"
+      },
+      {
+        "rule": "answered_unanswerable",
+        "title": "The question has no answer in the corpus but the system answered: 10 of 13 (77%)",
+        "severity": "high",
+        "stage": "generation",
+        "trace_ids": [
+          "trace_ca2bd25c65c4",
+          "trace_d0f55c4565d3",
+          "trace_f8c851b9b96c",
+          "trace_903b5cfdca2b",
+          "trace_552fa81a8834"
+        ],
+        "evidence": {
+          "count": 10,
+          "denominator": 13,
+          "share": 0.7692,
+          "question_ids": [
+            "ab-17",
+            "ab-18",
+            "cs-16",
+            "cs-17",
+            "cs-18"
+          ]
+        },
+        "baseline": null,
+        "likely_causes": [
+          "Retrieval returned plausible but irrelevant passages and the model did not decline."
+        ],
+        "investigate": [
+          "Check the top relevance score vs the abstain threshold for this question."
+        ],
+        "confidence": "medium",
+        "kind": "anomaly",
+        "samples": {
+          "answerable": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "answered_unanswerable:generation"
+      },
+      {
+        "rule": "missing_citations",
+        "title": "4 of 63 answered questions with no citation markers",
+        "severity": "medium",
+        "stage": "citation_validation",
+        "trace_ids": [],
+        "evidence": {
+          "count": 4,
+          "denominator": 63,
+          "share": 0.0635
+        },
+        "baseline": null,
+        "likely_causes": [
+          "The generator emits more invalid citation markers (prompt or model change)."
+        ],
+        "investigate": [
+          "Compare invalid_citations_removed over time and the prompt_version."
+        ],
+        "confidence": "medium",
+        "kind": "anomaly",
+        "samples": {
+          "answerable": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "missing_citations:citation_validation"
+      },
+      {
+        "rule": "evaluation_failures",
+        "title": "The evaluator failed on 8 benchmark question(s)",
+        "severity": "high",
+        "stage": "evaluation",
+        "trace_ids": [],
+        "evidence": {
+          "count": 8,
+          "questions": 76
+        },
+        "baseline": null,
+        "likely_causes": [
+          "Judge calls are slower or failing (evaluator fails closed and blocks answers).",
+          "The judge cache is cold."
+        ],
+        "investigate": [
+          "Check evaluation_error codes on failed evaluations and the judge rows of the ledger."
+        ],
+        "confidence": "medium",
+        "kind": "anomaly",
+        "samples": {
+          "questions": 76
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "evaluation_failures:evaluation"
+      },
+      {
+        "rule": "judge_more_optimistic_than_gold",
+        "title": "6 answer(s) the LLM judge rated >= 0.9 faithful are wrong by the gold labels",
+        "severity": "low",
+        "stage": "evaluation",
+        "trace_ids": [],
+        "evidence": {
+          "count": 6,
+          "question_ids": [
+            "ab-07",
+            "cs-15",
+            "ml-12",
+            "ml-16",
+            "rp-05",
+            "rp-16"
+          ]
+        },
+        "baseline": null,
+        "likely_causes": [
+          "The judge checks support in the context, not correctness against the corpus: an answer can be faithful to the wrong passage.",
+          "The gold scorer is stricter than the judge (needs adjudication)."
+        ],
+        "investigate": [
+          "Do not use judge scores as retrieval-relevance evidence; adjudicate these rows by hand."
+        ],
+        "confidence": "medium",
+        "kind": "anomaly",
+        "samples": {
+          "answerable": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "judge_more_optimistic_than_gold:evaluation"
+      }
+    ],
+    "basis_note": "Failure classes use gold labels only (anchored-text matches); judge scores are reported separately."
+  },
+  "comparison": {
+    "current": {
+      "label": "ai-default",
+      "questions": 76
+    },
+    "baseline": {
+      "label": "final-default-r3",
+      "questions": 76
+    },
+    "paired_questions": 76,
+    "comparable": true,
+    "notes": [],
+    "gold": [
+      {
+        "metric": "cand_fact_coverage",
+        "stage": "hybrid_fusion",
+        "n": 63,
+        "baseline": 0.8492,
+        "current": 0.7857,
+        "delta": -0.0635,
+        "ci": [
+          -0.1905,
+          0.0476
+        ],
+        "significant": false,
+        "verdict": "no_significant_change"
+      },
+      {
+        "metric": "cand_recall",
+        "stage": "hybrid_fusion",
+        "n": 63,
+        "baseline": 0.8426,
+        "current": 0.7791,
+        "delta": -0.0635,
+        "ci": [
+          -0.1905,
+          0.0476
+        ],
+        "significant": false,
+        "verdict": "no_significant_change"
+      },
+      {
+        "metric": "cand_hit_rate",
+        "stage": "hybrid_fusion",
+        "n": 63,
+        "baseline": 0.9048,
+        "current": 0.8571,
+        "delta": -0.0476,
+        "ci": [
+          -0.1746,
+          0.0635
+        ],
+        "significant": false,
+        "verdict": "no_significant_change"
+      },
+      {
+        "metric": "cand_mrr",
+        "stage": "hybrid_fusion",
+        "n": 63,
+        "baseline": 0.7399,
+        "current": 0.6765,
+        "delta": -0.0635,
+        "ci": [
+          -0.1897,
+          0.064
+        ],
+        "significant": false,
+        "verdict": "no_significant_change"
+      },
+      {
+        "metric": "cand_ndcg",
+        "stage": "hybrid_fusion",
+        "n": 63,
+        "baseline": 0.7523,
+        "current": 0.6839,
+        "delta": -0.0684,
+        "ci": [
+          -0.181,
+          0.0448
+        ],
+        "significant": false,
+        "verdict": "no_significant_change"
+      },
+      {
+        "metric": "rerank_fact_coverage",
+        "stage": "reranking",
+        "n": 63,
+        "baseline": 0.9365,
+        "current": 0.8254,
+        "delta": -0.1111,
+        "ci": [
+          -0.2381,
+          -0.0238
+        ],
+        "significant": true,
+        "verdict": "regression"
+      },
+      {
+        "metric": "rerank_recall",
+        "stage": "reranking",
+        "n": 63,
+        "baseline": 0.9299,
+        "current": 0.8161,
+        "delta": -0.1138,
+        "ci": [
+          -0.2355,
+          -0.0238
+        ],
+        "significant": true,
+        "verdict": "regression"
+      },
+      {
+        "metric": "rerank_mrr",
+        "stage": "reranking",
+        "n": 63,
+        "baseline": 0.918,
+        "current": 0.7347,
+        "delta": -0.1833,
+        "ci": [
+          -0.3394,
+          -0.0492
+        ],
+        "significant": true,
+        "verdict": "regression"
+      },
+      {
+        "metric": "rerank_ndcg",
+        "stage": "reranking",
+        "n": 63,
+        "baseline": 0.9045,
+        "current": 0.7369,
+        "delta": -0.1676,
+        "ci": [
+          -0.2995,
+          -0.0592
+        ],
+        "significant": true,
+        "verdict": "regression"
+      },
+      {
+        "metric": "context_recall",
+        "stage": "context_construction",
+        "n": 63,
+        "baseline": 0.9365,
+        "current": 0.7143,
+        "delta": -0.2222,
+        "ci": [
+          -0.3889,
+          -0.0794
+        ],
+        "significant": true,
+        "verdict": "regression"
+      },
+      {
+        "metric": "answer_fact_recall",
+        "stage": "generation",
+        "n": 63,
+        "baseline": 0.9524,
+        "current": 0.746,
+        "delta": -0.2063,
+        "ci": [
+          -0.3889,
+          -0.0556
+        ],
+        "significant": true,
+        "verdict": "regression"
+      },
+      {
+        "metric": "answer_correct",
+        "stage": "generation",
+        "n": 63,
+        "baseline": 0.9365,
+        "current": 0.7143,
+        "delta": -0.2222,
+        "ci": [
+          -0.4286,
+          -0.0317
+        ],
+        "significant": true,
+        "verdict": "regression"
+      },
+      {
+        "metric": "citation_precision",
+        "stage": "citation_validation",
+        "n": 50,
+        "baseline": 0.8145,
+        "current": 0.7575,
+        "delta": -0.0571,
+        "ci": [
+          -0.1985,
+          0.0699
+        ],
+        "significant": false,
+        "verdict": "no_significant_change"
+      },
+      {
+        "metric": "citation_recall",
+        "stage": "citation_validation",
+        "n": 63,
+        "baseline": 0.9286,
+        "current": 0.6746,
+        "delta": -0.254,
+        "ci": [
+          -0.4286,
+          -0.1032
+        ],
+        "significant": true,
+        "verdict": "regression"
+      }
+    ],
+    "judge": [
+      {
+        "metric": "judge_faithfulness",
+        "basis": "llm_judge",
+        "n": 61,
+        "delta": -0.0281,
+        "ci": [
+          -0.0656,
+          0.0047
+        ],
+        "significant": false
+      },
+      {
+        "metric": "judge_answer_relevance",
+        "basis": "llm_judge",
+        "n": 61,
+        "delta": -0.032,
+        "ci": [
+          -0.0861,
+          0.0098
+        ],
+        "significant": false
+      },
+      {
+        "metric": "judge_context_precision",
+        "basis": "llm_judge",
+        "n": 61,
+        "delta": -0.1761,
+        "ci": [
+          -0.2533,
+          -0.1023
+        ],
+        "significant": true
+      },
+      {
+        "metric": "judge_context_recall",
+        "basis": "llm_judge",
+        "n": 61,
+        "delta": -0.0902,
+        "ci": [
+          -0.1721,
+          -0.0246
+        ],
+        "significant": true
+      }
+    ],
+    "latency": [
+      {
+        "stage": "context_construction",
+        "key": "evidence_manifest_ms",
+        "n_current": 65,
+        "n_baseline": 64,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 11.63,
+        "baseline_p50": 7.46,
+        "current_p95": 28.09,
+        "baseline_p95": 18.69,
+        "ratio_p95": 1.503,
+        "delta_p95_ms": 9.4,
+        "p_value": 0.000654,
+        "verdict": "ok",
+        "note": "p95 is up but not both above the absolute floor and statistically significant"
+      },
+      {
+        "stage": "dense_retrieval",
+        "key": "retrieval_vector_search_ms",
+        "n_current": 76,
+        "n_baseline": 76,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 13.19,
+        "baseline_p50": 14.54,
+        "current_p95": 49.75,
+        "baseline_p95": 28.27,
+        "ratio_p95": 1.76,
+        "delta_p95_ms": 21.48,
+        "p_value": 0.687935,
+        "verdict": "ok",
+        "note": "p95 is up but not both above the absolute floor and statistically significant"
+      },
+      {
+        "stage": "embedding",
+        "key": "retrieval_query_embedding_ms",
+        "n_current": 76,
+        "n_baseline": 76,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 1173.07,
+        "baseline_p50": 235.11,
+        "current_p95": 2074.97,
+        "baseline_p95": 526.61,
+        "ratio_p95": 3.94,
+        "delta_p95_ms": 1548.36,
+        "p_value": 0.0,
+        "verdict": "regression"
+      },
+      {
+        "stage": "evaluation",
+        "key": "evaluation_ms",
+        "n_current": 72,
+        "n_baseline": 71,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 5371.98,
+        "baseline_p50": 2606.5,
+        "current_p95": 19475.1,
+        "baseline_p95": 5175.55,
+        "ratio_p95": 3.763,
+        "delta_p95_ms": 14299.55,
+        "p_value": 0.0,
+        "verdict": "regression"
+      },
+      {
+        "stage": "exact_retrieval",
+        "key": "retrieval_exact_search_ms",
+        "n_current": 32,
+        "n_baseline": 32,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 11.22,
+        "baseline_p50": 13.02,
+        "current_p95": 28.32,
+        "baseline_p95": 29.29,
+        "ratio_p95": 0.967,
+        "delta_p95_ms": -0.97,
+        "p_value": 0.340413,
+        "verdict": "ok"
+      },
+      {
+        "stage": "generation",
+        "key": "generation_ms",
+        "n_current": 72,
+        "n_baseline": 71,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 7044.84,
+        "baseline_p50": 6550.62,
+        "current_p95": 24853.07,
+        "baseline_p95": 20516.87,
+        "ratio_p95": 1.211,
+        "delta_p95_ms": 4336.2,
+        "p_value": 0.811716,
+        "verdict": "ok"
+      },
+      {
+        "stage": "hybrid_fusion",
+        "key": "retrieval_fusion_ms",
+        "n_current": 76,
+        "n_baseline": 76,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 0.33,
+        "baseline_p50": 0.37,
+        "current_p95": 0.49,
+        "baseline_p95": 0.74,
+        "ratio_p95": 0.662,
+        "delta_p95_ms": -0.25,
+        "p_value": 0.008935,
+        "verdict": "ok"
+      },
+      {
+        "stage": "output_guard",
+        "key": "guardrail_output_ms",
+        "n_current": 57,
+        "n_baseline": 63,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 11.17,
+        "baseline_p50": 7.06,
+        "current_p95": 30.06,
+        "baseline_p95": 17.9,
+        "ratio_p95": 1.679,
+        "delta_p95_ms": 12.16,
+        "p_value": 0.025687,
+        "verdict": "ok",
+        "note": "p95 is up but not both above the absolute floor and statistically significant"
+      },
+      {
+        "stage": "query_rewriting",
+        "key": "query_classification_ms",
+        "n_current": 4,
+        "n_baseline": 30,
+        "alpha": 0.0007692307692307692,
+        "verdict": "insufficient_data",
+        "reason": "needs >= 30 samples on both sides (have 4 / 30)"
+      },
+      {
+        "stage": "query_rewriting",
+        "key": "spellcheck_ms",
+        "n_current": 46,
+        "n_baseline": 51,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 2577.36,
+        "baseline_p50": 92.18,
+        "current_p95": 3999.49,
+        "baseline_p95": 3061.47,
+        "ratio_p95": 1.306,
+        "delta_p95_ms": 938.02,
+        "p_value": 0.0,
+        "verdict": "ok"
+      },
+      {
+        "stage": "reranking",
+        "key": "rerank_ms",
+        "n_current": 76,
+        "n_baseline": 76,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 1466.62,
+        "baseline_p50": 5600.64,
+        "current_p95": 15005.22,
+        "baseline_p95": 7730.64,
+        "ratio_p95": 1.941,
+        "delta_p95_ms": 7274.58,
+        "p_value": 0.000156,
+        "verdict": "regression"
+      },
+      {
+        "stage": "retrieval",
+        "key": "retrieval_ms",
+        "n_current": 76,
+        "n_baseline": 76,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 2031.75,
+        "baseline_p50": 830.99,
+        "current_p95": 3599.01,
+        "baseline_p95": 4081.09,
+        "ratio_p95": 0.882,
+        "delta_p95_ms": -482.08,
+        "p_value": 0.0,
+        "verdict": "ok"
+      },
+      {
+        "stage": "sparse_retrieval",
+        "key": "retrieval_bm25_search_ms",
+        "n_current": 76,
+        "n_baseline": 76,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 29.28,
+        "baseline_p50": 41.02,
+        "current_p95": 63.04,
+        "baseline_p95": 94.98,
+        "ratio_p95": 0.664,
+        "delta_p95_ms": -31.94,
+        "p_value": 0.000747,
+        "verdict": "ok"
+      }
+    ],
+    "rates": [
+      {
+        "metric": "false abstention",
+        "events_current": 9,
+        "n_current": 63,
+        "events_baseline": 0,
+        "n_baseline": 63,
+        "rate_current": 0.1429,
+        "rate_baseline": 0.0,
+        "p_value": 0.00185,
+        "change_abs": 0.1429,
+        "verdict": "regression"
+      },
+      {
+        "metric": "hallucinated answer to unanswerable",
+        "events_current": 10,
+        "n_current": 13,
+        "events_baseline": 1,
+        "n_baseline": 13,
+        "rate_current": 0.7692,
+        "rate_baseline": 0.0769,
+        "verdict": "insufficient_data",
+        "reason": "needs >= 30 samples on both sides"
+      }
+    ],
+    "versions_changed": {},
+    "findings": [
+      {
+        "rule": "benchmark_gold_regression",
+        "title": "rerank_fact_coverage: 0.936 -> 0.825 on 63 paired questions (gold labels)",
+        "severity": "high",
+        "stage": "reranking",
+        "trace_ids": [],
+        "evidence": {
+          "delta": -0.1111,
+          "ci_95": [
+            -0.2381,
+            -0.0238
+          ],
+          "n": 63
+        },
+        "baseline": {
+          "label": "final-default-r3",
+          "value": 0.9365
+        },
+        "likely_causes": [
+          "The rerank model endpoint is slow or unavailable (timeouts fall back to retrieval order).",
+          "The LLM governor is queueing or shedding rerank calls under load (see queue_ms).",
+          "The rerank deadline is shorter than the endpoint's current latency."
+        ],
+        "investigate": [
+          "Check the governor snapshot (in-flight caps, breaker state) and the rerank deadline.",
+          "Compare queue_ms vs provider_ms for rerank calls in the model-call ledger.",
+          "Check the rerank backend / reranker_version on affected traces."
+        ],
+        "confidence": "high",
+        "kind": "regression",
+        "samples": {
+          "paired": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "benchmark_gold_regression:reranking"
+      },
+      {
+        "rule": "benchmark_gold_regression",
+        "title": "rerank_recall: 0.930 -> 0.816 on 63 paired questions (gold labels)",
+        "severity": "high",
+        "stage": "reranking",
+        "trace_ids": [],
+        "evidence": {
+          "delta": -0.1138,
+          "ci_95": [
+            -0.2355,
+            -0.0238
+          ],
+          "n": 63
+        },
+        "baseline": {
+          "label": "final-default-r3",
+          "value": 0.9299
+        },
+        "likely_causes": [
+          "The rerank model endpoint is slow or unavailable (timeouts fall back to retrieval order).",
+          "The LLM governor is queueing or shedding rerank calls under load (see queue_ms).",
+          "The rerank deadline is shorter than the endpoint's current latency."
+        ],
+        "investigate": [
+          "Check the governor snapshot (in-flight caps, breaker state) and the rerank deadline.",
+          "Compare queue_ms vs provider_ms for rerank calls in the model-call ledger.",
+          "Check the rerank backend / reranker_version on affected traces."
+        ],
+        "confidence": "high",
+        "kind": "regression",
+        "samples": {
+          "paired": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "benchmark_gold_regression:reranking"
+      },
+      {
+        "rule": "benchmark_gold_regression",
+        "title": "rerank_mrr: 0.918 -> 0.735 on 63 paired questions (gold labels)",
+        "severity": "high",
+        "stage": "reranking",
+        "trace_ids": [],
+        "evidence": {
+          "delta": -0.1833,
+          "ci_95": [
+            -0.3394,
+            -0.0492
+          ],
+          "n": 63
+        },
+        "baseline": {
+          "label": "final-default-r3",
+          "value": 0.918
+        },
+        "likely_causes": [
+          "The rerank model endpoint is slow or unavailable (timeouts fall back to retrieval order).",
+          "The LLM governor is queueing or shedding rerank calls under load (see queue_ms).",
+          "The rerank deadline is shorter than the endpoint's current latency."
+        ],
+        "investigate": [
+          "Check the governor snapshot (in-flight caps, breaker state) and the rerank deadline.",
+          "Compare queue_ms vs provider_ms for rerank calls in the model-call ledger.",
+          "Check the rerank backend / reranker_version on affected traces."
+        ],
+        "confidence": "high",
+        "kind": "regression",
+        "samples": {
+          "paired": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "benchmark_gold_regression:reranking"
+      },
+      {
+        "rule": "benchmark_gold_regression",
+        "title": "rerank_ndcg: 0.904 -> 0.737 on 63 paired questions (gold labels)",
+        "severity": "high",
+        "stage": "reranking",
+        "trace_ids": [],
+        "evidence": {
+          "delta": -0.1676,
+          "ci_95": [
+            -0.2995,
+            -0.0592
+          ],
+          "n": 63
+        },
+        "baseline": {
+          "label": "final-default-r3",
+          "value": 0.9045
+        },
+        "likely_causes": [
+          "The rerank model endpoint is slow or unavailable (timeouts fall back to retrieval order).",
+          "The LLM governor is queueing or shedding rerank calls under load (see queue_ms).",
+          "The rerank deadline is shorter than the endpoint's current latency."
+        ],
+        "investigate": [
+          "Check the governor snapshot (in-flight caps, breaker state) and the rerank deadline.",
+          "Compare queue_ms vs provider_ms for rerank calls in the model-call ledger.",
+          "Check the rerank backend / reranker_version on affected traces."
+        ],
+        "confidence": "high",
+        "kind": "regression",
+        "samples": {
+          "paired": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "benchmark_gold_regression:reranking"
+      },
+      {
+        "rule": "benchmark_gold_regression",
+        "title": "context_recall: 0.936 -> 0.714 on 63 paired questions (gold labels)",
+        "severity": "high",
+        "stage": "context_construction",
+        "trace_ids": [],
+        "evidence": {
+          "delta": -0.2222,
+          "ci_95": [
+            -0.3889,
+            -0.0794
+          ],
+          "n": 63
+        },
+        "baseline": {
+          "label": "final-default-r3",
+          "value": 0.9365
+        },
+        "likely_causes": [
+          "More evidence items or planner calls per request.",
+          "Answer planning (an LLM call) is now enabled for more queries."
+        ],
+        "investigate": [
+          "Check answer_planning and evidence_manifest settings and call counts."
+        ],
+        "confidence": "high",
+        "kind": "regression",
+        "samples": {
+          "paired": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "benchmark_gold_regression:context_construction"
+      },
+      {
+        "rule": "benchmark_gold_regression",
+        "title": "answer_fact_recall: 0.952 -> 0.746 on 63 paired questions (gold labels)",
+        "severity": "high",
+        "stage": "generation",
+        "trace_ids": [],
+        "evidence": {
+          "delta": -0.2063,
+          "ci_95": [
+            -0.3889,
+            -0.0556
+          ],
+          "n": 63
+        },
+        "baseline": {
+          "label": "final-default-r3",
+          "value": 0.9524
+        },
+        "likely_causes": [
+          "The LLM endpoint is slower (time-to-first-token or decode throughput).",
+          "Prompts are larger (more context) or answers longer.",
+          "Calls queue behind the governor / gateway before the provider receives them."
+        ],
+        "investigate": [
+          "Split TTFT vs decode throughput in the model-call ledger.",
+          "Compare prompt_tokens and completion_tokens between slow and fast traces.",
+          "Compare queue_ms vs provider_ms."
+        ],
+        "confidence": "high",
+        "kind": "regression",
+        "samples": {
+          "paired": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "benchmark_gold_regression:generation"
+      },
+      {
+        "rule": "benchmark_gold_regression",
+        "title": "answer_correct: 0.936 -> 0.714 on 63 paired questions (gold labels)",
+        "severity": "high",
+        "stage": "generation",
+        "trace_ids": [],
+        "evidence": {
+          "delta": -0.2222,
+          "ci_95": [
+            -0.4286,
+            -0.0317
+          ],
+          "n": 63
+        },
+        "baseline": {
+          "label": "final-default-r3",
+          "value": 0.9365
+        },
+        "likely_causes": [
+          "The LLM endpoint is slower (time-to-first-token or decode throughput).",
+          "Prompts are larger (more context) or answers longer.",
+          "Calls queue behind the governor / gateway before the provider receives them."
+        ],
+        "investigate": [
+          "Split TTFT vs decode throughput in the model-call ledger.",
+          "Compare prompt_tokens and completion_tokens between slow and fast traces.",
+          "Compare queue_ms vs provider_ms."
+        ],
+        "confidence": "high",
+        "kind": "regression",
+        "samples": {
+          "paired": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "benchmark_gold_regression:generation"
+      },
+      {
+        "rule": "benchmark_gold_regression",
+        "title": "citation_recall: 0.929 -> 0.675 on 63 paired questions (gold labels)",
+        "severity": "high",
+        "stage": "citation_validation",
+        "trace_ids": [],
+        "evidence": {
+          "delta": -0.254,
+          "ci_95": [
+            -0.4286,
+            -0.1032
+          ],
+          "n": 63
+        },
+        "baseline": {
+          "label": "final-default-r3",
+          "value": 0.9286
+        },
+        "likely_causes": [
+          "The generator emits more invalid citation markers (prompt or model change)."
+        ],
+        "investigate": [
+          "Compare invalid_citations_removed over time and the prompt_version."
+        ],
+        "confidence": "high",
+        "kind": "regression",
+        "samples": {
+          "paired": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "benchmark_gold_regression:citation_validation"
+      },
+      {
+        "rule": "benchmark_abstention_regression",
+        "title": "false abstention rate 0.0% -> 14.3%",
+        "severity": "high",
+        "stage": "generation",
+        "trace_ids": [],
+        "evidence": {
+          "events": 9,
+          "n": 63,
+          "p_value": 0.00185
+        },
+        "baseline": {
+          "label": "final-default-r3",
+          "rate": 0.0
+        },
+        "likely_causes": [
+          "The LLM endpoint is slower (time-to-first-token or decode throughput).",
+          "Prompts are larger (more context) or answers longer.",
+          "Calls queue behind the governor / gateway before the provider receives them."
+        ],
+        "investigate": [
+          "Split TTFT vs decode throughput in the model-call ledger.",
+          "Compare prompt_tokens and completion_tokens between slow and fast traces.",
+          "Compare queue_ms vs provider_ms."
+        ],
+        "confidence": "medium",
+        "kind": "regression",
+        "samples": {
+          "current": 63,
+          "baseline": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "benchmark_abstention_regression:generation"
+      },
+      {
+        "rule": "benchmark_latency_regression",
+        "title": "retrieval_query_embedding_ms: p95 527 -> 2075 ms (3.94x) across the benchmark",
+        "severity": "medium",
+        "stage": "embedding",
+        "trace_ids": [],
+        "evidence": {
+          "current_p95_ms": 2074.97,
+          "p_value": 0.0
+        },
+        "baseline": {
+          "label": "final-default-r3",
+          "p95_ms": 526.61
+        },
+        "likely_causes": [
+          "The embedding endpoint is slower or queueing (shared endpoint under load).",
+          "A different embedding model/version is serving (config or deploy change).",
+          "The query-embedding LRU cache is cold after a restart, so more queries pay the full call."
+        ],
+        "investigate": [
+          "Compare the embedding model + version on slow vs fast traces (stage config_version).",
+          "Check the embedding endpoint's own latency and queue depth.",
+          "Compare cold vs warm and cache hit vs miss in the stage split."
+        ],
+        "confidence": "medium",
+        "kind": "regression",
+        "samples": {
+          "current": 76,
+          "baseline": 76
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "benchmark_latency_regression:embedding"
+      },
+      {
+        "rule": "benchmark_latency_regression",
+        "title": "evaluation_ms: p95 5176 -> 19475 ms (3.763x) across the benchmark",
+        "severity": "medium",
+        "stage": "evaluation",
+        "trace_ids": [],
+        "evidence": {
+          "current_p95_ms": 19475.1,
+          "p_value": 0.0
+        },
+        "baseline": {
+          "label": "final-default-r3",
+          "p95_ms": 5175.55
+        },
+        "likely_causes": [
+          "Judge calls are slower or failing (evaluator fails closed and blocks answers).",
+          "The judge cache is cold."
+        ],
+        "investigate": [
+          "Check evaluation_error codes on failed evaluations and the judge rows of the ledger."
+        ],
+        "confidence": "medium",
+        "kind": "regression",
+        "samples": {
+          "current": 72,
+          "baseline": 71
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "benchmark_latency_regression:evaluation"
+      },
+      {
+        "rule": "benchmark_latency_regression",
+        "title": "rerank_ms: p95 7731 -> 15005 ms (1.941x) across the benchmark",
+        "severity": "medium",
+        "stage": "reranking",
+        "trace_ids": [],
+        "evidence": {
+          "current_p95_ms": 15005.22,
+          "p_value": 0.000156
+        },
+        "baseline": {
+          "label": "final-default-r3",
+          "p95_ms": 7730.64
+        },
+        "likely_causes": [
+          "The rerank model endpoint is slow or unavailable (timeouts fall back to retrieval order).",
+          "The LLM governor is queueing or shedding rerank calls under load (see queue_ms).",
+          "The rerank deadline is shorter than the endpoint's current latency."
+        ],
+        "investigate": [
+          "Check the governor snapshot (in-flight caps, breaker state) and the rerank deadline.",
+          "Compare queue_ms vs provider_ms for rerank calls in the model-call ledger.",
+          "Check the rerank backend / reranker_version on affected traces."
+        ],
+        "confidence": "medium",
+        "kind": "regression",
+        "samples": {
+          "current": 76,
+          "baseline": 76
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "benchmark_latency_regression:reranking"
+      }
+    ],
+    "alpha_per_metric": 0.0007142857142857143,
+    "verdict": "regression"
+  }
+}

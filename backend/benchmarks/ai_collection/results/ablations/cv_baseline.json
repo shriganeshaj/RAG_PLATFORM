@@ -1,0 +1,57 @@
+{
+ "summary": {
+  "mrr@10": {
+   "mean_delta": 0.1004,
+   "ci95": [
+    0.0305,
+    0.175
+   ],
+   "wins": 20,
+   "losses": 9,
+   "ties": 34,
+   "sign_test_p": 0.0614,
+   "credible": false
+  },
+  "hit@5": {
+   "mean_delta": 0.0484,
+   "ci95": [
+    0.0008,
+    0.1119
+   ],
+   "wins": 4,
+   "losses": 0,
+   "ties": 59,
+   "sign_test_p": 0.125,
+   "credible": false
+  },
+  "ndcg@10": {
+   "mean_delta": 0.0798,
+   "ci95": [
+    0.0321,
+    0.1302
+   ],
+   "wins": 23,
+   "losses": 9,
+   "ties": 31,
+   "sign_test_p": 0.0201,
+   "credible": true
+  },
+  "fact_cov@5": {
+   "mean_delta": 0.0405,
+   "ci95": [
+    0.0079,
+    0.0873
+   ],
+   "wins": 5,
+   "losses": 0,
+   "ties": 58,
+   "sign_test_p": 0.0625,
+   "credible": false
+  }
+ },
+ "picks": {
+  "weighted 0.3/0.7": 79,
+  "weighted 0.4/0.6": 19,
+  "weighted 0.1/0.9": 2
+ }
+}

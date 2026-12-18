@@ -1,0 +1,37 @@
+
+== D. oversized request bodies ==
+PASS declared 50 GB anonymous upload: 413 immediately (not 401, nothing read)
+PASS chunked 40 MB anonymous upload (limit 5): refused 413, cut off mid-stream
+PASS 2 MB JSON body (limit 1 MB): 413
+PASS a normal small upload is not blocked
+PASS a 6 MB file (limit 5 MB) is refused 413
+PASS a file just UNDER the limit is accepted
+PASS a disallowed file type is refused 415
+PASS bulk of 4x3 MB (12 MB, bulk limit 8 MB): 413 and nothing saved
+
+== E. per-user quotas across two worker processes ==
+PASS WITHOUT Redis, two workers admit 10 (twice the limit): the old behaviour, now documented as single-worker only
+PASS WITH Redis, two workers together admit exactly the limit (5)
+PASS ...and the rest get 429
+
+== F. a hard kill mid-ingestion does not leave the document 'processing' forever ==
+PASS recovery: upload accepted
+PASS recovery: the document is mid-ingestion when the process is killed
+PASS recovery: after the restart the document is 'failed' with a reason, not stuck 'processing' (with Redis still holding the old running job record)
+
+== G. production mode ==
+PASS production + weak JWT secret + open registration: the server REFUSES TO START
+PASS ...and says why
+PASS production: /docs is not served
+PASS production: /redoc is not served
+PASS production: /openapi.json is not served
+PASS production: anonymous is refused
+PASS production: security headers are present
+PASS production: HSTS is sent over HTTPS
+PASS production: a malformed request does not leak a traceback or file paths
+PASS a non-ASCII X-Admin-Token is a clean refusal, not a 500
+PASS production: session cookies are Secure + HttpOnly + SameSite
+PASS the server log contains neither the JWT secret nor the admin password
+work directory kept: C:\Users\SHRIGA~1\AppData\Local\Temp\prodcheck_y0qduaoi
+
+26/26 checks passed

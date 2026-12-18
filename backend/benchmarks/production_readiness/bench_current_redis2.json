@@ -1,0 +1,37 @@
+{
+  "label": "current_redis2",
+  "results": {
+    "GET /healthz": {
+      "n": 800,
+      "errors": 0,
+      "p50_ms": 35.27,
+      "p95_ms": 50.69,
+      "p99_ms": 61.86,
+      "rps": 219.1
+    },
+    "GET /api/auth/me": {
+      "n": 800,
+      "errors": 0,
+      "p50_ms": 90.39,
+      "p95_ms": 119.47,
+      "p99_ms": 173.97,
+      "rps": 85.3
+    },
+    "GET /api/collections": {
+      "n": 800,
+      "errors": 0,
+      "p50_ms": 181.31,
+      "p95_ms": 303.32,
+      "p99_ms": 606.2,
+      "rps": 39.9
+    },
+    "POST /api/auth/login": {
+      "n": 80,
+      "errors": 0,
+      "p50_ms": 528.16,
+      "p95_ms": 807.71,
+      "p99_ms": 923.83,
+      "rps": 13.2
+    }
+  }
+}

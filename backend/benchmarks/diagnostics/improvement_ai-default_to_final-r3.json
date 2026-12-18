@@ -1,0 +1,703 @@
+{
+  "diagnosis": {
+    "label": "final-default-r3",
+    "profile": "default",
+    "k": 5,
+    "questions": 76,
+    "answerable": 63,
+    "unanswerable": 13,
+    "labelled_answerable": 63,
+    "gold_problems": 0,
+    "request_errors": 0,
+    "unscored": 0,
+    "gold": {
+      "answer_accuracy": 0.9365,
+      "answer_fact_recall": 0.9524,
+      "candidate_fact_coverage": 0.8492,
+      "rerank_fact_coverage": 0.9365,
+      "context_recall": 0.9365,
+      "citation_precision": 0.7766,
+      "false_abstention_rate": 0.0,
+      "hallucinated_answer_rate": 0.0769,
+      "correct_abstention_rate": 0.9231
+    },
+    "judge": {
+      "judge_faithfulness": 0.9889,
+      "judge_answer_relevance": 0.9921,
+      "judge_context_precision": 0.4973,
+      "judge_context_recall": 0.9921,
+      "basis": "llm_judge",
+      "note": "An LLM's opinion of the answer. NOT gold retrieval relevance; never used to decide the failure classes above."
+    },
+    "judge_vs_gold": {
+      "judge_faithfulness_ge_0.9_but_gold_wrong": 3,
+      "ids": [
+        "ml-12",
+        "rp-13",
+        "rp-17"
+      ]
+    },
+    "funnel": [
+      {
+        "stage": "candidates",
+        "metric": "cand_fact_coverage",
+        "value": 0.8492,
+        "change_vs_previous": null
+      },
+      {
+        "stage": "reranking",
+        "metric": "rerank_fact_coverage",
+        "value": 0.9365,
+        "change_vs_previous": 0.0873
+      },
+      {
+        "stage": "context",
+        "metric": "context_recall",
+        "value": 0.9365,
+        "change_vs_previous": 0.0
+      },
+      {
+        "stage": "answer",
+        "metric": "answer_fact_recall",
+        "value": 0.9524,
+        "change_vs_previous": 0.0159
+      }
+    ],
+    "failure_classes": {
+      "retrieval_miss": {
+        "count": 4,
+        "stage": "hybrid_fusion",
+        "title": "Gold evidence was not within the top-k of the retrieved or reranked results",
+        "examples": [
+          {
+            "id": "cs-14",
+            "category": "cross_doc",
+            "trace_id": "trace_1697c2ec8e10"
+          },
+          {
+            "id": "ml-12",
+            "category": "factual",
+            "trace_id": "trace_a0cc75f5ba0d"
+          },
+          {
+            "id": "rp-13",
+            "category": "factual",
+            "trace_id": "trace_34a3b4cdafba"
+          },
+          {
+            "id": "rp-17",
+            "category": "cross_doc",
+            "trace_id": "trace_030feb494a77"
+          }
+        ]
+      },
+      "answered_unanswerable": {
+        "count": 1,
+        "stage": "generation",
+        "title": "The question has no answer in the corpus but the system answered",
+        "examples": [
+          {
+            "id": "rp-19",
+            "category": "unanswerable",
+            "trace_id": "trace_950b455b8632"
+          }
+        ]
+      }
+    },
+    "secondary_causes": {},
+    "citation_flags": {},
+    "evaluation_failures": {
+      "count": 0,
+      "statuses": {
+        "ok": 71
+      }
+    },
+    "findings": [
+      {
+        "rule": "gold_missing_from_candidates",
+        "title": "Gold evidence was not within the top-k of the retrieved or reranked results: 4 of 63 (6%)",
+        "severity": "high",
+        "stage": "hybrid_fusion",
+        "trace_ids": [
+          "trace_1697c2ec8e10",
+          "trace_a0cc75f5ba0d",
+          "trace_34a3b4cdafba",
+          "trace_030feb494a77"
+        ],
+        "evidence": {
+          "count": 4,
+          "denominator": 63,
+          "share": 0.0635,
+          "question_ids": [
+            "cs-14",
+            "ml-12",
+            "rp-13",
+            "rp-17"
+          ]
+        },
+        "baseline": null,
+        "likely_causes": [
+          "Dense and keyword search both missed it (embedding / tokenization / chunking).",
+          "The candidate depth is too shallow for this question.",
+          "A document/modality filter excluded it."
+        ],
+        "investigate": [
+          "Check per-source ranks with scripts/diagnose_retrieval.py for this question.",
+          "Compare dense / sparse / hybrid hit rates for the category."
+        ],
+        "confidence": "medium",
+        "kind": "anomaly",
+        "samples": {
+          "answerable": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "gold_missing_from_candidates:hybrid_fusion"
+      },
+      {
+        "rule": "answered_unanswerable",
+        "title": "The question has no answer in the corpus but the system answered: 1 of 13 (8%)",
+        "severity": "high",
+        "stage": "generation",
+        "trace_ids": [
+          "trace_950b455b8632"
+        ],
+        "evidence": {
+          "count": 1,
+          "denominator": 13,
+          "share": 0.0769,
+          "question_ids": [
+            "rp-19"
+          ]
+        },
+        "baseline": null,
+        "likely_causes": [
+          "Retrieval returned plausible but irrelevant passages and the model did not decline."
+        ],
+        "investigate": [
+          "Check the top relevance score vs the abstain threshold for this question."
+        ],
+        "confidence": "medium",
+        "kind": "anomaly",
+        "samples": {
+          "answerable": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "answered_unanswerable:generation"
+      },
+      {
+        "rule": "judge_more_optimistic_than_gold",
+        "title": "3 answer(s) the LLM judge rated >= 0.9 faithful are wrong by the gold labels",
+        "severity": "low",
+        "stage": "evaluation",
+        "trace_ids": [],
+        "evidence": {
+          "count": 3,
+          "question_ids": [
+            "ml-12",
+            "rp-13",
+            "rp-17"
+          ]
+        },
+        "baseline": null,
+        "likely_causes": [
+          "The judge checks support in the context, not correctness against the corpus: an answer can be faithful to the wrong passage.",
+          "The gold scorer is stricter than the judge (needs adjudication)."
+        ],
+        "investigate": [
+          "Do not use judge scores as retrieval-relevance evidence; adjudicate these rows by hand."
+        ],
+        "confidence": "medium",
+        "kind": "anomaly",
+        "samples": {
+          "answerable": 63
+        },
+        "label": "hypothesis",
+        "verified": false,
+        "fingerprint": "judge_more_optimistic_than_gold:evaluation"
+      }
+    ],
+    "basis_note": "Failure classes use gold labels only (anchored-text matches); judge scores are reported separately."
+  },
+  "comparison": {
+    "current": {
+      "label": "final-default-r3",
+      "questions": 76
+    },
+    "baseline": {
+      "label": "ai-default",
+      "questions": 76
+    },
+    "paired_questions": 76,
+    "comparable": true,
+    "notes": [],
+    "gold": [
+      {
+        "metric": "cand_fact_coverage",
+        "stage": "hybrid_fusion",
+        "n": 63,
+        "baseline": 0.7857,
+        "current": 0.8492,
+        "delta": 0.0635,
+        "ci": [
+          -0.0476,
+          0.1905
+        ],
+        "significant": false,
+        "verdict": "no_significant_change"
+      },
+      {
+        "metric": "cand_recall",
+        "stage": "hybrid_fusion",
+        "n": 63,
+        "baseline": 0.7791,
+        "current": 0.8426,
+        "delta": 0.0635,
+        "ci": [
+          -0.0476,
+          0.1905
+        ],
+        "significant": false,
+        "verdict": "no_significant_change"
+      },
+      {
+        "metric": "cand_hit_rate",
+        "stage": "hybrid_fusion",
+        "n": 63,
+        "baseline": 0.8571,
+        "current": 0.9048,
+        "delta": 0.0476,
+        "ci": [
+          -0.0635,
+          0.1746
+        ],
+        "significant": false,
+        "verdict": "no_significant_change"
+      },
+      {
+        "metric": "cand_mrr",
+        "stage": "hybrid_fusion",
+        "n": 63,
+        "baseline": 0.6765,
+        "current": 0.7399,
+        "delta": 0.0635,
+        "ci": [
+          -0.064,
+          0.1897
+        ],
+        "significant": false,
+        "verdict": "no_significant_change"
+      },
+      {
+        "metric": "cand_ndcg",
+        "stage": "hybrid_fusion",
+        "n": 63,
+        "baseline": 0.6839,
+        "current": 0.7523,
+        "delta": 0.0684,
+        "ci": [
+          -0.0448,
+          0.181
+        ],
+        "significant": false,
+        "verdict": "no_significant_change"
+      },
+      {
+        "metric": "rerank_fact_coverage",
+        "stage": "reranking",
+        "n": 63,
+        "baseline": 0.8254,
+        "current": 0.9365,
+        "delta": 0.1111,
+        "ci": [
+          0.0238,
+          0.2381
+        ],
+        "significant": true,
+        "verdict": "improvement"
+      },
+      {
+        "metric": "rerank_recall",
+        "stage": "reranking",
+        "n": 63,
+        "baseline": 0.8161,
+        "current": 0.9299,
+        "delta": 0.1138,
+        "ci": [
+          0.0238,
+          0.2355
+        ],
+        "significant": true,
+        "verdict": "improvement"
+      },
+      {
+        "metric": "rerank_mrr",
+        "stage": "reranking",
+        "n": 63,
+        "baseline": 0.7347,
+        "current": 0.918,
+        "delta": 0.1833,
+        "ci": [
+          0.0492,
+          0.3394
+        ],
+        "significant": true,
+        "verdict": "improvement"
+      },
+      {
+        "metric": "rerank_ndcg",
+        "stage": "reranking",
+        "n": 63,
+        "baseline": 0.7369,
+        "current": 0.9045,
+        "delta": 0.1676,
+        "ci": [
+          0.0592,
+          0.2995
+        ],
+        "significant": true,
+        "verdict": "improvement"
+      },
+      {
+        "metric": "context_recall",
+        "stage": "context_construction",
+        "n": 63,
+        "baseline": 0.7143,
+        "current": 0.9365,
+        "delta": 0.2222,
+        "ci": [
+          0.0794,
+          0.3889
+        ],
+        "significant": true,
+        "verdict": "improvement"
+      },
+      {
+        "metric": "answer_fact_recall",
+        "stage": "generation",
+        "n": 63,
+        "baseline": 0.746,
+        "current": 0.9524,
+        "delta": 0.2063,
+        "ci": [
+          0.0556,
+          0.3889
+        ],
+        "significant": true,
+        "verdict": "improvement"
+      },
+      {
+        "metric": "answer_correct",
+        "stage": "generation",
+        "n": 63,
+        "baseline": 0.7143,
+        "current": 0.9365,
+        "delta": 0.2222,
+        "ci": [
+          0.0317,
+          0.4286
+        ],
+        "significant": true,
+        "verdict": "improvement"
+      },
+      {
+        "metric": "citation_precision",
+        "stage": "citation_validation",
+        "n": 50,
+        "baseline": 0.7575,
+        "current": 0.8145,
+        "delta": 0.0571,
+        "ci": [
+          -0.0699,
+          0.1985
+        ],
+        "significant": false,
+        "verdict": "no_significant_change"
+      },
+      {
+        "metric": "citation_recall",
+        "stage": "citation_validation",
+        "n": 63,
+        "baseline": 0.6746,
+        "current": 0.9286,
+        "delta": 0.254,
+        "ci": [
+          0.1032,
+          0.4286
+        ],
+        "significant": true,
+        "verdict": "improvement"
+      }
+    ],
+    "judge": [
+      {
+        "metric": "judge_faithfulness",
+        "basis": "llm_judge",
+        "n": 61,
+        "delta": 0.0281,
+        "ci": [
+          -0.0047,
+          0.0656
+        ],
+        "significant": false
+      },
+      {
+        "metric": "judge_answer_relevance",
+        "basis": "llm_judge",
+        "n": 61,
+        "delta": 0.032,
+        "ci": [
+          -0.0098,
+          0.0861
+        ],
+        "significant": false
+      },
+      {
+        "metric": "judge_context_precision",
+        "basis": "llm_judge",
+        "n": 61,
+        "delta": 0.1761,
+        "ci": [
+          0.1023,
+          0.2533
+        ],
+        "significant": true
+      },
+      {
+        "metric": "judge_context_recall",
+        "basis": "llm_judge",
+        "n": 61,
+        "delta": 0.0902,
+        "ci": [
+          0.0246,
+          0.1721
+        ],
+        "significant": true
+      }
+    ],
+    "latency": [
+      {
+        "stage": "context_construction",
+        "key": "evidence_manifest_ms",
+        "n_current": 64,
+        "n_baseline": 65,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 7.46,
+        "baseline_p50": 11.63,
+        "current_p95": 18.69,
+        "baseline_p95": 28.09,
+        "ratio_p95": 0.665,
+        "delta_p95_ms": -9.4,
+        "p_value": 0.000654,
+        "verdict": "ok"
+      },
+      {
+        "stage": "dense_retrieval",
+        "key": "retrieval_vector_search_ms",
+        "n_current": 76,
+        "n_baseline": 76,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 14.54,
+        "baseline_p50": 13.19,
+        "current_p95": 28.27,
+        "baseline_p95": 49.75,
+        "ratio_p95": 0.568,
+        "delta_p95_ms": -21.48,
+        "p_value": 0.687935,
+        "verdict": "ok"
+      },
+      {
+        "stage": "embedding",
+        "key": "retrieval_query_embedding_ms",
+        "n_current": 76,
+        "n_baseline": 76,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 235.11,
+        "baseline_p50": 1173.07,
+        "current_p95": 526.61,
+        "baseline_p95": 2074.97,
+        "ratio_p95": 0.254,
+        "delta_p95_ms": -1548.36,
+        "p_value": 0.0,
+        "verdict": "ok"
+      },
+      {
+        "stage": "evaluation",
+        "key": "evaluation_ms",
+        "n_current": 71,
+        "n_baseline": 72,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 2606.5,
+        "baseline_p50": 5371.98,
+        "current_p95": 5175.55,
+        "baseline_p95": 19475.1,
+        "ratio_p95": 0.266,
+        "delta_p95_ms": -14299.55,
+        "p_value": 0.0,
+        "verdict": "ok"
+      },
+      {
+        "stage": "exact_retrieval",
+        "key": "retrieval_exact_search_ms",
+        "n_current": 32,
+        "n_baseline": 32,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 13.02,
+        "baseline_p50": 11.22,
+        "current_p95": 29.29,
+        "baseline_p95": 28.32,
+        "ratio_p95": 1.034,
+        "delta_p95_ms": 0.97,
+        "p_value": 0.340413,
+        "verdict": "ok"
+      },
+      {
+        "stage": "generation",
+        "key": "generation_ms",
+        "n_current": 71,
+        "n_baseline": 72,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 6550.62,
+        "baseline_p50": 7044.84,
+        "current_p95": 20516.87,
+        "baseline_p95": 24853.07,
+        "ratio_p95": 0.826,
+        "delta_p95_ms": -4336.2,
+        "p_value": 0.811716,
+        "verdict": "ok"
+      },
+      {
+        "stage": "hybrid_fusion",
+        "key": "retrieval_fusion_ms",
+        "n_current": 76,
+        "n_baseline": 76,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 0.37,
+        "baseline_p50": 0.33,
+        "current_p95": 0.74,
+        "baseline_p95": 0.49,
+        "ratio_p95": 1.51,
+        "delta_p95_ms": 0.25,
+        "p_value": 0.008935,
+        "verdict": "ok",
+        "note": "p95 is up but not both above the absolute floor and statistically significant"
+      },
+      {
+        "stage": "output_guard",
+        "key": "guardrail_output_ms",
+        "n_current": 63,
+        "n_baseline": 57,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 7.06,
+        "baseline_p50": 11.17,
+        "current_p95": 17.9,
+        "baseline_p95": 30.06,
+        "ratio_p95": 0.595,
+        "delta_p95_ms": -12.16,
+        "p_value": 0.025687,
+        "verdict": "ok"
+      },
+      {
+        "stage": "query_rewriting",
+        "key": "query_classification_ms",
+        "n_current": 30,
+        "n_baseline": 4,
+        "alpha": 0.0007692307692307692,
+        "verdict": "insufficient_data",
+        "reason": "needs >= 30 samples on both sides (have 30 / 4)"
+      },
+      {
+        "stage": "query_rewriting",
+        "key": "spellcheck_ms",
+        "n_current": 51,
+        "n_baseline": 46,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 92.18,
+        "baseline_p50": 2577.36,
+        "current_p95": 3061.47,
+        "baseline_p95": 3999.49,
+        "ratio_p95": 0.765,
+        "delta_p95_ms": -938.02,
+        "p_value": 0.0,
+        "verdict": "ok"
+      },
+      {
+        "stage": "reranking",
+        "key": "rerank_ms",
+        "n_current": 76,
+        "n_baseline": 76,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 5600.64,
+        "baseline_p50": 1466.62,
+        "current_p95": 7730.64,
+        "baseline_p95": 15005.22,
+        "ratio_p95": 0.515,
+        "delta_p95_ms": -7274.58,
+        "p_value": 0.000156,
+        "verdict": "ok"
+      },
+      {
+        "stage": "retrieval",
+        "key": "retrieval_ms",
+        "n_current": 76,
+        "n_baseline": 76,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 830.99,
+        "baseline_p50": 2031.75,
+        "current_p95": 4081.09,
+        "baseline_p95": 3599.01,
+        "ratio_p95": 1.134,
+        "delta_p95_ms": 482.08,
+        "p_value": 0.0,
+        "verdict": "ok"
+      },
+      {
+        "stage": "sparse_retrieval",
+        "key": "retrieval_bm25_search_ms",
+        "n_current": 76,
+        "n_baseline": 76,
+        "alpha": 0.0007692307692307692,
+        "current_p50": 41.02,
+        "baseline_p50": 29.28,
+        "current_p95": 94.98,
+        "baseline_p95": 63.04,
+        "ratio_p95": 1.507,
+        "delta_p95_ms": 31.94,
+        "p_value": 0.000747,
+        "verdict": "ok",
+        "note": "p95 is up but not both above the absolute floor and statistically significant"
+      }
+    ],
+    "rates": [
+      {
+        "metric": "false abstention",
+        "events_current": 0,
+        "n_current": 63,
+        "events_baseline": 9,
+        "n_baseline": 63,
+        "rate_current": 0.0,
+        "rate_baseline": 0.1429,
+        "p_value": 0.00185,
+        "note": "only 0 event(s); needs >= 5",
+        "change_abs": -0.1429,
+        "verdict": "ok"
+      },
+      {
+        "metric": "hallucinated answer to unanswerable",
+        "events_current": 1,
+        "n_current": 13,
+        "events_baseline": 10,
+        "n_baseline": 13,
+        "rate_current": 0.0769,
+        "rate_baseline": 0.7692,
+        "verdict": "insufficient_data",
+        "reason": "needs >= 30 samples on both sides"
+      }
+    ],
+    "versions_changed": {},
+    "findings": [],
+    "alpha_per_metric": 0.0007142857142857143,
+    "verdict": "no_regression_detected"
+  }
+}

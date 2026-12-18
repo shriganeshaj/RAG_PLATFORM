@@ -1,0 +1,37 @@
+{
+  "label": "current1",
+  "results": {
+    "GET /healthz": {
+      "n": 800,
+      "errors": 0,
+      "p50_ms": 24.95,
+      "p95_ms": 41.87,
+      "p99_ms": 52.92,
+      "rps": 302.6
+    },
+    "GET /api/auth/me": {
+      "n": 800,
+      "errors": 0,
+      "p50_ms": 49.93,
+      "p95_ms": 78.94,
+      "p99_ms": 98.87,
+      "rps": 151.0
+    },
+    "GET /api/collections": {
+      "n": 800,
+      "errors": 0,
+      "p50_ms": 134.53,
+      "p95_ms": 204.18,
+      "p99_ms": 235.86,
+      "rps": 60.7
+    },
+    "POST /api/auth/login": {
+      "n": 80,
+      "errors": 0,
+      "p50_ms": 419.26,
+      "p95_ms": 463.72,
+      "p99_ms": 487.89,
+      "rps": 19.4
+    }
+  }
+}

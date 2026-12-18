@@ -1,0 +1,9 @@
+{
+  "patterns": "7 Patterns Guide.pdf",
+  "ragas": "ragas.pdf",
+  "mlops": "mlops.pdf",
+  "adv": "GenAI_Advanced_Interview.txt",
+  "basic": "GenAI_Basic_Interview.txt",
+  "coding": "GenAI_Coding_Interview.txt",
+  "sysdesign": "GenAI_System_Design_And_Scenario.txt"
+}

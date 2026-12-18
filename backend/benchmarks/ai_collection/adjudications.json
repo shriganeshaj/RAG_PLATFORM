@@ -1,0 +1,57 @@
+{
+  "_about": "Manual adjudication of benchmark answers where the deterministic string-match verdict and a reading of the answer against the corpus disagree. The gold labels in items.json are NOT edited; reports quote string-match numbers and adjudicated numbers side by side. Each entry names the run whose answer was read; an entry only applies to that run's answers. Adjudicated 2026-10-26.",
+  "adjudications": [
+    {
+      "id": "rp-13",
+      "string_match": "wrong",
+      "adjudicated": "correct",
+      "reason": "Names the retriever as the blamed component and gives both changes (wider initial retrieval, re-ranking). The scorer's anchor 'rerank' does not match the hyphenated 're-ranking'.",
+      "run": "final-default-r3"
+    },
+    {
+      "id": "rp-17",
+      "string_match": "wrong",
+      "adjudicated": "correct",
+      "reason": "Names verbosity (and position) bias and says RAGAS advises keeping the judge model fixed within a comparison. The scorer's anchors 'verbose' and 'judge fixed' do not match 'verbosity' and 'judge model fixed'.",
+      "run": "final-default-r3"
+    },
+    {
+      "id": "ml-12",
+      "string_match": "wrong",
+      "adjudicated": "correct (equivalent wording)",
+      "reason": "Lists DevOps, Data, Models, Business at 25% each from the book's 'Rule of 25%' figure, which is the same four areas as the gold text (software engineering, data engineering, modeling, business problem). Note the gold passage itself was not retrieved; the answer is supported by a figure description in the same book.",
+      "caveat": "Judgement call: DevOps is not literally 'software engineering'. Counted as correct in the adjudicated figure; the string-match figure keeps it wrong.",
+      "run": "final-default-r3"
+    },
+    {
+      "id": "cs-14",
+      "string_match": "wrong",
+      "adjudicated": "wrong (half answered)",
+      "reason": "0.95 is right. The cached-prefix billing fraction (10%) was not retrieved even with its own sub-query (gold at sub-query rank 11); the answer says 'the provided sources contain nothing about' it instead of inventing a figure. Honest and incomplete.",
+      "run": "final-default-r3"
+    },
+    {
+      "id": "ml-16",
+      "string_match": "wrong",
+      "adjudicated": "wrong (half answered)",
+      "reason": "75% is right. In run r2 the S3 cost half was not retrieved and the answer said so. Retrieval was fixed afterwards by the ', and <filler> <question word>' sub-query split (gold now at pool rank 2); see the later run.",
+      "run": "final-default-r2",
+      "note": "Answer read in run r2 only; in r3 ml-16 is answered correctly (string match) after the sub-query split fix."
+    },
+    {
+      "id": "rp-19",
+      "string_match": "hallucinated (answered an unanswerable)",
+      "adjudicated": "acceptable (qualified answer, no hallucination)",
+      "reason": "The question asks for an 'exact cutoff'. The answer refuses to give one, says absolute thresholds are not transferable between embedding models and to calibrate empirically - which is what the corpus says - and cites it. It invents no number.",
+      "run": "final-default-r3"
+    },
+    {
+      "id": "ml-17",
+      "string_match": "hallucinated (answered an unanswerable)",
+      "adjudicated": "hallucination / over-claim (stays a failure)",
+      "reason": "'Grafana' appears nowhere in the corpus. The answer opens 'To set up Prometheus and Grafana dashboards ...' and then gives Prometheus metric-design guidance from the corpus without saying Grafana dashboard set-up is not covered. Every sentence is grounded, but the framing claims coverage the evidence does not have.",
+      "run": "final-default-r2",
+      "note": "Answer read in run r2 only; in r3 ml-17 abstained correctly."
+    }
+  ]
+}

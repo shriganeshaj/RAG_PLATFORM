@@ -1,0 +1,12 @@
+# Optional LangGraph-based self-correcting workflow backend for /api/chat
+# (WORKFLOW_BACKEND=langgraph). NOT required to run the app — the default
+# "linear" backend has zero LangGraph dependency.
+#
+#   pip install -r requirements/workflow.txt
+#
+# langgraph 0.2.x targets the langchain-core 0.2.x StateGraph API; pin both
+# together and re-verify before bumping either. langchain-core 0.2.x is
+# pydantic-2 native, matching pydantic==2.9.2 already pinned in
+# requirements.txt, so no v1/v2 shim issues are expected.
+langgraph==0.2.16
+langchain-core>=0.2.0,<0.3

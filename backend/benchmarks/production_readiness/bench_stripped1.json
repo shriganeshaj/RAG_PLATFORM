@@ -1,0 +1,37 @@
+{
+  "label": "stripped1",
+  "results": {
+    "GET /healthz": {
+      "n": 800,
+      "errors": 0,
+      "p50_ms": 24.99,
+      "p95_ms": 39.58,
+      "p99_ms": 45.55,
+      "rps": 306.6
+    },
+    "GET /api/auth/me": {
+      "n": 800,
+      "errors": 0,
+      "p50_ms": 58.05,
+      "p95_ms": 89.96,
+      "p99_ms": 118.57,
+      "rps": 128.6
+    },
+    "GET /api/collections": {
+      "n": 800,
+      "errors": 0,
+      "p50_ms": 122.94,
+      "p95_ms": 194.93,
+      "p99_ms": 239.36,
+      "rps": 64.5
+    },
+    "POST /api/auth/login": {
+      "n": 80,
+      "errors": 0,
+      "p50_ms": 420.26,
+      "p95_ms": 503.66,
+      "p99_ms": 528.03,
+      "rps": 18.1
+    }
+  }
+}

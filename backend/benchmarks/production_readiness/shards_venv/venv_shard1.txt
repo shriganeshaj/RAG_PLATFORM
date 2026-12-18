@@ -1,0 +1,51 @@
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+................................................F....................... [ 41%]
+........................................................................ [ 55%]
+........................................................................ [ 69%]
+........................................................................ [ 82%]
+........................................................................ [ 96%]
+.................                                                        [100%]
+================================== FAILURES ===================================
+_____ test_long_context_gives_back_answer_budget_before_dropping_evidence _____
+
+llm = <test_context_budget._CapturingLLM object at 0x0000015C68EBAA10>
+
+    def test_long_context_gives_back_answer_budget_before_dropping_evidence(llm):
+        """Lever 1: shrinking the answer costs brevity. Dropping context costs
+        evidence, so it must come second."""
+        # Sized from the arithmetic rather than a hand-tuned constant, so this stays
+        # correct if the headroom is retuned: pick the largest block count whose
+        # headroom-scaled prompt still leaves room for the floor, which is the band
+        # where lever 1 fires alone.
+        settings = _settings()
+        budget = settings.llm_context_tokens - settings.llm_context_safety_margin
+        per_block = count_tokens("revenue figures " * 700) * settings.llm_token_estimate_headroom
+        count = int((budget - settings.llm_min_output_tokens - 600) // per_block)
+        chunks = [_chunk(f"c{i}", words=700) for i in range(count)]
+        _, sources, _ = GenerationService(
+            settings=settings, asset_store=_StubAssets()
+        ).generate("q", chunks, answer_style=AnswerStyle.DETAILED)
+    
+        assert llm.max_tokens < 1600        # budget was reduced
+        assert llm.max_tokens >= 256        # but not below the floor
+>       assert len(sources) == count        # and no evidence was dropped
+E       AssertionError: assert 8 == 9
+E        +  where 8 = len([SourceAttribution(document_id='d', page_number=1, page_end=0, parva='', section_no='', chunk_id='c0', snippet='revenu..._path='', asset_url=None, table_markdown=None, from_graph=False, entities=[], evidence_id=None, document_name=''), ...])
+
+tests\test_context_budget.py:124: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  app.services.generation.generation_service:generation_service.py:415 Context budget: dropped 1 lowest-ranked context block(s) to fit the 16385-token window (source=configured, prompt now ~14150 tokens).
+============================== warnings summary ===============================
+data\quality_eval\ragenv\Lib\site-packages\starlette\formparsers.py:12
+  D:\OneDrive - MKCL\mkcl\rag-platform\backend\data\quality_eval\ragenv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+tests/test_production_hardening.py::test_a_decompression_bomb_png_is_not_decoded
+  D:\OneDrive - MKCL\mkcl\rag-platform\backend\data\quality_eval\ragenv\Lib\site-packages\PIL\Image.py:3578: DecompressionBombWarning: Image size (169000000 pixels) exceeds limit of 100000000 pixels, could be decompression bomb DOS attack.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_context_budget.py::test_long_context_gives_back_answer_budget_before_dropping_evidence
+1 failed, 520 passed, 2 warnings in 184.29s (0:03:04)

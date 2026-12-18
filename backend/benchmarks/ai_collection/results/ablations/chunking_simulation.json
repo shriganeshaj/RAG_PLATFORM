@@ -1,0 +1,138 @@
+[
+ {
+  "config": "recursive 800/100",
+  "n_chunks": 349,
+  "per_doc": {
+   "adv": 110,
+   "basic": 86,
+   "coding": 90,
+   "sysdesign": 63
+  },
+  "tokens_mean": 886,
+  "tokens_p50": 894,
+  "tokens_p90": 900,
+  "tokens_max": 904,
+  "gold_anchor_survival": "34/34",
+  "gold_answer_present": "34/34",
+  "broken_fact_questions": []
+ },
+ {
+  "config": "recursive 400/50",
+  "n_chunks": 699,
+  "per_doc": {
+   "adv": 220,
+   "basic": 173,
+   "coding": 181,
+   "sysdesign": 125
+  },
+  "tokens_mean": 442,
+  "tokens_p50": 444,
+  "tokens_p90": 450,
+  "tokens_max": 451,
+  "gold_anchor_survival": "34/34",
+  "gold_answer_present": "34/34",
+  "broken_fact_questions": []
+ },
+ {
+  "config": "recursive 300/40",
+  "n_chunks": 937,
+  "per_doc": {
+   "adv": 295,
+   "basic": 232,
+   "coding": 242,
+   "sysdesign": 168
+  },
+  "tokens_mean": 333,
+  "tokens_p50": 334,
+  "tokens_p90": 340,
+  "tokens_max": 341,
+  "gold_anchor_survival": "34/34",
+  "gold_answer_present": "34/34",
+  "broken_fact_questions": []
+ },
+ {
+  "config": "outline 800/100",
+  "n_chunks": 823,
+  "per_doc": {
+   "adv": 307,
+   "basic": 153,
+   "coding": 204,
+   "sysdesign": 159
+  },
+  "tokens_mean": 338,
+  "tokens_p50": 332,
+  "tokens_p90": 483,
+  "tokens_max": 890,
+  "gold_anchor_survival": "34/34",
+  "gold_answer_present": "34/34",
+  "broken_fact_questions": []
+ },
+ {
+  "config": "outline 600/80",
+  "n_chunks": 846,
+  "per_doc": {
+   "adv": 313,
+   "basic": 153,
+   "coding": 205,
+   "sysdesign": 175
+  },
+  "tokens_mean": 331,
+  "tokens_p50": 329,
+  "tokens_p90": 482,
+  "tokens_max": 678,
+  "gold_anchor_survival": "34/34",
+  "gold_answer_present": "34/34",
+  "broken_fact_questions": []
+ },
+ {
+  "config": "outline 512/64",
+  "n_chunks": 868,
+  "per_doc": {
+   "adv": 318,
+   "basic": 161,
+   "coding": 209,
+   "sysdesign": 180
+  },
+  "tokens_mean": 324,
+  "tokens_p50": 328,
+  "tokens_p90": 481,
+  "tokens_max": 575,
+  "gold_anchor_survival": "34/34",
+  "gold_answer_present": "34/34",
+  "broken_fact_questions": []
+ },
+ {
+  "config": "outline 400/50",
+  "n_chunks": 1060,
+  "per_doc": {
+   "adv": 331,
+   "basic": 288,
+   "coding": 245,
+   "sysdesign": 196
+  },
+  "tokens_mean": 274,
+  "tokens_p50": 297,
+  "tokens_p90": 395,
+  "tokens_max": 450,
+  "gold_anchor_survival": "34/34",
+  "gold_answer_present": "34/34",
+  "broken_fact_questions": []
+ },
+ {
+  "config": "outline 320/40",
+  "n_chunks": 1269,
+  "per_doc": {
+   "adv": 409,
+   "basic": 303,
+   "coding": 332,
+   "sysdesign": 225
+  },
+  "tokens_mean": 235,
+  "tokens_p50": 276,
+  "tokens_p90": 317,
+  "tokens_max": 368,
+  "gold_anchor_survival": "34/34",
+  "gold_answer_present": "34/34",
+  "broken_fact_questions": []
+ }
+]

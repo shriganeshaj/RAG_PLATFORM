@@ -1,0 +1,10 @@
+86 questions with a recorded rerank pool (mean 18.4 candidates)
+{"variant": "llm-20", "questions": 86, "model_load_s": 0.0, "hit@k": 1.0, "mrr@k": 0.9861, "ndcg@k": 0.9754, "fact_coverage@k": 0.9931, "full_fact_coverage_rate": 0.9861, "latency_p50_ms": 7781.5, "latency_p95_ms": 11486.2, "latency_p99_ms": 13469.7, "fallback_count": 0, "unanswerable_top_score_mean": 0.1357, "answerable_top_score_mean": 0.9625}
+{"variant": "llm-12", "questions": 86, "model_load_s": 0.0, "hit@k": 0.9861, "mrr@k": 0.9792, "ndcg@k": 0.9526, "fact_coverage@k": 0.9583, "full_fact_coverage_rate": 0.9306, "latency_p50_ms": 4650.0, "latency_p95_ms": 9443.6, "latency_p99_ms": 10496.2, "fallback_count": 0, "unanswerable_top_score_mean": 0.0643, "answerable_top_score_mean": 0.9653}
+{"variant": "llm-8", "questions": 86, "model_load_s": 0.0, "hit@k": 0.9861, "mrr@k": 0.9792, "ndcg@k": 0.9497, "fact_coverage@k": 0.9583, "full_fact_coverage_rate": 0.9306, "latency_p50_ms": 3472.7, "latency_p95_ms": 8055.2, "latency_p99_ms": 9561.5, "fallback_count": 0, "unanswerable_top_score_mean": 0.0786, "answerable_top_score_mean": 0.9764}
+
+| variant | hit@k | MRR@k | nDCG@k | fact cov@k | full cov | p50 ms | p95 ms | fallbacks |
+|---|---|---|---|---|---|---|---|---|
+| llm-20 | 1.0 | 0.9861 | 0.9754 | 0.9931 | 0.9861 | 7781.5 | 11486.2 | 0 |
+| llm-12 | 0.9861 | 0.9792 | 0.9526 | 0.9583 | 0.9306 | 4650.0 | 9443.6 | 0 |
+| llm-8 | 0.9861 | 0.9792 | 0.9497 | 0.9583 | 0.9306 | 3472.7 | 8055.2 | 0 |

@@ -1,0 +1,12 @@
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 65%]
+........................................................................ [ 87%]
+...........................................                              [100%]
+============================= slowest 5 durations =============================
+4.96s call     tests/test_ragas_eval.py::test_ragas_available_returns_bool
+2.86s teardown tests/test_admin_dashboard.py::test_anonymous_callers_get_401[/api/admin/capabilities]
+2.83s call     tests/test_admin_dashboard.py::test_platform_admin_sees_every_tenant_and_platform_telemetry
+2.77s call     tests/test_entity_clone.py::test_clone_from_carries_entities_when_enabled
+2.71s call     tests/test_admin_dashboard.py::test_reindex_requires_admin_and_a_signed_in_caller
+331 passed in 261.80s (0:04:21)

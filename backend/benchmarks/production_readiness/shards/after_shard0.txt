@@ -1,0 +1,12 @@
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 65%]
+........................................................................ [ 87%]
+...........................................                              [100%]
+============================= slowest 5 durations =============================
+13.85s call     tests/test_ragas_eval.py::test_ragas_available_returns_bool
+7.71s call     tests/test_hnsw.py::test_hnsw_index_builds_and_retrieves_nearest_neighbor
+7.62s call     tests/test_collection_visibility.py::test_direct_access_to_someone_elses_collection_is_refused
+6.87s call     tests/test_collection_visibility.py::test_owner_can_share_with_the_workspace_and_take_it_back
+6.56s call     tests/test_collection_visibility.py::test_sharing_a_collection_lets_others_read_it_but_not_manage_or_delete_it
+331 passed in 449.31s (0:07:29)

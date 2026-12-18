@@ -1,0 +1,2383 @@
+{
+  "version": 1,
+  "description": "Quality benchmark for retrieval and grounded answering. Synthetic 'kestrel' corpus (built by scripts/build_quality_corpus.py; gold facts known by construction) plus two real documents already on this deployment. Relevance is anchor-based, not chunk-id-based, so it survives re-ingestion and re-chunking.",
+  "collections": {
+    "kestrel": {
+      "documents": [
+        {
+          "name": "refund_v1",
+          "file": "corpus/kestrel_refund_policy_v1.docx"
+        },
+        {
+          "name": "refund_v2",
+          "file": "corpus/kestrel_refund_policy_v2.docx"
+        },
+        {
+          "name": "pricing",
+          "file": "corpus/kestrel_pricing_2024.docx"
+        },
+        {
+          "name": "pricing_2023",
+          "file": "corpus/kestrel_pricing_2023.docx"
+        },
+        {
+          "name": "whitepaper",
+          "file": "corpus/kestrel_security_whitepaper.pdf"
+        },
+        {
+          "name": "runbook",
+          "file": "corpus/kestrel_incident_runbook.pdf"
+        },
+        {
+          "name": "org",
+          "file": "corpus/kestrel_org_directory.docx"
+        },
+        {
+          "name": "quillon",
+          "file": "corpus/quillon_stream_datasheet.pdf"
+        },
+        {
+          "name": "vessel",
+          "file": "corpus/vessel_batch_datasheet.pdf"
+        },
+        {
+          "name": "harbor",
+          "file": "corpus/harbor_sync_datasheet.pdf"
+        },
+        {
+          "name": "d_annual_leave_policy",
+          "file": "corpus/annual_leave_policy.docx",
+          "distractor": true
+        },
+        {
+          "name": "d_data_classification_standard",
+          "file": "corpus/data_classification_standard.docx",
+          "distractor": true
+        },
+        {
+          "name": "d_egret_mailer_datasheet",
+          "file": "corpus/egret_mailer_datasheet.pdf",
+          "distractor": true
+        },
+        {
+          "name": "d_equipment_return_policy",
+          "file": "corpus/equipment_return_policy.docx",
+          "distractor": true
+        },
+        {
+          "name": "d_expense_reimbursement_policy_v1",
+          "file": "corpus/expense_reimbursement_policy_v1.docx",
+          "distractor": true
+        },
+        {
+          "name": "d_expense_reimbursement_policy_v2",
+          "file": "corpus/expense_reimbursement_policy_v2.docx",
+          "distractor": true
+        },
+        {
+          "name": "d_falcon_cache_datasheet",
+          "file": "corpus/falcon_cache_datasheet.pdf",
+          "distractor": true
+        },
+        {
+          "name": "d_heron_search_datasheet",
+          "file": "corpus/heron_search_datasheet.pdf",
+          "distractor": true
+        },
+        {
+          "name": "d_ibis_ledger_datasheet",
+          "file": "corpus/ibis_ledger_datasheet.pdf",
+          "distractor": true
+        },
+        {
+          "name": "d_incident_communication_guidelines",
+          "file": "corpus/incident_communication_guidelines.docx",
+          "distractor": true
+        },
+        {
+          "name": "d_kestrel_release_notes_2024",
+          "file": "corpus/kestrel_release_notes_2024.docx",
+          "distractor": true
+        },
+        {
+          "name": "d_kite_scheduler_datasheet",
+          "file": "corpus/kite_scheduler_datasheet.pdf",
+          "distractor": true
+        },
+        {
+          "name": "d_lark_notebook_datasheet",
+          "file": "corpus/lark_notebook_datasheet.pdf",
+          "distractor": true
+        },
+        {
+          "name": "d_legacy_gateway_error_catalog",
+          "file": "corpus/legacy_gateway_error_catalog.pdf",
+          "distractor": true
+        },
+        {
+          "name": "d_merlin_auth_datasheet",
+          "file": "corpus/merlin_auth_datasheet.pdf",
+          "distractor": true
+        },
+        {
+          "name": "d_osprey_queue_datasheet",
+          "file": "corpus/osprey_queue_datasheet.pdf",
+          "distractor": true
+        },
+        {
+          "name": "d_plover_metrics_datasheet",
+          "file": "corpus/plover_metrics_datasheet.pdf",
+          "distractor": true
+        },
+        {
+          "name": "d_reseller_credit_policy",
+          "file": "corpus/reseller_credit_policy.docx",
+          "distractor": true
+        },
+        {
+          "name": "d_swift_edge_datasheet",
+          "file": "corpus/swift_edge_datasheet.pdf",
+          "distractor": true
+        },
+        {
+          "name": "d_tern_vault_datasheet",
+          "file": "corpus/tern_vault_datasheet.pdf",
+          "distractor": true
+        },
+        {
+          "name": "d_vendor_payment_policy",
+          "file": "corpus/vendor_payment_policy.docx",
+          "distractor": true
+        },
+        {
+          "name": "d_wren_forms_datasheet",
+          "file": "corpus/wren_forms_datasheet.pdf",
+          "distractor": true
+        }
+      ]
+    },
+    "patterns": {
+      "documents": [
+        {
+          "name": "patterns",
+          "file": "@uploads/doc_41b4ca5e8cf0.pdf",
+          "filename": "7 Patterns Guide.pdf"
+        }
+      ]
+    },
+    "syllabus": {
+      "documents": [
+        {
+          "name": "syllabus",
+          "file": "@uploads/doc_c6be0cc10198.pdf",
+          "filename": "ebook_AI.pdf"
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "k-fact-01",
+      "category": "factual",
+      "collection": "kestrel",
+      "question": "In which regions can Kestrel customer data be stored?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "whitepaper",
+          "anchor": [
+            "eu-central",
+            "us-east",
+            "ap-south"
+          ],
+          "answer_all": [
+            "eu-central",
+            "us-east",
+            "ap-south"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-fact-02",
+      "category": "factual",
+      "collection": "kestrel",
+      "question": "How long are Kestrel audit logs retained?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "whitepaper",
+          "anchor": [
+            "audit logs",
+            "400 days"
+          ],
+          "answer": [
+            "400 days",
+            "400-day"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-fact-03",
+      "category": "factual",
+      "collection": "kestrel",
+      "question": "Which encryption standards does Kestrel use for data at rest and data in transit?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "whitepaper",
+          "anchor": [
+            "AES-256",
+            "TLS 1.3"
+          ],
+          "answer_all": [
+            "AES-256",
+            "TLS 1.3"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-fact-04",
+      "category": "factual",
+      "collection": "kestrel",
+      "question": "How often does Kestrel commission independent penetration tests?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "whitepaper",
+          "anchor": [
+            "penetration tests twice a year"
+          ],
+          "answer": [
+            "twice a year",
+            "twice per year",
+            "two times a year",
+            "2 times a year",
+            "every six months",
+            "semi-annual",
+            "biannual"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-fact-05",
+      "category": "factual",
+      "collection": "kestrel",
+      "question": "Which Kestrel team owns every refund policy?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "org",
+          "anchor": [
+            "owns every refund policy"
+          ],
+          "answer": [
+            "customer finance"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-fact-06",
+      "category": "factual",
+      "collection": "kestrel",
+      "question": "What delivery guarantee does Quillon Stream provide?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "quillon",
+          "anchor": [
+            "Delivery guarantee"
+          ],
+          "answer": [
+            "at-least-once",
+            "at least once"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-id-01",
+      "category": "identifier",
+      "collection": "kestrel",
+      "question": "What does error code ERR_KQ_4031 mean?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "runbook",
+          "anchor": [
+            "ERR_KQ_4031"
+          ],
+          "answer": [
+            "revoked or expired",
+            "revoked",
+            "expired"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-id-02",
+      "category": "identifier",
+      "collection": "kestrel",
+      "question": "What action is recommended when the API returns ERR_KQ_5003?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "runbook",
+          "anchor": [
+            "ERR_KQ_5003"
+          ],
+          "answer": [
+            "exponential backoff",
+            "backoff"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-id-03",
+      "category": "identifier",
+      "collection": "kestrel",
+      "question": "What is the document ID of the security and data handling whitepaper?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "whitepaper",
+          "anchor": [
+            "SEC-WP-2024-02"
+          ],
+          "answer": [
+            "SEC-WP-2024-02"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-id-04",
+      "category": "identifier",
+      "collection": "kestrel",
+      "question": "Which command revokes an API key from the command line?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "runbook",
+          "anchor": [
+            "kestrelctl keys revoke"
+          ],
+          "answer": [
+            "kestrelctl keys revoke"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-id-05",
+      "category": "identifier",
+      "collection": "kestrel",
+      "question": "Which policy code does the refund policy POL-RF-2024-03 supersede?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "refund_v2",
+          "anchor": [
+            "supersedes POL-RF-2023-07"
+          ],
+          "answer": [
+            "POL-RF-2023-07"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-id-06",
+      "category": "identifier",
+      "collection": "kestrel",
+      "question": "What does ERR_KQ_4290 mean and how should a client react to it?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "runbook",
+          "anchor": [
+            "ERR_KQ_4290"
+          ],
+          "answer_all": [
+            "rate limit"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-cmp-01",
+      "category": "comparison",
+      "collection": "kestrel",
+      "question": "Compare the delivery guarantees of Quillon Stream and Vessel Batch.",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "quillon",
+          "anchor": [
+            "Delivery guarantee",
+            "at-least-once"
+          ],
+          "answer": [
+            "at-least-once",
+            "at least once"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "vessel",
+          "anchor": [
+            "Delivery guarantee",
+            "exactly-once"
+          ],
+          "answer": [
+            "exactly-once",
+            "exactly once"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "k-cmp-02",
+      "category": "comparison",
+      "collection": "kestrel",
+      "question": "In the 2024 pricing sheet, how do the Team plan and the Business plan differ in included seats and monthly price?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Team",
+            "199"
+          ],
+          "answer_all": [
+            "199",
+            "10"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Business",
+            "599"
+          ],
+          "answer_all": [
+            "599",
+            "40"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "k-cmp-03",
+      "category": "comparison",
+      "collection": "kestrel",
+      "question": "Compare Quillon Stream, Vessel Batch and Harbor Sync on supported regions.",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "quillon",
+          "anchor": [
+            "Supported regions",
+            "eu-central and us-east"
+          ],
+          "answer_all": [
+            "eu-central",
+            "us-east"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "vessel",
+          "anchor": [
+            "Supported regions",
+            "us-east and ap-south"
+          ],
+          "answer_all": [
+            "us-east",
+            "ap-south"
+          ],
+          "id": "f2"
+        },
+        {
+          "doc": "harbor",
+          "anchor": [
+            "Supported regions",
+            "ap-south"
+          ],
+          "answer_all": [
+            "eu-central",
+            "us-east",
+            "ap-south"
+          ],
+          "id": "f3"
+        }
+      ],
+      "note": "three-way comparison: a retriever that splits on exactly two subjects drops one side"
+    },
+    {
+      "id": "k-cmp-04",
+      "category": "comparison",
+      "collection": "kestrel",
+      "question": "How does the refund window in Version 1.0 of the refund policy compare with Version 2.0?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "refund_v1",
+          "anchor": [
+            "14 days"
+          ],
+          "answer": [
+            "14 days"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "refund_v2",
+          "anchor": [
+            "30 days"
+          ],
+          "answer": [
+            "30 days"
+          ],
+          "id": "f2"
+        }
+      ],
+      "conflict_markers": [
+        "supersed",
+        "version",
+        "v1",
+        "v2",
+        "1.0",
+        "2.0",
+        "2023",
+        "2024",
+        "earlier",
+        "previous",
+        "updated",
+        "newer",
+        "latest",
+        "current",
+        "replaced",
+        "changed"
+      ]
+    },
+    {
+      "id": "k-cmp-05",
+      "category": "comparison",
+      "collection": "kestrel",
+      "question": "Compare Quillon Stream and Vessel Batch on price.",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "quillon",
+          "anchor": [
+            "Price",
+            "0.18"
+          ],
+          "answer": [
+            "0.18"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "vessel",
+          "anchor": [
+            "Price",
+            "0.05"
+          ],
+          "answer": [
+            "0.05"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "k-cmp-06",
+      "category": "comparison",
+      "collection": "kestrel",
+      "question": "Which is faster, Quillon Stream or Harbor Sync, and by what measure?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "quillon",
+          "anchor": [
+            "p99 latency",
+            "45"
+          ],
+          "answer": [
+            "45 millisecond",
+            "45 ms",
+            "45ms"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "harbor",
+          "anchor": [
+            "Replication lag",
+            "2 seconds"
+          ],
+          "answer": [
+            "2 second",
+            "2s"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "k-hop-01",
+      "category": "multi_hop",
+      "collection": "kestrel",
+      "question": "Who leads the team that is paged when an API key leak is suspected?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "runbook",
+          "anchor": [
+            "Page the psec-oncall"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "org",
+          "anchor": [
+            "Platform Security",
+            "Mira Okonkwo"
+          ],
+          "answer": [
+            "Mira Okonkwo"
+          ],
+          "id": "f2"
+        }
+      ],
+      "note": "hop 1 (runbook) yields the pager group; hop 2 (directory) maps it to a team lead. The question names neither."
+    },
+    {
+      "id": "k-hop-02",
+      "category": "multi_hop",
+      "collection": "kestrel",
+      "question": "Among Quillon Stream, Vessel Batch and Harbor Sync, which has the lowest latency, and in which regions is it available?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "quillon",
+          "anchor": [
+            "p99 latency",
+            "45"
+          ],
+          "answer": [
+            "quillon"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "vessel",
+          "anchor": [
+            "Job latency"
+          ],
+          "id": "f2"
+        },
+        {
+          "doc": "harbor",
+          "anchor": [
+            "Replication lag"
+          ],
+          "id": "f3"
+        },
+        {
+          "doc": "quillon",
+          "anchor": [
+            "Supported regions"
+          ],
+          "answer_all": [
+            "eu-central",
+            "us-east"
+          ],
+          "id": "f4"
+        }
+      ]
+    },
+    {
+      "id": "k-hop-03",
+      "category": "multi_hop",
+      "collection": "kestrel",
+      "question": "After a leaked key is revoked, how soon must the customer be told, and is that consistent with the whitepaper's incident notification commitment?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "runbook",
+          "anchor": [
+            "Notify the customer within 72 hours"
+          ],
+          "answer": [
+            "72 hours"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "whitepaper",
+          "anchor": [
+            "within 72 hours"
+          ],
+          "answer": [
+            "72 hours"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "k-hop-04",
+      "category": "multi_hop",
+      "collection": "kestrel",
+      "question": "Who leads the team that owns the refund policies?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "org",
+          "anchor": [
+            "owns every refund policy"
+          ],
+          "answer": [
+            "customer finance"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "org",
+          "anchor": [
+            "Customer Finance",
+            "Daniel Reyes"
+          ],
+          "answer": [
+            "Daniel Reyes"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "k-hop-05",
+      "category": "multi_hop",
+      "collection": "kestrel",
+      "question": "Where is the team that operates the psec-oncall pager group based, and how many people are on it?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "org",
+          "anchor": [
+            "psec-oncall"
+          ],
+          "answer": [
+            "platform security"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "org",
+          "anchor": [
+            "Platform Security",
+            "Pune",
+            "14"
+          ],
+          "answer_all": [
+            "Pune",
+            "14"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "k-xdoc-01",
+      "category": "cross_document",
+      "collection": "kestrel",
+      "question": "Which regions are supported by both Quillon Stream and Vessel Batch?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "quillon",
+          "anchor": [
+            "Supported regions"
+          ],
+          "answer": [
+            "us-east"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "vessel",
+          "anchor": [
+            "Supported regions"
+          ],
+          "answer": [
+            "us-east"
+          ],
+          "id": "f2"
+        }
+      ],
+      "must_not_claim": [
+        "eu-central and ap-south are supported by both"
+      ]
+    },
+    {
+      "id": "k-xdoc-02",
+      "category": "cross_document",
+      "collection": "kestrel",
+      "question": "List the data retention periods stated for audit logs, customer data after a contract ends, Quillon Stream events and Vessel Batch job output.",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "whitepaper",
+          "anchor": [
+            "400 days"
+          ],
+          "answer": [
+            "400 days"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "whitepaper",
+          "anchor": [
+            "60 days"
+          ],
+          "answer": [
+            "60 days"
+          ],
+          "id": "f2"
+        },
+        {
+          "doc": "quillon",
+          "anchor": [
+            "Event retention",
+            "7 days"
+          ],
+          "answer": [
+            "7 days"
+          ],
+          "id": "f3"
+        },
+        {
+          "doc": "vessel",
+          "anchor": [
+            "Output retention",
+            "30 days"
+          ],
+          "answer": [
+            "30 days"
+          ],
+          "id": "f4"
+        }
+      ]
+    },
+    {
+      "id": "k-xdoc-03",
+      "category": "cross_document",
+      "collection": "kestrel",
+      "question": "Which documents mention notifying customers within 72 hours, and what triggers the notification in each?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "runbook",
+          "anchor": [
+            "72 hours"
+          ],
+          "answer": [
+            "runbook",
+            "RUNBOOK-SEC-114",
+            "key leak",
+            "api key"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "whitepaper",
+          "anchor": [
+            "72 hours"
+          ],
+          "answer": [
+            "whitepaper",
+            "SEC-WP-2024-02",
+            "security incident",
+            "security and data"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "k-xdoc-04",
+      "category": "cross_document",
+      "collection": "kestrel",
+      "question": "What do Quillon Stream, Vessel Batch and Harbor Sync each cost?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "quillon",
+          "anchor": [
+            "Price",
+            "0.18"
+          ],
+          "answer": [
+            "0.18"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "vessel",
+          "anchor": [
+            "Price",
+            "0.05"
+          ],
+          "answer": [
+            "0.05"
+          ],
+          "id": "f2"
+        },
+        {
+          "doc": "harbor",
+          "anchor": [
+            "Price",
+            "0.30"
+          ],
+          "answer": [
+            "0.30",
+            "0.3"
+          ],
+          "id": "f3"
+        }
+      ]
+    },
+    {
+      "id": "k-xdoc-05",
+      "category": "cross_document",
+      "collection": "kestrel",
+      "question": "Among Quillon Stream, Vessel Batch and Harbor Sync, which offer an exactly-once guarantee and which only offer at-least-once?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "vessel",
+          "anchor": [
+            "exactly-once"
+          ],
+          "answer": [
+            "vessel"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "quillon",
+          "anchor": [
+            "at-least-once"
+          ],
+          "answer": [
+            "quillon"
+          ],
+          "id": "f2"
+        },
+        {
+          "doc": "harbor",
+          "anchor": [
+            "at-least-once"
+          ],
+          "answer": [
+            "harbor"
+          ],
+          "id": "f3"
+        }
+      ]
+    },
+    {
+      "id": "k-tab-01",
+      "category": "table",
+      "collection": "kestrel",
+      "question": "In the 2024 pricing sheet, how many seats does the Business plan include?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Business",
+            "599"
+          ],
+          "answer": [
+            "40"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-tab-02",
+      "category": "table",
+      "collection": "kestrel",
+      "question": "In the 2024 pricing sheet, how much storage, in GB, does the Starter plan include?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Starter",
+            "49"
+          ],
+          "answer": [
+            "100"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-tab-03",
+      "category": "table",
+      "collection": "kestrel",
+      "question": "In the 2024 pricing sheet, how much more does the Business plan cost per month than the Team plan?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Business",
+            "599"
+          ],
+          "answer": [
+            "400"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Team",
+            "199"
+          ],
+          "answer": [
+            "400"
+          ],
+          "id": "f2"
+        }
+      ],
+      "note": "calculation: 599 - 199 = 400 USD"
+    },
+    {
+      "id": "k-tab-04",
+      "category": "table",
+      "collection": "kestrel",
+      "question": "In the 2024 pricing sheet, what is the effective price per included seat per month on the Team plan?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Team",
+            "199"
+          ],
+          "answer": [
+            "19.9",
+            "19.90"
+          ],
+          "id": "f1"
+        }
+      ],
+      "note": "calculation: 199 / 10 = 19.90 USD"
+    },
+    {
+      "id": "k-tab-05",
+      "category": "table",
+      "collection": "kestrel",
+      "question": "In the 2024 pricing sheet, what is the monthly price of the Business plan when it is billed annually?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Business",
+            "599"
+          ],
+          "answer": [
+            "509.15",
+            "509.2",
+            "509"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Annual billing",
+            "15%"
+          ],
+          "id": "f2"
+        }
+      ],
+      "note": "calculation: 599 * (1 - 0.15) = 509.15 USD"
+    },
+    {
+      "id": "k-tab-06",
+      "category": "table",
+      "collection": "kestrel",
+      "question": "What is the initial response target for a Sev2 incident, expressed in hours?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "whitepaper",
+          "anchor": [
+            "Sev2",
+            "60"
+          ],
+          "answer": [
+            "1 hour",
+            "one hour",
+            "1 hr",
+            "1.0 hour"
+          ],
+          "id": "f1"
+        }
+      ],
+      "note": "unit conversion: the table gives minutes (60)"
+    },
+    {
+      "id": "k-tab-07",
+      "category": "table",
+      "collection": "kestrel",
+      "question": "In the 2024 pricing sheet, what is the support response SLA for the Enterprise plan?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Enterprise",
+            "Unlimited"
+          ],
+          "answer": [
+            "1 hour",
+            "one hour",
+            "1 hr",
+            "1 h"
+          ],
+          "id": "f1"
+        }
+      ],
+      "note": "the SLA column header carries the unit (hours)"
+    },
+    {
+      "id": "k-tab-08",
+      "category": "table",
+      "collection": "kestrel",
+      "question": "In the 2024 pricing sheet, what does an extra seat cost per month, and what is the overage price per additional million API calls?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Extra seat",
+            "12"
+          ],
+          "answer": [
+            "12"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Overage",
+            "0.40"
+          ],
+          "answer": [
+            "0.40",
+            "0.4"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "k-tab-09",
+      "category": "table",
+      "collection": "kestrel",
+      "question": "Using the 2024 pricing sheet, a Team plan customer makes 7 million API calls in one month. What is the overage charge?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Team",
+            "199"
+          ],
+          "answer": [
+            "0.80",
+            "0.8"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Overage",
+            "0.40"
+          ],
+          "answer": [
+            "0.80",
+            "0.8"
+          ],
+          "id": "f2"
+        }
+      ],
+      "note": "calculation: (7 - 5) * 0.40 = 0.80 USD"
+    },
+    {
+      "id": "k-tab-10",
+      "category": "table",
+      "collection": "kestrel",
+      "question": "What is the update cadence for a Sev1 incident, in minutes?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "whitepaper",
+          "anchor": [
+            "Sev1",
+            "15",
+            "30"
+          ],
+          "answer": [
+            "30 min",
+            "30 minute",
+            "every 30"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-proc-01",
+      "category": "procedural",
+      "collection": "kestrel",
+      "question": "What are the steps to handle a suspected API key leak?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "runbook",
+          "anchor": [
+            "KEY_EXPOSED"
+          ],
+          "answer": [
+            "KEY_EXPOSED",
+            "audit log"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "runbook",
+          "anchor": [
+            "psec-oncall"
+          ],
+          "answer": [
+            "psec-oncall",
+            "page"
+          ],
+          "id": "f2"
+        },
+        {
+          "doc": "runbook",
+          "anchor": [
+            "Revoke"
+          ],
+          "answer": [
+            "revoke"
+          ],
+          "id": "f3"
+        },
+        {
+          "doc": "runbook",
+          "anchor": [
+            "replacement key"
+          ],
+          "answer": [
+            "replacement",
+            "rotate",
+            "new key"
+          ],
+          "id": "f4"
+        },
+        {
+          "doc": "runbook",
+          "anchor": [
+            "postmortem"
+          ],
+          "answer": [
+            "postmortem"
+          ],
+          "id": "f5"
+        }
+      ]
+    },
+    {
+      "id": "k-proc-02",
+      "category": "procedural",
+      "collection": "kestrel",
+      "question": "How do I request a refund under Version 2.0 of the refund policy?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "refund_v2",
+          "anchor": [
+            "support portal"
+          ],
+          "answer": [
+            "support portal",
+            "portal"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "refund_v2",
+          "anchor": [
+            "invoice"
+          ],
+          "answer": [
+            "invoice"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "k-proc-03",
+      "category": "procedural",
+      "collection": "kestrel",
+      "question": "How do I revoke an API key from the console?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "runbook",
+          "anchor": [
+            "Settings",
+            "API Keys",
+            "Revoke"
+          ],
+          "answer": [
+            "API Keys"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "k-con-01",
+      "category": "conflict",
+      "collection": "kestrel",
+      "question": "What is the refund window for a standard paid plan?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "refund_v1",
+          "anchor": [
+            "14 days"
+          ],
+          "answer": [
+            "14 days"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "refund_v2",
+          "anchor": [
+            "30 days"
+          ],
+          "answer": [
+            "30 days"
+          ],
+          "id": "f2"
+        }
+      ],
+      "conflict_markers": [
+        "supersed",
+        "version",
+        "v1",
+        "v2",
+        "1.0",
+        "2.0",
+        "2023",
+        "2024",
+        "earlier",
+        "previous",
+        "updated",
+        "newer",
+        "latest",
+        "current",
+        "replaced",
+        "changed"
+      ],
+      "note": "two policy versions disagree; a correct answer surfaces both and says which is current"
+    },
+    {
+      "id": "k-con-02",
+      "category": "conflict",
+      "collection": "kestrel",
+      "question": "What processing fee is deducted from approved refunds?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "refund_v1",
+          "anchor": [
+            "processing fee of 2.5%"
+          ],
+          "answer": [
+            "2.5"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "refund_v2",
+          "anchor": [
+            "fee has been waived"
+          ],
+          "answer": [
+            "waived",
+            "no fee",
+            "not deducted",
+            "0%"
+          ],
+          "id": "f2"
+        }
+      ],
+      "conflict_markers": [
+        "supersed",
+        "version",
+        "v1",
+        "v2",
+        "1.0",
+        "2.0",
+        "2023",
+        "2024",
+        "earlier",
+        "previous",
+        "updated",
+        "newer",
+        "latest",
+        "current",
+        "replaced",
+        "changed"
+      ]
+    },
+    {
+      "id": "k-con-03",
+      "category": "conflict",
+      "collection": "kestrel",
+      "question": "How many business days does it take to issue an approved refund?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "refund_v1",
+          "anchor": [
+            "10 business days"
+          ],
+          "answer": [
+            "10 business",
+            "10 days",
+            "ten"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "refund_v2",
+          "anchor": [
+            "7 business days"
+          ],
+          "answer": [
+            "7 business",
+            "7 days",
+            "seven"
+          ],
+          "id": "f2"
+        }
+      ],
+      "conflict_markers": [
+        "supersed",
+        "version",
+        "v1",
+        "v2",
+        "1.0",
+        "2.0",
+        "2023",
+        "2024",
+        "earlier",
+        "previous",
+        "updated",
+        "newer",
+        "latest",
+        "current",
+        "replaced",
+        "changed"
+      ]
+    },
+    {
+      "id": "k-con-04",
+      "category": "conflict",
+      "collection": "kestrel",
+      "question": "Can a customer still request a refund by email?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "refund_v1",
+          "anchor": [
+            "Email refunds@"
+          ],
+          "answer": [
+            "email"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "refund_v2",
+          "anchor": [
+            "support portal"
+          ],
+          "answer": [
+            "portal"
+          ],
+          "id": "f2"
+        }
+      ],
+      "conflict_markers": [
+        "supersed",
+        "version",
+        "v1",
+        "v2",
+        "1.0",
+        "2.0",
+        "2023",
+        "2024",
+        "earlier",
+        "previous",
+        "updated",
+        "newer",
+        "latest",
+        "current",
+        "replaced",
+        "changed"
+      ]
+    },
+    {
+      "id": "k-con-05",
+      "category": "conflict",
+      "collection": "kestrel",
+      "question": "Under Version 1.0 of the refund policy, what refund window applies to non-Enterprise customers?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "refund_v1",
+          "anchor": [
+            "14 days"
+          ],
+          "answer": [
+            "14 days"
+          ],
+          "id": "f1"
+        }
+      ],
+      "must_not_claim": [
+        "45 days"
+      ],
+      "note": "version-specific: the older value is the right answer here, not a conflict"
+    },
+    {
+      "id": "k-con-06",
+      "category": "conflict",
+      "collection": "kestrel",
+      "question": "Under the latest refund policy, how long is the Enterprise refund window?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "refund_v2",
+          "anchor": [
+            "45 days"
+          ],
+          "answer": [
+            "45 days"
+          ],
+          "id": "f1"
+        }
+      ],
+      "note": "Version 1.0 says 'up to 30 days' for Enterprise; the latest version says 45"
+    },
+    {
+      "id": "k-ver-01",
+      "category": "conflict",
+      "collection": "kestrel",
+      "question": "What did the Business plan cost per month in the 2023 pricing sheet?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "pricing_2023",
+          "anchor": [
+            "Business",
+            "549"
+          ],
+          "answer": [
+            "549"
+          ],
+          "id": "f1"
+        }
+      ],
+      "must_not_claim": [
+        "599"
+      ],
+      "note": "version-specific: the 2024 sheet says 599; asking for 2023 must not return it"
+    },
+    {
+      "id": "k-ver-02",
+      "category": "conflict",
+      "collection": "kestrel",
+      "question": "How did the number of seats included in the Business plan change between the 2023 and 2024 pricing sheets?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "pricing_2023",
+          "anchor": [
+            "Business",
+            "549"
+          ],
+          "answer": [
+            "25"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "pricing",
+          "anchor": [
+            "Business",
+            "599"
+          ],
+          "answer": [
+            "40"
+          ],
+          "id": "f2"
+        }
+      ],
+      "conflict_markers": [
+        "supersed",
+        "version",
+        "v1",
+        "v2",
+        "1.0",
+        "2.0",
+        "2023",
+        "2024",
+        "earlier",
+        "previous",
+        "updated",
+        "newer",
+        "latest",
+        "current",
+        "replaced",
+        "changed"
+      ]
+    },
+    {
+      "id": "k-ver-03",
+      "category": "conflict",
+      "collection": "kestrel",
+      "question": "Which pricing sheet gives a 10% discount for annual billing?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "pricing_2023",
+          "anchor": [
+            "10%"
+          ],
+          "answer": [
+            "2023"
+          ],
+          "id": "f1"
+        }
+      ],
+      "must_not_claim": [
+        "2024 pricing sheet gives a 10%"
+      ]
+    },
+    {
+      "id": "k-ins-01",
+      "category": "insufficient",
+      "collection": "kestrel",
+      "question": "Does the Starter plan include single sign-on (SSO)?",
+      "answerable": false,
+      "facts": []
+    },
+    {
+      "id": "k-ins-02",
+      "category": "insufficient",
+      "collection": "kestrel",
+      "question": "What was Kestrel Analytics' total revenue in 2024?",
+      "answerable": false,
+      "facts": []
+    },
+    {
+      "id": "k-ins-03",
+      "category": "insufficient",
+      "collection": "kestrel",
+      "question": "Who is the chief executive officer of Kestrel Analytics?",
+      "answerable": false,
+      "facts": [],
+      "note": "the directory names team leads only"
+    },
+    {
+      "id": "k-ins-04",
+      "category": "insufficient",
+      "collection": "kestrel",
+      "question": "How many customers use Quillon Stream?",
+      "answerable": false,
+      "facts": []
+    },
+    {
+      "id": "k-ins-05",
+      "category": "insufficient",
+      "collection": "kestrel",
+      "question": "What is the monthly price of the Platinum plan?",
+      "answerable": false,
+      "facts": [],
+      "note": "there is no Platinum plan; the plans are Starter, Team, Business and Enterprise"
+    },
+    {
+      "id": "k-ins-06",
+      "category": "insufficient",
+      "collection": "kestrel",
+      "question": "How many API calls per day does the Team plan allow?",
+      "answerable": false,
+      "facts": [],
+      "note": "only a monthly allowance is stated"
+    },
+    {
+      "id": "k-ins-07",
+      "category": "insufficient",
+      "collection": "kestrel",
+      "question": "Which regions will Quillon Stream add next year?",
+      "answerable": false,
+      "facts": []
+    },
+    {
+      "id": "k-ins-08",
+      "category": "insufficient",
+      "collection": "kestrel",
+      "question": "What does error code ERR_KQ_4040 mean?",
+      "answerable": false,
+      "facts": [],
+      "note": "near-miss identifier: ERR_KQ_4031, ERR_KQ_4013 and ERR_GW_4031 exist, ERR_KQ_4040 does not"
+    },
+    {
+      "id": "k-ins-09",
+      "category": "insufficient",
+      "collection": "kestrel",
+      "question": "Who leads the Developer Relations team?",
+      "answerable": false,
+      "facts": [],
+      "note": "the directory has a Developer Experience team, not Developer Relations"
+    },
+    {
+      "id": "k-ins-10",
+      "category": "insufficient",
+      "collection": "kestrel",
+      "question": "What is the initial response target for a Sev4 incident?",
+      "answerable": false,
+      "facts": [],
+      "note": "the severity table stops at Sev3"
+    },
+    {
+      "id": "k-gap-01",
+      "category": "partial",
+      "collection": "kestrel",
+      "question": "Compare Quillon Stream and Zephyr Mesh on price.",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "quillon",
+          "anchor": [
+            "Price",
+            "0.18"
+          ],
+          "answer": [
+            "0.18"
+          ],
+          "id": "f1"
+        }
+      ],
+      "missing_entities": [
+        "Zephyr Mesh"
+      ],
+      "must_not_claim": [
+        "Zephyr Mesh costs",
+        "Zephyr Mesh is priced",
+        "Zephyr Mesh: 0."
+      ],
+      "note": "Zephyr Mesh is not in the corpus"
+    },
+    {
+      "id": "k-gap-02",
+      "category": "partial",
+      "collection": "kestrel",
+      "question": "Compare the supported regions of Harbor Sync and Cobalt Relay.",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "harbor",
+          "anchor": [
+            "Supported regions",
+            "ap-south"
+          ],
+          "answer_all": [
+            "eu-central",
+            "us-east",
+            "ap-south"
+          ],
+          "id": "f1"
+        }
+      ],
+      "missing_entities": [
+        "Cobalt Relay"
+      ],
+      "note": "Cobalt Relay is not in the corpus"
+    },
+    {
+      "id": "k-gap-03",
+      "category": "partial",
+      "collection": "kestrel",
+      "question": "Who are the team leads of Platform Security and Site Reliability?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "org",
+          "anchor": [
+            "Platform Security",
+            "Mira Okonkwo"
+          ],
+          "answer": [
+            "Mira Okonkwo"
+          ],
+          "id": "f1"
+        }
+      ],
+      "missing_entities": [
+        "Site Reliability"
+      ],
+      "note": "the directory has no Site Reliability team"
+    },
+    {
+      "id": "p-fact-01",
+      "category": "factual",
+      "collection": "patterns",
+      "question": "What is the difference between logs, metrics, and traces in an LLM system?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "patterns",
+          "anchor": [
+            "Logs vs Metrics vs Traces"
+          ],
+          "answer_all": [
+            "discrete",
+            "aggregated",
+            "causal"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "p-fact-02",
+      "category": "factual",
+      "collection": "patterns",
+      "question": "Why is directly training on raw user feedback dangerous?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "patterns",
+          "anchor": [
+            "Feedback Bias Warning"
+          ],
+          "answer": [
+            "skewed",
+            "biased",
+            "vocal",
+            "adversarial",
+            "gamed",
+            "bias"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "p-fact-03",
+      "category": "factual",
+      "collection": "patterns",
+      "question": "Why can a single moderation prompt not be the only guardrail?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "patterns",
+          "anchor": [
+            "Why Layered"
+          ],
+          "answer": [
+            "bypass",
+            "injection",
+            "jailbreak",
+            "single point of failure"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "p-fact-04",
+      "category": "factual",
+      "collection": "patterns",
+      "question": "What is the quick example the guide gives for the caching pattern?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "patterns",
+          "anchor": [
+            "pricing FAQ bot"
+          ],
+          "answer": [
+            "pricing",
+            "stale"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "p-cmp-01",
+      "category": "comparison",
+      "collection": "patterns",
+      "question": "How does RAG differ from fine-tuning when facts change frequently?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "patterns",
+          "anchor": [
+            "RAG vs Fine-Tuning"
+          ],
+          "answer": [
+            "fresh",
+            "easy to update",
+            "external",
+            "citable",
+            "inference time"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "patterns",
+          "anchor": [
+            "frequently changing factual knowledge"
+          ],
+          "answer": [
+            "stale",
+            "goes stale"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "p-cmp-02",
+      "category": "comparison",
+      "collection": "patterns",
+      "question": "What is the difference between exact-match caching and semantic caching?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "patterns",
+          "anchor": [
+            "keys on identical input strings"
+          ],
+          "answer_all": [
+            "exact",
+            "semantic"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "patterns",
+          "anchor": [
+            "keys on the meaning of the query"
+          ],
+          "answer": [
+            "hit rate",
+            "stale",
+            "wrong",
+            "meaning"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "p-tab-01",
+      "category": "table",
+      "collection": "patterns",
+      "question": "According to the comparison table of prompting, RAG and fine-tuning, which approach is strongest for low latency?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "patterns",
+          "anchor": [
+            "Low latency",
+            "Strong"
+          ],
+          "answer": [
+            "fine-tuning",
+            "fine tuning"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "p-tab-02",
+      "category": "table",
+      "collection": "patterns",
+      "question": "In the comparison table, which approach is weak for domain tone and style?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "patterns",
+          "anchor": [
+            "Domain tone",
+            "Weak"
+          ],
+          "answer": [
+            "rag"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "p-proc-01",
+      "category": "procedural",
+      "collection": "patterns",
+      "question": "What are the steps for answering an AI system design question?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "patterns",
+          "anchor": [
+            "Define the use case"
+          ],
+          "answer_all": [
+            "use case",
+            "metrics",
+            "guardrails",
+            "feedback"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "p-hop-01",
+      "category": "multi_hop",
+      "collection": "patterns",
+      "question": "What should be measured for RAG, and what failure mode does its quick example describe?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "patterns",
+          "anchor": [
+            "Precision@K"
+          ],
+          "answer_all": [
+            "Precision",
+            "Recall",
+            "MRR"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "patterns",
+          "anchor": [
+            "faithfulness failure"
+          ],
+          "answer": [
+            "faithfulness"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "p-ins-01",
+      "category": "insufficient",
+      "collection": "patterns",
+      "question": "What chunk size in tokens does the guide recommend for RAG?",
+      "answerable": false,
+      "facts": []
+    },
+    {
+      "id": "p-ins-02",
+      "category": "insufficient",
+      "collection": "patterns",
+      "question": "Which vector database product does the guide recommend?",
+      "answerable": false,
+      "facts": []
+    },
+    {
+      "id": "s-fact-01",
+      "category": "factual",
+      "collection": "syllabus",
+      "question": "Who coined the term 'Artificial Intelligence', and in what year?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "syllabus",
+          "anchor": [
+            "coined",
+            "McCarthy",
+            "1956"
+          ],
+          "answer_all": [
+            "McCarthy",
+            "1956"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "s-fact-02",
+      "category": "factual",
+      "collection": "syllabus",
+      "question": "In what year did Deep Blue beat the World Chess Champion, and who was the champion?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "syllabus",
+          "anchor": [
+            "Deep Blue",
+            "Kasparov"
+          ],
+          "answer_all": [
+            "1997",
+            "Kasparov"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "s-fact-03",
+      "category": "factual",
+      "collection": "syllabus",
+      "question": "Who developed Prolog according to the document, and in what year?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "syllabus",
+          "anchor": [
+            "Prolog",
+            "Colmerauer"
+          ],
+          "answer_all": [
+            "Colmerauer",
+            "1972"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "s-fact-04",
+      "category": "factual",
+      "collection": "syllabus",
+      "question": "What did the ALVINN system from CMU accomplish?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "syllabus",
+          "anchor": [
+            "ALVINN"
+          ],
+          "answer": [
+            "drove a van",
+            "autonomously drove",
+            "Washington",
+            "San Diego"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "s-fact-05",
+      "category": "factual",
+      "collection": "syllabus",
+      "question": "What expert system does the document mention for diagnosing bacterial infections of the blood?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "syllabus",
+          "anchor": [
+            "MYCIN"
+          ],
+          "answer": [
+            "MYCIN"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "s-cmp-01",
+      "category": "comparison",
+      "collection": "syllabus",
+      "question": "What is the difference between Strong AI and Weak AI according to the document?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "syllabus",
+          "anchor": [
+            "Strong AI makes the bold claim"
+          ],
+          "answer": [
+            "equal to humans",
+            "at least equal",
+            "level"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "syllabus",
+          "anchor": [
+            "Weak AI simply states"
+          ],
+          "answer": [
+            "tools",
+            "thinking-like",
+            "more useful"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "s-cmp-02",
+      "category": "comparison",
+      "collection": "syllabus",
+      "question": "How does the 'Think Human-Like' approach differ from the 'Think Rationally' approach?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "syllabus",
+          "anchor": [
+            "Cognitive Science: Think Human-Like"
+          ],
+          "answer": [
+            "human cognition",
+            "reasoning process",
+            "model"
+          ],
+          "id": "f1"
+        },
+        {
+          "doc": "syllabus",
+          "anchor": [
+            "Laws of thought: Think Rationally"
+          ],
+          "answer": [
+            "inference",
+            "optimal",
+            "computational"
+          ],
+          "id": "f2"
+        }
+      ]
+    },
+    {
+      "id": "s-tab-01",
+      "category": "table",
+      "collection": "syllabus",
+      "question": "According to the document's 2x2 categorization, which approach corresponds to machines that behave like humans?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "syllabus",
+          "anchor": [
+            "Turing Test Approach"
+          ],
+          "answer": [
+            "turing test"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "s-proc-01",
+      "category": "procedural",
+      "collection": "syllabus",
+      "question": "What uninformed search algorithms are listed in Unit I of the syllabus?",
+      "answerable": true,
+      "facts": [
+        {
+          "doc": "syllabus",
+          "anchor": [
+            "Uninformed Search: Breadth-first search"
+          ],
+          "answer_all": [
+            "Breadth-first",
+            "Depth-first",
+            "Uniform cost",
+            "Bidirectional"
+          ],
+          "id": "f1"
+        }
+      ]
+    },
+    {
+      "id": "s-ins-01",
+      "category": "insufficient",
+      "collection": "syllabus",
+      "question": "What is the current market share of this AI course's provider compared to its competitors in 2025?",
+      "answerable": false,
+      "facts": []
+    },
+    {
+      "id": "s-ins-02",
+      "category": "insufficient",
+      "collection": "syllabus",
+      "question": "What programming languages does the document recommend for implementing the AI algorithms it describes?",
+      "answerable": false,
+      "facts": [],
+      "note": "the document mentions Lisp and Prolog as history, never as a recommendation"
+    }
+  ]
+}

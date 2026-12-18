@@ -1,0 +1,360 @@
+{
+ "meta": {
+  "when": "2026-11-04 12:44:43",
+  "host": "shriganeshaj",
+  "cpus": 12,
+  "questions": 63,
+  "top_k": 20,
+  "rerank_budget": 20,
+  "reranker": "local ONNX cross-encoder/ms-marco-MiniLM-L-6-v2 @256 (not the default LLM reranker)",
+  "rerank_init_s": 14.17,
+  "redis": "redis://127.0.0.1:6380/13",
+  "prefix": "cachebench:",
+  "concurrency": 6,
+  "scenarios_run": [
+   "O",
+   "S"
+  ],
+  "note": "single shared Windows host with other load: absolute latencies are indicative; ratios between scenarios of the SAME run are the evidence."
+ },
+ "scenarios": {},
+ "O_cold_path_overhead": {
+  "retrieval": {
+   "off_ms": {
+    "n": 63,
+    "mean": 127.83,
+    "p50": 124.15,
+    "p95": 150.55,
+    "p99": 181.57,
+    "max": 378.28
+   },
+   "on_cold_ms": {
+    "n": 63,
+    "mean": 154.35,
+    "p50": 154.48,
+    "p95": 169.35,
+    "p99": 176.03,
+    "max": 193.95
+   },
+   "paired_delta": {
+    "mean_delta": 26.5183,
+    "ci95": [
+     16.2891,
+     33.2791
+    ],
+    "wins": 60,
+    "losses": 3,
+    "ties": 0,
+    "sign_test_p": 0.0,
+    "credible": true
+   },
+   "mean_overhead_ms": 26.52,
+   "median_overhead_ms": 28.82
+  },
+  "rerank_layer_only": {
+   "off_ms": {
+    "n": 63,
+    "mean": 0.86,
+    "p50": 0.85,
+    "p95": 1.08,
+    "p99": 1.12,
+    "max": 1.36
+   },
+   "on_cold_ms": {
+    "n": 63,
+    "mean": 4.79,
+    "p50": 4.7,
+    "p95": 5.38,
+    "p99": 5.64,
+    "max": 6.41
+   },
+   "paired_delta": {
+    "mean_delta": 3.9266,
+    "ci95": [
+     3.8491,
+     4.0122
+    ],
+    "wins": 63,
+    "losses": 0,
+    "ties": 0,
+    "sign_test_p": 0.0,
+    "credible": true
+   },
+   "mean_overhead_ms": 3.93,
+   "median_overhead_ms": 3.9
+  },
+  "method": "per-question paired measurements, alternating order, tier off vs on-and-cold; rerank uses a no-op scorer"
+ },
+ "S_hit_scaling": {
+  "1_threads": {
+   "n": 63,
+   "mean": 14.26,
+   "p50": 14.16,
+   "p95": 15.95,
+   "p99": 16.4,
+   "max": 17.27,
+   "calls": 63,
+   "hits": 63,
+   "wall_s": 0.9,
+   "qps": 70.0
+  },
+  "2_threads": {
+   "n": 126,
+   "mean": 28.4,
+   "p50": 26.93,
+   "p95": 33.71,
+   "p99": 62.71,
+   "max": 69.17,
+   "calls": 126,
+   "hits": 126,
+   "wall_s": 1.79,
+   "qps": 70.3
+  },
+  "4_threads": {
+   "n": 252,
+   "mean": 54.28,
+   "p50": 53.72,
+   "p95": 59.86,
+   "p99": 62.44,
+   "max": 65.08,
+   "calls": 252,
+   "hits": 252,
+   "wall_s": 3.43,
+   "qps": 73.5
+  },
+  "6_threads": {
+   "n": 378,
+   "mean": 82.53,
+   "p50": 81.24,
+   "p95": 91.31,
+   "p99": 96.97,
+   "max": 99.54,
+   "calls": 378,
+   "hits": 378,
+   "wall_s": 5.21,
+   "qps": 72.5
+  }
+ },
+ "redis_keys_final": {
+  "total_keys": 281,
+  "by_category": {
+   "retrieval_exact": {
+    "keys": 30,
+    "bytes": 19356,
+    "avg_bytes": 645
+   },
+   "retrieval_dense": {
+    "keys": 63,
+    "bytes": 80347,
+    "avg_bytes": 1275
+   },
+   "retrieval_final": {
+    "keys": 63,
+    "bytes": 136131,
+    "avg_bytes": 2161
+   },
+   "embedding": {
+    "keys": 62,
+    "bytes": 344648,
+    "avg_bytes": 5559
+   },
+   "retrieval_sparse": {
+    "keys": 63,
+    "bytes": 80763,
+    "avg_bytes": 1282
+   }
+  }
+ },
+ "cache_snapshot": {
+  "scope": "process",
+  "configured": true,
+  "available": true,
+  "since": 1793776469.1458473,
+  "categories": {
+   "answer": {
+    "hit": 0,
+    "miss": 0,
+    "error": 0,
+    "bypass": 0,
+    "write": 0,
+    "write_skipped": 0,
+    "malformed": 0,
+    "stale": 0,
+    "collapsed": 0,
+    "peer_hit": 0,
+    "lease_acquired": 0,
+    "lease_timeout": 0,
+    "avoided_model_calls": 0,
+    "hit_rate": null,
+    "served_without_compute": 0,
+    "lookup_p50_ms": null,
+    "lookup_p95_ms": null,
+    "lookup_p99_ms": null,
+    "write_p50_ms": null,
+    "write_p95_ms": null,
+    "est_time_saved_ms": 0.0,
+    "enabled": false
+   },
+   "embedding": {
+    "hit": 0,
+    "miss": 125,
+    "error": 0,
+    "bypass": 0,
+    "write": 125,
+    "write_skipped": 0,
+    "malformed": 0,
+    "stale": 0,
+    "collapsed": 0,
+    "peer_hit": 0,
+    "lease_acquired": 125,
+    "lease_timeout": 0,
+    "avoided_model_calls": 0,
+    "hit_rate": 0.0,
+    "served_without_compute": 0,
+    "lookup_p50_ms": 0.744,
+    "lookup_p95_ms": 0.985,
+    "lookup_p99_ms": 1.176,
+    "write_p50_ms": 0.939,
+    "write_p95_ms": 1.16,
+    "est_time_saved_ms": 0.0,
+    "enabled": true
+   },
+   "rerank": {
+    "hit": 0,
+    "miss": 63,
+    "error": 0,
+    "bypass": 0,
+    "write": 63,
+    "write_skipped": 0,
+    "malformed": 0,
+    "stale": 0,
+    "collapsed": 0,
+    "peer_hit": 0,
+    "lease_acquired": 63,
+    "lease_timeout": 0,
+    "avoided_model_calls": 0,
+    "hit_rate": 0.0,
+    "served_without_compute": 0,
+    "lookup_p50_ms": 0.718,
+    "lookup_p95_ms": 0.861,
+    "lookup_p99_ms": 0.908,
+    "write_p50_ms": 0.758,
+    "write_p95_ms": 0.891,
+    "est_time_saved_ms": 0.0,
+    "enabled": true
+   },
+   "retrieval_dense": {
+    "hit": 0,
+    "miss": 126,
+    "error": 0,
+    "bypass": 0,
+    "write": 126,
+    "write_skipped": 0,
+    "malformed": 0,
+    "stale": 0,
+    "collapsed": 0,
+    "peer_hit": 0,
+    "lease_acquired": 0,
+    "lease_timeout": 0,
+    "avoided_model_calls": 0,
+    "hit_rate": 0.0,
+    "served_without_compute": 0,
+    "lookup_p50_ms": 0.835,
+    "lookup_p95_ms": 1.105,
+    "lookup_p99_ms": 1.41,
+    "write_p50_ms": 0.917,
+    "write_p95_ms": 1.075,
+    "est_time_saved_ms": 0.0,
+    "enabled": true
+   },
+   "retrieval_exact": {
+    "hit": 0,
+    "miss": 60,
+    "error": 0,
+    "bypass": 0,
+    "write": 60,
+    "write_skipped": 0,
+    "malformed": 0,
+    "stale": 0,
+    "collapsed": 0,
+    "peer_hit": 0,
+    "lease_acquired": 0,
+    "lease_timeout": 0,
+    "avoided_model_calls": 0,
+    "hit_rate": 0.0,
+    "served_without_compute": 0,
+    "lookup_p50_ms": 0.673,
+    "lookup_p95_ms": 0.773,
+    "lookup_p99_ms": 0.807,
+    "write_p50_ms": 0.739,
+    "write_p95_ms": 0.84,
+    "est_time_saved_ms": 0.0,
+    "enabled": true
+   },
+   "retrieval_final": {
+    "hit": 819,
+    "miss": 126,
+    "error": 0,
+    "bypass": 0,
+    "write": 126,
+    "write_skipped": 0,
+    "malformed": 0,
+    "stale": 0,
+    "collapsed": 0,
+    "peer_hit": 0,
+    "lease_acquired": 126,
+    "lease_timeout": 0,
+    "avoided_model_calls": 0,
+    "hit_rate": 0.8667,
+    "served_without_compute": 819,
+    "lookup_p50_ms": 0.908,
+    "lookup_p95_ms": 11.873,
+    "lookup_p99_ms": 25.704,
+    "write_p50_ms": 0.936,
+    "write_p95_ms": 1.087,
+    "est_time_saved_ms": 70149.4,
+    "enabled": true
+   },
+   "retrieval_sparse": {
+    "hit": 0,
+    "miss": 126,
+    "error": 0,
+    "bypass": 0,
+    "write": 126,
+    "write_skipped": 0,
+    "malformed": 0,
+    "stale": 0,
+    "collapsed": 0,
+    "peer_hit": 0,
+    "lease_acquired": 0,
+    "lease_timeout": 0,
+    "avoided_model_calls": 0,
+    "hit_rate": 0.0,
+    "served_without_compute": 0,
+    "lookup_p50_ms": 0.697,
+    "lookup_p95_ms": 0.975,
+    "lookup_p99_ms": 1.075,
+    "write_p50_ms": 0.757,
+    "write_p95_ms": 0.872,
+    "est_time_saved_ms": 0.0,
+    "enabled": true
+   }
+  },
+  "invalidations": {},
+  "redis": {
+   "used_memory_bytes": 2017872,
+   "maxmemory_bytes": 268435456,
+   "memory_used_pct": 0.8,
+   "maxmemory_policy": "volatile-lru",
+   "evicted_keys": 0,
+   "expired_keys": 0,
+   "keyspace_hits": 2940,
+   "keyspace_misses": 1494,
+   "connected_clients": 2
+  },
+  "notes": [
+   "Counters are per worker process; the Redis block is global.",
+   "avoided_model_calls and est_time_saved_ms are estimates taken from what the original computation recorded."
+  ]
+ }
+}

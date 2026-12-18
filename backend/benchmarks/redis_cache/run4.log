@@ -1,0 +1,2 @@
+F: concurrent users x6
+wrote benchmarks\redis_cache\results_concurrency.json

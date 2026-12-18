@@ -1,0 +1,41 @@
+{
+ "workers": 3,
+ "passed": 1,
+ "total": 3,
+ "results": [
+  {
+   "scenario": "s3 a client disconnect ends the provider-side generation",
+   "passed": true,
+   "evidence": {
+    "aborted_at_ms": 19806,
+    "generation_arrivals": 1,
+    "generation_hangups_seen_by_provider": 1,
+    "generation_completed_anyway": 0,
+    "provider_active_after": 0
+   },
+   "seconds": 62.3
+  },
+  {
+   "scenario": "s6 a killed worker neither blocks the others nor leaks slots",
+   "passed": false,
+   "evidence": {
+    "killed_pid": 23844,
+    "ok_during_kill": "15/15",
+    "live_leases_left_in_redis": 2,
+    "after_kill_ok": "8/8",
+    "mock_max_active": 8,
+    "workers_alive_after": 3,
+    "failure_errors": []
+   },
+   "seconds": 443.5
+  },
+  {
+   "scenario": "s8",
+   "passed": false,
+   "evidence": {
+    "error": "AssertionError: {\"detail\":\"Authentication required.\"}"
+   },
+   "seconds": 17143.1
+  }
+ ]
+}

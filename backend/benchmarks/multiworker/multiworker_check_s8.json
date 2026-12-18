@@ -1,0 +1,86 @@
+{
+ "workers": 3,
+ "passed": 1,
+ "total": 1,
+ "results": [
+  {
+   "scenario": "s8 a threshold change reaches every worker; concurrent writers stay consistent",
+   "passed": true,
+   "evidence": {
+    "with_redis": {
+     "read_latency_s_p50": 2.7,
+     "changes": [
+      {
+       "to": "platform:v1",
+       "stale_seconds_after_write_returned": 0.0,
+       "reads_until_all_current": 24
+      },
+      {
+       "to": "platform:v2",
+       "stale_seconds_after_write_returned": 0.0,
+       "reads_until_all_current": 24
+      },
+      {
+       "to": "platform:v3",
+       "stale_seconds_after_write_returned": 0.0,
+       "reads_until_all_current": 24
+      }
+     ],
+     "concurrent_put_codes": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+     ],
+     "versions_after": [
+      11,
+      10,
+      9
+     ],
+     "active_rows": 1
+    },
+    "without_redis": {
+     "read_latency_s_p50": 2.8,
+     "changes": [
+      {
+       "to": "platform:v1",
+       "stale_seconds_after_write_returned": 0.0,
+       "reads_until_all_current": 24
+      },
+      {
+       "to": "platform:v2",
+       "stale_seconds_after_write_returned": 0.0,
+       "reads_until_all_current": 24
+      },
+      {
+       "to": "platform:v3",
+       "stale_seconds_after_write_returned": 0.0,
+       "reads_until_all_current": 24
+      }
+     ],
+     "concurrent_put_codes": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+     ],
+     "versions_after": [
+      11,
+      10,
+      9
+     ],
+     "active_rows": 1
+    }
+   },
+   "seconds": 116.0
+  }
+ ]
+}

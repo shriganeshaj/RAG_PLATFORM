@@ -1,0 +1,13 @@
+[13:27:22] p= 5000 o=100 c=1 ttft=5.679 total=7.444 tps=56.19 err=0 to=0 ptok=5011
+[13:27:33] p= 5000 o=100 c=1 ttft=7.512 total=9.87 tps=42.01 err=0 to=0 ptok=5003
+[13:27:44] p= 5000 o=100 c=1 ttft=8.344 total=11.528 tps=31.15 err=0 to=0 ptok=5029
+[13:27:55] p=  256 o=100 c=1 ttft=6.845 total=10.746 tps=25.39 err=0 to=0 ptok=379
+[13:28:05] p=  256 o=100 c=1 ttft=8.042 total=9.888 tps=53.67 err=0 to=0 ptok=370
+[13:28:16] p=  256 o=100 c=1 ttft=7.795 total=10.482 tps=36.86 err=0 to=0 ptok=349
+[13:28:26] p= 3000 o=100 c=1 ttft=7.374 total=9.932 tps=38.72 err=0 to=0 ptok=3090
+[13:28:35] p= 3000 o=100 c=1 ttft=7.025 total=9.71 tps=37.04 err=0 to=0 ptok=3110
+[13:28:46] p= 3000 o=100 c=1 ttft=7.82 total=10.42 tps=38.1 err=0 to=0 ptok=3089
+[13:28:55] p= 1000 o=100 c=1 ttft=7.231 total=8.843 tps=61.44 err=0 to=0 ptok=1079
+[13:29:03] p= 1000 o=100 c=1 ttft=5.423 total=7.855 tps=40.71 err=0 to=0 ptok=1119
+[13:29:11] p= 1000 o=100 c=1 ttft=6.136 total=8.612 tps=40.0 err=0 to=0 ptok=1121
+[13:29:11] done -> benchmarks\latency_opt\endpoint_bench_order_check.json

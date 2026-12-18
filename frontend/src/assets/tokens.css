@@ -1,0 +1,138 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — "Control Plane"
+
+   Light is the product's face: white panels on a barely-tinted canvas, hairline
+   lavender borders, one indigo-violet accent and soft status colours. The dark
+   theme (data-theme="dark") re-states the SAME semantic names, so every component
+   consumes --color-* and never has to know a second theme exists.
+
+   The accent picker (composables/useAccent.js) overrides the --color-accent
+   family inline on <html>, which outranks both blocks below, so a chosen accent
+   holds in light and dark alike.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Brand ───────────────────────────────────────────────────────────────── */
+  --dash-primary: #5b3fe0;
+  --dash-secondary: #4a2fc7;
+  --dash-success: #17a35a;
+  --dash-warning: #e8890c;
+  --dash-danger: #e0443e;
+  --dash-info: #3b82f6;
+
+  /* ── Surfaces: a white card on a barely-lavender canvas ──────────────────── */
+  --color-bg: #fafafd;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #f5f4fb;
+  --color-border: #e7e5f1;
+  --color-border-subtle: #f0eff7;
+  --color-border-strong: #d2cfe3;
+
+  /* ── Text ────────────────────────────────────────────────────────────────── */
+  --color-text: #1a1830;
+  --color-text-muted: #5d5b78;
+  --color-text-faint: #8d8ba6;
+  --color-data: var(--color-text);
+  --color-data-dim: rgba(26, 24, 48, 0.05);
+
+  /* ── Status (text uses the darker variants; fills use the *-dim washes) ──── */
+  --color-allow: #14894c;
+  --color-allow-dim: rgba(23, 163, 90, 0.11);
+  --color-allow-line: rgba(20, 137, 76, 0.28);
+  --color-block: #d23a34;
+  --color-block-dim: rgba(224, 68, 62, 0.10);
+  --color-block-line: rgba(210, 58, 52, 0.28);
+  --color-warn: #b86a00;
+  --color-warn-dim: rgba(232, 137, 12, 0.13);
+  --color-warn-line: rgba(184, 106, 0, 0.28);
+  --color-info: #2f6fdf;
+  --color-info-dim: rgba(59, 130, 246, 0.11);
+
+  /* ── Accent ──────────────────────────────────────────────────────────────── */
+  --color-accent: var(--dash-primary);
+  --color-accent-2: var(--dash-secondary);
+  --color-accent-contrast: #ffffff;
+  --color-accent-weak: rgba(91, 63, 224, 0.07);
+  --color-accent-soft: rgba(91, 63, 224, 0.12);
+  --color-accent-border: rgba(91, 63, 224, 0.30);
+  --gradient-accent: linear-gradient(135deg, #7a5cf0 0%, var(--dash-primary) 55%, var(--dash-secondary) 100%);
+  --gradient-accent-soft: linear-gradient(135deg, rgba(122, 92, 240, 0.12), rgba(74, 47, 199, 0.05));
+
+  /* ── Type ────────────────────────────────────────────────────────────────── */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* ── Spacing: 8pt grid ───────────────────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 56px;
+
+  /* ── Radius: soft, card-like ─────────────────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* ── Elevation: faint, cool-tinted ───────────────────────────────────────── */
+  --shadow-xs: 0 1px 2px rgba(40, 30, 90, 0.05);
+  --shadow-sm: 0 1px 3px rgba(40, 30, 90, 0.07), 0 1px 2px rgba(40, 30, 90, 0.04);
+  --shadow-md: 0 6px 18px rgba(40, 30, 90, 0.08), 0 2px 4px rgba(40, 30, 90, 0.04);
+  --shadow-lg: 0 16px 40px rgba(40, 30, 90, 0.14), 0 4px 10px rgba(40, 30, 90, 0.06);
+  --shadow-accent: 0 6px 16px rgba(91, 63, 224, 0.28);
+
+  /* ── Motion ──────────────────────────────────────────────────────────────── */
+  --transition-fast: 150ms ease-out;
+  --transition-base: 200ms ease-out;
+  --transition-slow: 250ms ease-out;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --dash-primary: #7c5cff;
+  --dash-secondary: #5b3fe0;
+  --color-bg: #0d0d15;
+  --color-surface: #14141f;
+  --color-surface-raised: #1b1b29;
+  --color-surface-sunken: #0a0a11;
+  --color-border: #272739;
+  --color-border-subtle: #1d1d2c;
+  --color-border-strong: #3a3a52;
+
+  --color-text: #f2f1fb;
+  --color-text-muted: #b6b4cd;
+  --color-text-faint: #8c8aa6;
+  --color-data-dim: rgba(242, 241, 251, 0.06);
+
+  --color-allow: #34d399;
+  --color-allow-dim: rgba(52, 211, 153, 0.13);
+  --color-allow-line: rgba(52, 211, 153, 0.32);
+  --color-block: #f87171;
+  --color-block-dim: rgba(248, 113, 113, 0.13);
+  --color-block-line: rgba(248, 113, 113, 0.34);
+  --color-warn: #fbbf24;
+  --color-warn-dim: rgba(251, 191, 36, 0.13);
+  --color-warn-line: rgba(251, 191, 36, 0.34);
+  --color-info: #60a5fa;
+  --color-info-dim: rgba(96, 165, 250, 0.14);
+
+  --color-accent-weak: rgba(139, 115, 255, 0.10);
+  --color-accent-soft: rgba(139, 115, 255, 0.18);
+  --color-accent-border: rgba(139, 115, 255, 0.42);
+  --gradient-accent-soft: linear-gradient(135deg, rgba(139, 115, 255, 0.16), rgba(91, 63, 224, 0.06));
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.26);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.46), 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-accent: 0 6px 18px rgba(91, 63, 224, 0.4);
+
+  color-scheme: dark;
+}

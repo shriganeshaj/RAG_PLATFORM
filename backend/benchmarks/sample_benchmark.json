@@ -1,0 +1,16 @@
+[
+  {
+    "id": "q1",
+    "question": "What vector database does the platform use?",
+    "collection_id": "REPLACE_WITH_YOUR_COLLECTION_ID",
+    "relevant_document_ids": ["REPLACE_WITH_RELEVANT_DOC_ID"],
+    "answer": "ChromaDB"
+  },
+  {
+    "id": "q2",
+    "question": "How are dense and sparse search results combined?",
+    "collection_id": "REPLACE_WITH_YOUR_COLLECTION_ID",
+    "relevant_document_ids": ["REPLACE_WITH_RELEVANT_DOC_ID"],
+    "answer": "Reciprocal Rank Fusion (or weighted score fusion)."
+  }
+]

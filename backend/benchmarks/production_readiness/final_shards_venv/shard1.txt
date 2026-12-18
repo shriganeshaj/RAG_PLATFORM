@@ -1,0 +1,19 @@
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 41%]
+........................................................................ [ 55%]
+........................................................................ [ 69%]
+........................................................................ [ 82%]
+........................................................................ [ 96%]
+.................                                                        [100%]
+============================== warnings summary ===============================
+data\quality_eval\ragenv\Lib\site-packages\starlette\formparsers.py:12
+  D:\OneDrive - MKCL\mkcl\rag-platform\backend\data\quality_eval\ragenv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+tests/test_production_hardening.py::test_a_decompression_bomb_png_is_not_decoded
+  D:\OneDrive - MKCL\mkcl\rag-platform\backend\data\quality_eval\ragenv\Lib\site-packages\PIL\Image.py:3578: DecompressionBombWarning: Image size (169000000 pixels) exceeds limit of 100000000 pixels, could be decompression bomb DOS attack.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+521 passed, 2 warnings in 235.65s (0:03:55)

@@ -1,0 +1,11 @@
+# Optional evaluation dependencies — for cross-validating our in-house retrieval
+# metrics against the RAGAS framework. NOT required to run the app.
+#
+#   pip install -r requirements/eval.txt
+#
+# RAGAS 0.1.x API is what app/services/evaluation/ragas_eval.py targets
+# (from ragas.metrics import context_precision, context_recall; evaluate(Dataset, ...)).
+# If you upgrade to ragas 0.2+, the metric imports/API change — pin as needed.
+ragas>=0.1.7,<0.2
+datasets>=2.16
+langchain-core>=0.1.0

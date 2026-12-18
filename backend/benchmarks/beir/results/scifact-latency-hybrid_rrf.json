@@ -1,0 +1,31 @@
+{
+  "dataset": "BEIR/scifact",
+  "strategy": "hybrid_rrf",
+  "queries": 150,
+  "concurrency": 1,
+  "finished_at": "2026-10-21 07:19:53Z",
+  "end_to_end_retrieval_ms": {
+    "p50": 543.6,
+    "p95": 1438.3,
+    "mean": 847.9
+  },
+  "query_embedding_ms": {
+    "p50": 529.4,
+    "p95": 1399.0,
+    "mean": 820.8
+  },
+  "vector_search_ms": {
+    "p50": 13.5,
+    "p95": 35.2,
+    "mean": 15.8
+  },
+  "bm25_search_ms": {
+    "p50": 14.1,
+    "p95": 52.1,
+    "mean": 20.6
+  },
+  "retrieval_excluding_embedding_ms": {
+    "p50": 19.9,
+    "p95": 56.1
+  }
+}

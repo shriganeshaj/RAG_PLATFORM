@@ -1,0 +1,171 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+......................F................................................. [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 31%]
+........................................................................ [ 35%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 66%]
+..sssss................................................................. [ 71%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+...................................................FFFF................. [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 93%]
+........................................................................ [ 97%]
+.....................................                                    [100%]
+================================== FAILURES ===================================
+____________________________ test_load_json_array _____________________________
+
+    def test_load_json_array():
+>       items = load_dataset("benchmarks/grounded_synthesis_benchmark.json")
+
+tests\test_benchmark_dataset.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = 'benchmarks/grounded_synthesis_benchmark.json'
+
+    def load_dataset(path: str) -> list[dict]:
+        p = Path(path)
+        if not p.exists():
+>           raise FileNotFoundError(f"Benchmark dataset not found: {path}")
+E           FileNotFoundError: Benchmark dataset not found: benchmarks/grounded_synthesis_benchmark.json
+
+scripts\run_grounded_benchmark.py:95: FileNotFoundError
+_____ test_every_anchor_in_the_benchmark_exists_in_its_synthetic_document _____
+
+    def test_every_anchor_in_the_benchmark_exists_in_its_synthetic_document():
+        """The gold set is only trustworthy if it is checkable: each anchor must occur in
+        the plain text of the document it names (documents built from the corpus
+        generator; the two real documents are validated at run time against what the
+        live parser produced)."""
+        sys.path.insert(0, str(BACKEND / "scripts"))
+        from build_quality_corpus import DOCS, plain_text  # noqa: E402
+    
+>       dataset = _dataset()
+
+tests\test_tables_dedup_and_quality_eval.py:281: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_tables_dedup_and_quality_eval.py:270: in _dataset
+    return json.loads((BACKEND / "benchmarks" / "quality" / "quality_benchmark.json").read_text(encoding="utf-8"))
+C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/OneDrive - MKCL/mkcl/rag-platform/backend/data/quality_eval/pytest_baseline/benchmarks/quality/quality_benchmark.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\OneDrive - MKCL\\mkcl\\rag-platform\\backend\\data\\quality_eval\\pytest_baseline\\benchmarks\\quality\\quality_benchmark.json'
+
+C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+______________ test_the_benchmark_covers_every_required_category ______________
+
+    def test_the_benchmark_covers_every_required_category():
+>       categories = {i["category"] for i in _dataset()["items"]}
+
+tests\test_tables_dedup_and_quality_eval.py:292: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_tables_dedup_and_quality_eval.py:270: in _dataset
+    return json.loads((BACKEND / "benchmarks" / "quality" / "quality_benchmark.json").read_text(encoding="utf-8"))
+C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/OneDrive - MKCL/mkcl/rag-platform/backend/data/quality_eval/pytest_baseline/benchmarks/quality/quality_benchmark.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\OneDrive - MKCL\\mkcl\\rag-platform\\backend\\data\\quality_eval\\pytest_baseline\\benchmarks\\quality\\quality_benchmark.json'
+
+C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+__ test_every_answerable_item_has_facts_and_every_unanswerable_item_has_none __
+
+    def test_every_answerable_item_has_facts_and_every_unanswerable_item_has_none():
+>       for item in _dataset()["items"]:
+
+tests\test_tables_dedup_and_quality_eval.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_tables_dedup_and_quality_eval.py:270: in _dataset
+    return json.loads((BACKEND / "benchmarks" / "quality" / "quality_benchmark.json").read_text(encoding="utf-8"))
+C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/OneDrive - MKCL/mkcl/rag-platform/backend/data/quality_eval/pytest_baseline/benchmarks/quality/quality_benchmark.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\OneDrive - MKCL\\mkcl\\rag-platform\\backend\\data\\quality_eval\\pytest_baseline\\benchmarks\\quality\\quality_benchmark.json'
+
+C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+___________ test_the_synthetic_corpus_on_disk_matches_the_generator ___________
+
+    def test_the_synthetic_corpus_on_disk_matches_the_generator():
+        sys.path.insert(0, str(BACKEND / "scripts"))
+        from build_quality_corpus import CORPUS_DIR, DOCS
+    
+        missing = [n for n in DOCS if not (CORPUS_DIR / n).exists()]
+>       assert not missing, f"run scripts/build_quality_corpus.py ({missing[:3]}...)"
+E       AssertionError: run scripts/build_quality_corpus.py (['kestrel_refund_policy_v1.docx', 'kestrel_refund_policy_v2.docx', 'kestrel_pricing_2024.docx']...)
+E       assert not ['kestrel_refund_policy_v1.docx', 'kestrel_refund_policy_v2.docx', 'kestrel_pricing_2024.docx', 'kestrel_security_whitepaper.pdf', 'kestrel_incident_runbook.pdf', 'kestrel_org_directory.docx', ...]
+
+tests\test_tables_dedup_and_quality_eval.py:307: AssertionError
+============================ slowest 15 durations =============================
+5.81s call     tests/test_ragas_eval.py::test_ragas_available_returns_bool
+3.67s call     tests/test_dashboard_authz.py::test_user_list_total_filters_and_pagination
+3.63s call     tests/test_collection_visibility.py::test_direct_access_to_someone_elses_collection_is_refused
+3.50s teardown tests/test_admin_dashboard.py::test_anonymous_callers_get_401[/api/admin/capabilities]
+2.91s call     tests/test_collection_visibility.py::test_only_someone_with_manage_rights_can_change_visibility
+2.86s call     tests/test_tenant_isolation.py::test_cancelling_an_inflight_answer_is_limited_to_the_asker_and_managers
+2.80s call     tests/test_admin_dashboard.py::test_overview_is_confined_to_the_admins_tenant
+2.70s teardown tests/test_tenant_isolation.py::test_chat_request_bounds_are_enforced[override4]
+2.68s call     tests/test_admin_dashboard.py::test_reindex_requires_admin_and_a_signed_in_caller
+2.64s call     tests/test_collection_visibility.py::test_a_tenant_admin_sees_every_collection_in_their_tenant
+2.46s call     tests/test_concurrency.py::test_concurrent_metadata_writes_and_reads_do_not_deadlock
+2.45s setup    tests/test_tenant_isolation.py::test_chat_request_bounds_are_enforced[override2]
+2.45s setup    tests/test_tenant_isolation.py::test_summary_shortcut_never_serves_a_restricted_documents_summary
+2.44s call     tests/test_entity_clone.py::test_clone_from_carries_entities_when_enabled
+2.35s call     tests/test_admin_gate.py::test_regular_admin_cannot_demote_another_admin
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_redis_layer.py:107: no Redis at redis://127.0.0.1:6380/15
+SKIPPED [1] tests\test_redis_layer.py:127: no Redis at redis://127.0.0.1:6380/15
+SKIPPED [1] tests\test_redis_layer.py:145: no Redis at redis://127.0.0.1:6380/15
+SKIPPED [1] tests\test_redis_layer.py:156: no Redis at redis://127.0.0.1:6380/15
+SKIPPED [1] tests\test_redis_layer.py:171: no Redis at redis://127.0.0.1:6380/15
+FAILED tests/test_benchmark_dataset.py::test_load_json_array - FileNotFoundEr...
+FAILED tests/test_tables_dedup_and_quality_eval.py::test_every_anchor_in_the_benchmark_exists_in_its_synthetic_document
+FAILED tests/test_tables_dedup_and_quality_eval.py::test_the_benchmark_covers_every_required_category
+FAILED tests/test_tables_dedup_and_quality_eval.py::test_every_answerable_item_has_facts_and_every_unanswerable_item_has_none
+FAILED tests/test_tables_dedup_and_quality_eval.py::test_the_synthetic_corpus_on_disk_matches_the_generator

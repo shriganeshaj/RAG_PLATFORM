@@ -1,0 +1,115 @@
+
+== A. authentication and roles / B. tenant isolation / C. trace access (live) ==
+PASS anonymous: /healthz and /readyz are open
+PASS anonymous: /api/health is a bare status
+PASS anonymous: GET /api/collections is refused
+PASS anonymous: GET /api/auth/me is refused
+PASS anonymous: GET /api/traces is refused
+PASS anonymous: GET /api/progress is refused
+PASS anonymous: GET /api/admin/capabilities is refused
+PASS anonymous: GET /api/analytics/overview is refused
+PASS anonymous: GET /api/audit is refused
+PASS anonymous: GET /api/mcp/thresholds is refused
+PASS anonymous: GET /api/metrics/summary is refused
+PASS anonymous: GET /api/entities is refused
+PASS anonymous: POST /api/chat is refused
+PASS anonymous: POST /api/upload is refused
+PASS viewer_a   GET  /api/auth/me -> (200,)
+PASS user_a     GET  /api/auth/me -> (200,)
+PASS manager_a  GET  /api/auth/me -> (200,)
+PASS admin_a    GET  /api/auth/me -> (200,)
+PASS root       GET  /api/auth/me -> (200,)
+PASS viewer_a   GET  /api/collections -> (200,)
+PASS user_a     GET  /api/collections -> (200,)
+PASS manager_a  GET  /api/collections -> (200,)
+PASS admin_a    GET  /api/collections -> (200,)
+PASS root       GET  /api/collections -> (200,)
+PASS manager_a  GET  /api/traces -> (200,)
+PASS admin_a    GET  /api/traces -> (200,)
+PASS root       GET  /api/traces -> (200,)
+PASS viewer_a   GET  /api/traces -> (403,)
+PASS user_a     GET  /api/traces -> (403,)
+PASS manager_a  GET  /api/metrics/summary -> (200,)
+PASS admin_a    GET  /api/metrics/summary -> (200,)
+PASS root       GET  /api/metrics/summary -> (200,)
+PASS viewer_a   GET  /api/metrics/summary -> (403,)
+PASS user_a     GET  /api/metrics/summary -> (403,)
+PASS admin_a    GET  /api/admin/capabilities -> (200,)
+PASS root       GET  /api/admin/capabilities -> (200,)
+PASS manager_a  GET  /api/admin/capabilities -> (403,)
+PASS user_a     GET  /api/admin/capabilities -> (403,)
+PASS viewer_a   GET  /api/admin/capabilities -> (403,)
+PASS admin_a    GET  /api/audit -> (200,)
+PASS root       GET  /api/audit -> (200,)
+PASS manager_a  GET  /api/audit -> (403,)
+PASS user_a     GET  /api/audit -> (403,)
+PASS viewer_a   GET  /api/audit -> (403,)
+PASS admin_a    GET  /api/auth/admin/users -> (200,)
+PASS root       GET  /api/auth/admin/users -> (200,)
+PASS manager_a  GET  /api/auth/admin/users -> (403,)
+PASS user_a     GET  /api/auth/admin/users -> (403,)
+PASS viewer_a   GET  /api/auth/admin/users -> (403,)
+PASS root       GET  /api/analytics/overview -> (200,)
+PASS admin_a    GET  /api/analytics/overview -> (403,)
+PASS manager_a  GET  /api/analytics/overview -> (403,)
+PASS user_a     GET  /api/analytics/overview -> (403,)
+PASS viewer_a   GET  /api/analytics/overview -> (403,)
+PASS root       GET  /api/admin/config -> (200,)
+PASS admin_a    GET  /api/admin/config -> (403,)
+PASS manager_a  GET  /api/admin/config -> (403,)
+PASS user_a     GET  /api/admin/config -> (403,)
+PASS root       PUT  /api/mcp/thresholds -> (200,)
+PASS admin_a    PUT  /api/mcp/thresholds -> (403,)
+PASS manager_a  PUT  /api/mcp/thresholds -> (403,)
+PASS user_a     PUT  /api/mcp/thresholds -> (403,)
+PASS viewer_a   PUT  /api/mcp/thresholds -> (403,)
+PASS user_a     POST /api/collections -> (200,)
+PASS manager_a  POST /api/collections -> (200,)
+PASS admin_a    POST /api/collections -> (200,)
+PASS root       POST /api/collections -> (200,)
+PASS viewer_a   POST /api/collections -> (403,)
+PASS /api/health: a tenant manager gets a bare status
+PASS /api/health: a super_admin gets the platform detail
+PASS user_a: uploads a document to their own collection
+PASS the uploaded document is ingested and ready (real embedding endpoint, TLS verification ON)
+PASS tenant_b user cannot reach tenant A's data: GET /api/collections/<A>
+PASS tenant_b user cannot reach tenant A's data: GET /api/documents
+PASS tenant_b user cannot reach tenant A's data: GET /api/documents/<doc>
+PASS tenant_b user cannot reach tenant A's data: GET /api/documents/<doc>/nodes
+PASS tenant_b user cannot reach tenant A's data: DELETE /api/documents/<doc>
+PASS tenant_b user cannot reach tenant A's data: DELETE /api/collections/<A>
+PASS tenant_b user cannot reach tenant A's data: POST /api/chat
+PASS tenant_b user cannot reach tenant A's data: POST /api/chat/stream
+PASS tenant_b user cannot reach tenant A's data: POST /api/summarize
+PASS tenant_b user cannot reach tenant A's data: GET /api/entities
+PASS tenant_b user cannot reach tenant A's data: GET /api/collections/<A>/grants
+PASS tenant_b user cannot reach tenant A's data: PATCH /api/collections/<A>/visibility
+PASS tenant_b user cannot reach tenant A's data: GET /api/progress/<doc>
+PASS tenant_b user cannot reach tenant A's data: POST /api/evaluate/compare
+PASS tenant_b user cannot upload into tenant A's collection
+PASS tenant_b's collection list does not contain tenant A's
+PASS tenant_b admin cannot list tenant A's users
+PASS tenant_b ADMIN cannot read tenant A's documents either
+PASS user2_a: cannot list documents of user_a's PRIVATE collection
+PASS manager_a: cannot list documents of user_a's PRIVATE collection
+PASS viewer_a: cannot list documents of user_a's PRIVATE collection
+PASS admin_a (tenant admin): can
+PASS user_a: still can
+PASS owner restricts a document to themselves
+PASS manager cannot read the restricted document
+PASS manager cannot LIST its grants
+PASS manager cannot grant THEMSELVES access to it
+PASS ...and still cannot read it afterwards
+PASS manager cannot delete it
+PASS user_a: asks a question (real LLM)
+PASS user_a (plain 'user' role) can read the verdict of their OWN answer
+PASS ...with the answer and the quality-gate decision
+PASS ...but without the prompt / retrieved passages
+PASS a different plain user cannot read that trace
+PASS tenant_b cannot read that trace
+PASS a MANAGER cannot read a trace of someone's PRIVATE knowledge base (it holds the questions and passages)
+PASS the tenant ADMIN can read it, with the spans (operational access)
+PASS a plain user still cannot LIST traces
+work directory kept: C:\Users\SHRIGA~1\AppData\Local\Temp\prodcheck_w_kasv2c
+
+110/110 checks passed

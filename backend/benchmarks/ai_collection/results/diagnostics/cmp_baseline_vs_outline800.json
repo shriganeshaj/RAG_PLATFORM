@@ -1,0 +1,229 @@
+{
+ "summary": {
+  "dense.hit@5": {
+   "mean_delta": 0.127,
+   "ci95": [
+    0.0317,
+    0.2222
+   ],
+   "wins": 9,
+   "losses": 1,
+   "ties": 53,
+   "sign_test_p": 0.0215,
+   "credible": true
+  },
+  "dense.hit@10": {
+   "mean_delta": 0.0952,
+   "ci95": [
+    0.0317,
+    0.1746
+   ],
+   "wins": 6,
+   "losses": 0,
+   "ties": 57,
+   "sign_test_p": 0.0312,
+   "credible": true
+  },
+  "dense.hit@20": {
+   "mean_delta": 0.0317,
+   "ci95": [
+    0.0,
+    0.0794
+   ],
+   "wins": 2,
+   "losses": 0,
+   "ties": 61,
+   "sign_test_p": 0.5,
+   "credible": false
+  },
+  "dense.MRR@10": {
+   "mean_delta": 0.1605,
+   "ci95": [
+    0.0884,
+    0.2405
+   ],
+   "wins": 21,
+   "losses": 2,
+   "ties": 40,
+   "sign_test_p": 0.0001,
+   "credible": true
+  },
+  "sparse.hit@5": {
+   "mean_delta": 0.0317,
+   "ci95": [
+    0.0,
+    0.0794
+   ],
+   "wins": 2,
+   "losses": 0,
+   "ties": 61,
+   "sign_test_p": 0.5,
+   "credible": false
+  },
+  "sparse.hit@10": {
+   "mean_delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "ties": 63,
+   "sign_test_p": 1.0,
+   "credible": false
+  },
+  "sparse.hit@20": {
+   "mean_delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "ties": 63,
+   "sign_test_p": 1.0,
+   "credible": false
+  },
+  "sparse.MRR@10": {
+   "mean_delta": 0.0467,
+   "ci95": [
+    0.0053,
+    0.0952
+   ],
+   "wins": 8,
+   "losses": 1,
+   "ties": 54,
+   "sign_test_p": 0.0391,
+   "credible": true
+  },
+  "rrf.hit@5": {
+   "mean_delta": 0.0476,
+   "ci95": [
+    -0.0159,
+    0.1111
+   ],
+   "wins": 4,
+   "losses": 1,
+   "ties": 58,
+   "sign_test_p": 0.375,
+   "credible": false
+  },
+  "rrf.hit@10": {
+   "mean_delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "ties": 63,
+   "sign_test_p": 1.0,
+   "credible": false
+  },
+  "rrf.hit@20": {
+   "mean_delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "ties": 63,
+   "sign_test_p": 1.0,
+   "credible": false
+  },
+  "rrf.MRR@10": {
+   "mean_delta": 0.0624,
+   "ci95": [
+    -0.0021,
+    0.1267
+   ],
+   "wins": 15,
+   "losses": 6,
+   "ties": 42,
+   "sign_test_p": 0.0784,
+   "credible": false
+  },
+  "pool.hit@5": {
+   "mean_delta": 0.0476,
+   "ci95": [
+    -0.0159,
+    0.1111
+   ],
+   "wins": 4,
+   "losses": 1,
+   "ties": 58,
+   "sign_test_p": 0.375,
+   "credible": false
+  },
+  "pool.hit@10": {
+   "mean_delta": 0.0159,
+   "ci95": [
+    -0.0317,
+    0.0635
+   ],
+   "wins": 2,
+   "losses": 1,
+   "ties": 60,
+   "sign_test_p": 1.0,
+   "credible": false
+  },
+  "pool.hit@20": {
+   "mean_delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "ties": 63,
+   "sign_test_p": 1.0,
+   "credible": false
+  },
+  "pool.MRR@10": {
+   "mean_delta": 0.0604,
+   "ci95": [
+    -0.0003,
+    0.1225
+   ],
+   "wins": 15,
+   "losses": 6,
+   "ties": 42,
+   "sign_test_p": 0.0784,
+   "credible": false
+  },
+  "pool_factcov@5": {
+   "mean_delta": 0.0476,
+   "ci95": [
+    -0.0159,
+    0.1111
+   ],
+   "wins": 5,
+   "losses": 1,
+   "ties": 57,
+   "sign_test_p": 0.2188,
+   "credible": false
+  },
+  "pool_factcov@10": {
+   "mean_delta": 0.0397,
+   "ci95": [
+    -0.0079,
+    0.0873
+   ],
+   "wins": 4,
+   "losses": 1,
+   "ties": 58,
+   "sign_test_p": 0.375,
+   "credible": false
+  }
+ },
+ "fixed": [
+  "ab-07",
+  "cs-04",
+  "cs-09",
+  "rp-13"
+ ],
+ "regressed": [
+  "cs-08"
+ ]
+}

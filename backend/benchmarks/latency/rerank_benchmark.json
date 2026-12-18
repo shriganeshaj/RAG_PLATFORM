@@ -1,0 +1,3571 @@
+{
+  "variants": [
+    {
+      "variant": "ce:cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "questions": 86,
+      "model_load_s": 56.5,
+      "hit@k": 0.9583,
+      "mrr@k": 0.8819,
+      "ndcg@k": 0.849,
+      "fact_coverage@k": 0.9155,
+      "full_fact_coverage_rate": 0.8611,
+      "latency_p50_ms": 2487.6,
+      "latency_p95_ms": 4201.7,
+      "latency_p99_ms": 5409.7,
+      "fallback_count": 0,
+      "unanswerable_top_score_mean": 0.4604,
+      "answerable_top_score_mean": 0.8424,
+      "rows": [
+        {
+          "id": "k-cmp-01",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 1168.1,
+          "fallbacks": [],
+          "top_score": 0.9681,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-02",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 1894.2,
+          "fallbacks": [],
+          "top_score": 0.9926,
+          "final_count": 4,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-03",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 2053.9,
+          "fallbacks": [],
+          "top_score": 0.9615,
+          "final_count": 4,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.7328286204777911,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-04",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 2009.8,
+          "fallbacks": [],
+          "top_score": 0.9766,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-05",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 1801.1,
+          "fallbacks": [],
+          "top_score": 0.7617,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6934264036172708,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-06",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 2426.6,
+          "fallbacks": [],
+          "top_score": 0.6319,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-con-01",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 2615.4,
+          "fallbacks": [],
+          "top_score": 0.0541,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-con-02",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 2189.1,
+          "fallbacks": [],
+          "top_score": 0.9926,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-con-03",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 3328.4,
+          "fallbacks": [],
+          "top_score": 0.9636,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-con-04",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 4434.1,
+          "fallbacks": [],
+          "top_score": 0.8347,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-con-05",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 5042.2,
+          "fallbacks": [],
+          "top_score": 0.9941,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-con-06",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 2313.4,
+          "fallbacks": [],
+          "top_score": 0.9771,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-01",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 2306.5,
+          "fallbacks": [],
+          "top_score": 0.9991,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-02",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 2097.5,
+          "fallbacks": [],
+          "top_score": 0.9996,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-03",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 1496.6,
+          "fallbacks": [],
+          "top_score": 0.9991,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-04",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 2788.6,
+          "fallbacks": [],
+          "top_score": 0.9984,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-05",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 2932.9,
+          "fallbacks": [],
+          "top_score": 0.9993,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8772153153380493,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-06",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 1274.2,
+          "fallbacks": [],
+          "top_score": 0.9975,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-gap-01",
+          "category": "partial",
+          "answerable": true,
+          "latency_ms": 2209.1,
+          "fallbacks": [],
+          "top_score": 0.4188,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-gap-02",
+          "category": "partial",
+          "answerable": true,
+          "latency_ms": 2832.5,
+          "fallbacks": [],
+          "top_score": 0.9581,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-gap-03",
+          "category": "partial",
+          "answerable": true,
+          "latency_ms": 2434.3,
+          "fallbacks": [],
+          "top_score": 0.9839,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-01",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 3261.7,
+          "fallbacks": [],
+          "top_score": 0.9891,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-hop-02",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 2442.8,
+          "fallbacks": [],
+          "top_score": 0.7102,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.2960819109658652,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-hop-03",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 3932.8,
+          "fallbacks": [],
+          "top_score": 0.5688,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8318724637288826,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-04",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 2212.6,
+          "fallbacks": [],
+          "top_score": 0.9983,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-05",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 3090.6,
+          "fallbacks": [],
+          "top_score": 0.9901,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-01",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 3247.8,
+          "fallbacks": [],
+          "top_score": 0.9932,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-02",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 4435.8,
+          "fallbacks": [],
+          "top_score": 0.4747,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-03",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 3087.7,
+          "fallbacks": [],
+          "top_score": 0.9951,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-04",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 2934.8,
+          "fallbacks": [],
+          "top_score": 0.9558,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-05",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 3239.0,
+          "fallbacks": [],
+          "top_score": 0.9998,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-06",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 2487.6,
+          "fallbacks": [],
+          "top_score": 0.1767,
+          "final_count": 1,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "fact_coverage": 0.0
+        },
+        {
+          "id": "k-ins-01",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 1894.6,
+          "fallbacks": [],
+          "top_score": 0.0,
+          "final_count": 1
+        },
+        {
+          "id": "k-ins-02",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 2002.2,
+          "fallbacks": [],
+          "top_score": 0.9021,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-03",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 1816.0,
+          "fallbacks": [],
+          "top_score": 0.764,
+          "final_count": 3
+        },
+        {
+          "id": "k-ins-04",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 1812.1,
+          "fallbacks": [],
+          "top_score": 0.8461,
+          "final_count": 2
+        },
+        {
+          "id": "k-ins-05",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 1758.1,
+          "fallbacks": [],
+          "top_score": 0.0818,
+          "final_count": 1
+        },
+        {
+          "id": "k-ins-06",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 2422.9,
+          "fallbacks": [],
+          "top_score": 0.5477,
+          "final_count": 2
+        },
+        {
+          "id": "k-ins-07",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 3351.3,
+          "fallbacks": [],
+          "top_score": 0.9207,
+          "final_count": 2
+        },
+        {
+          "id": "k-ins-08",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 2926.8,
+          "fallbacks": [],
+          "top_score": 0.8785,
+          "final_count": 2
+        },
+        {
+          "id": "k-ins-09",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 2201.4,
+          "fallbacks": [],
+          "top_score": 0.0139,
+          "final_count": 1
+        },
+        {
+          "id": "k-ins-10",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 2515.2,
+          "fallbacks": [],
+          "top_score": 0.9793,
+          "final_count": 1
+        },
+        {
+          "id": "k-proc-01",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 2402.2,
+          "fallbacks": [],
+          "top_score": 0.9992,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-proc-02",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 2546.4,
+          "fallbacks": [],
+          "top_score": 0.9986,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-proc-03",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 3342.4,
+          "fallbacks": [],
+          "top_score": 0.9993,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-01",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 2185.1,
+          "fallbacks": [],
+          "top_score": 0.9951,
+          "final_count": 4,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-02",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 2234.8,
+          "fallbacks": [],
+          "top_score": 0.9786,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-03",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 2009.8,
+          "fallbacks": [],
+          "top_score": 0.9421,
+          "final_count": 4,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-04",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 2038.7,
+          "fallbacks": [],
+          "top_score": 0.9832,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-05",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 2006.7,
+          "fallbacks": [],
+          "top_score": 0.9984,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6508205185601091,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-06",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 3361.1,
+          "fallbacks": [],
+          "top_score": 0.9848,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-07",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 3168.0,
+          "fallbacks": [],
+          "top_score": 0.9975,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-08",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 2090.2,
+          "fallbacks": [],
+          "top_score": 0.9855,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-09",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 2156.5,
+          "fallbacks": [],
+          "top_score": 0.9448,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9469024295259745,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-10",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 1978.1,
+          "fallbacks": [],
+          "top_score": 0.9893,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-ver-01",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 2557.2,
+          "fallbacks": [],
+          "top_score": 0.9957,
+          "final_count": 4,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-ver-02",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 2408.3,
+          "fallbacks": [],
+          "top_score": 0.9816,
+          "final_count": 4,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-ver-03",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 2004.0,
+          "fallbacks": [],
+          "top_score": 0.9678,
+          "final_count": 4,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-xdoc-01",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 1730.5,
+          "fallbacks": [],
+          "top_score": 0.9553,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-xdoc-02",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 2348.1,
+          "fallbacks": [],
+          "top_score": 0.8985,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.7039180890341347,
+          "fact_coverage": 0.75
+        },
+        {
+          "id": "k-xdoc-03",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 2182.0,
+          "fallbacks": [],
+          "top_score": 0.7958,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6366824387328317,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-xdoc-04",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 2282.0,
+          "fallbacks": [],
+          "top_score": 0.9645,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.5307212739772434,
+          "fact_coverage": 0.6666666666666666
+        },
+        {
+          "id": "k-xdoc-05",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 1333.8,
+          "fallbacks": [],
+          "top_score": 0.8246,
+          "final_count": 4,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9060254355346823,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-cmp-01",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 3341.7,
+          "fallbacks": [],
+          "top_score": 0.9866,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-cmp-02",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 5409.7,
+          "fallbacks": [],
+          "top_score": 0.9855,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-fact-01",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 4047.4,
+          "fallbacks": [],
+          "top_score": 0.9876,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-fact-02",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 3464.4,
+          "fallbacks": [],
+          "top_score": 0.9496,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-fact-03",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 3074.5,
+          "fallbacks": [],
+          "top_score": 0.9703,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-fact-04",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 2698.4,
+          "fallbacks": [],
+          "top_score": 0.1176,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-hop-01",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 3006.0,
+          "fallbacks": [],
+          "top_score": 0.4903,
+          "final_count": 4,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-ins-01",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 3343.6,
+          "fallbacks": [],
+          "top_score": 0.2035,
+          "final_count": 1
+        },
+        {
+          "id": "p-ins-02",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 3346.9,
+          "fallbacks": [],
+          "top_score": 0.0008,
+          "final_count": 1
+        },
+        {
+          "id": "p-proc-01",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 4201.7,
+          "fallbacks": [],
+          "top_score": 0.5845,
+          "final_count": 1,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "fact_coverage": 0.0
+        },
+        {
+          "id": "p-tab-01",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 3417.4,
+          "fallbacks": [],
+          "top_score": 0.9116,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-tab-02",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 3512.5,
+          "fallbacks": [],
+          "top_score": 0.391,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-cmp-01",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 3134.6,
+          "fallbacks": [],
+          "top_score": 0.6648,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-cmp-02",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 2840.4,
+          "fallbacks": [],
+          "top_score": 0.5199,
+          "final_count": 1,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "fact_coverage": 0.0
+        },
+        {
+          "id": "s-fact-01",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 3106.6,
+          "fallbacks": [],
+          "top_score": 0.9997,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-02",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 2432.2,
+          "fallbacks": [],
+          "top_score": 0.6369,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-03",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 2294.9,
+          "fallbacks": [],
+          "top_score": 0.0437,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-04",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 2360.9,
+          "fallbacks": [],
+          "top_score": 0.9086,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-05",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 2901.3,
+          "fallbacks": [],
+          "top_score": 0.5552,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-ins-01",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 3378.5,
+          "fallbacks": [],
+          "top_score": 0.0,
+          "final_count": 1
+        },
+        {
+          "id": "s-ins-02",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 2970.5,
+          "fallbacks": [],
+          "top_score": 0.3077,
+          "final_count": 1
+        },
+        {
+          "id": "s-proc-01",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 2560.9,
+          "fallbacks": [],
+          "top_score": 0.6513,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-tab-01",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 3745.0,
+          "fallbacks": [],
+          "top_score": 0.8054,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        }
+      ]
+    },
+    {
+      "variant": "ce:BAAI/bge-reranker-base",
+      "questions": 86,
+      "model_load_s": 15.6,
+      "hit@k": 0.9861,
+      "mrr@k": 0.9491,
+      "ndcg@k": 0.9176,
+      "fact_coverage@k": 0.9583,
+      "full_fact_coverage_rate": 0.9306,
+      "latency_p50_ms": 15013.0,
+      "latency_p95_ms": 15041.2,
+      "latency_p99_ms": 15743.7,
+      "fallback_count": 76,
+      "unanswerable_top_score_mean": 0.0,
+      "answerable_top_score_mean": 0.1294,
+      "rows": [
+        {
+          "id": "k-cmp-01",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15041.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-02",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15743.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-03",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15030.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-04",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15061.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-05",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15061.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-06",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15013.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-con-01",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15017.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-con-02",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15012.0,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-con-03",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15021.9,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-con-04",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15018.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-con-05",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15015.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-con-06",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15015.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "fact_coverage": 0.0
+        },
+        {
+          "id": "k-fact-01",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15021.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-02",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15022.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-03",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15011.0,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-04",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15020.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-05",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15004.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-06",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15007.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-gap-01",
+          "category": "partial",
+          "answerable": true,
+          "latency_ms": 15017.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-gap-02",
+          "category": "partial",
+          "answerable": true,
+          "latency_ms": 15050.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-gap-03",
+          "category": "partial",
+          "answerable": true,
+          "latency_ms": 15029.9,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-01",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 15027.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9674679834891693,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-02",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 15017.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9060254355346823,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-03",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 15017.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-04",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 15025.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-05",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 15011.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-01",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 15022.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-02",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 15009.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-03",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 15028.0,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-04",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 15021.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-05",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 15019.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-06",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 15023.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-ins-01",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15017.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-02",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15018.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-03",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15008.0,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-04",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15014.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-05",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15009.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-06",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15014.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-07",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15008.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-08",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15015.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-09",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15008.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-10",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15006.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-proc-01",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 15014.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-proc-02",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 15011.0,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-proc-03",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 15017.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-01",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15010.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-02",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15005.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-03",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15015.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-04",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15004.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-05",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15007.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9469024295259745,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-06",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15012.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-07",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15002.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-08",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15018.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6509209298071326,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-09",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15003.9,
+          "fallbacks": [],
+          "top_score": 0.9078,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9060254355346823,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-10",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 14554.6,
+          "fallbacks": [],
+          "top_score": 0.9476,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-ver-01",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 13003.9,
+          "fallbacks": [],
+          "top_score": 0.6107,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-ver-02",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15016.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-ver-03",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 14164.7,
+          "fallbacks": [],
+          "top_score": 0.9665,
+          "final_count": 4,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-xdoc-01",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 11569.6,
+          "fallbacks": [],
+          "top_score": 0.9749,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-xdoc-02",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 15007.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9060254355346823,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-xdoc-03",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 15010.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8048099750039491,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-xdoc-04",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 15007.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9060254355346823,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-xdoc-05",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 10816.3,
+          "fallbacks": [],
+          "top_score": 0.9561,
+          "final_count": 4,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9060254355346823,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-cmp-01",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15005.0,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6934264036172708,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-cmp-02",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15013.0,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-fact-01",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15007.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-fact-02",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15014.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-fact-03",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15015.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-fact-04",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15007.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-hop-01",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 15004.9,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-ins-01",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15015.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "p-ins-02",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15009.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "p-proc-01",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 15018.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-tab-01",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15003.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-tab-02",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15014.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-cmp-01",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15009.9,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-cmp-02",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15011.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-01",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15007.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-02",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 14729.4,
+          "fallbacks": [],
+          "top_score": 0.9994,
+          "final_count": 2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-03",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 14944.7,
+          "fallbacks": [],
+          "top_score": 0.9972,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-04",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 14187.1,
+          "fallbacks": [],
+          "top_score": 0.9988,
+          "final_count": 1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-05",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15010.0,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-ins-01",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15014.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "s-ins-02",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15019.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "s-proc-01",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 14402.4,
+          "fallbacks": [],
+          "top_score": 0.9546,
+          "final_count": 3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-tab-01",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15004.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        }
+      ]
+    },
+    {
+      "variant": "ce:D:/rag-models/bge-reranker-v2-m3",
+      "questions": 86,
+      "model_load_s": 5.0,
+      "hit@k": 0.9861,
+      "mrr@k": 0.9468,
+      "ndcg@k": 0.9215,
+      "fact_coverage@k": 0.9583,
+      "full_fact_coverage_rate": 0.9306,
+      "latency_p50_ms": 15017.4,
+      "latency_p95_ms": 15029.7,
+      "latency_p99_ms": 15036.2,
+      "fallback_count": 86,
+      "unanswerable_top_score_mean": 0.0,
+      "answerable_top_score_mean": 0.0,
+      "rows": [
+        {
+          "id": "k-cmp-01",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15019.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-02",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15013.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-03",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15011.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-04",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15008.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-05",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15010.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-cmp-06",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15006.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-con-01",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15028.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-con-02",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15019.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-con-03",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15023.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-con-04",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15022.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "fact_coverage": 0.5
+        },
+        {
+          "id": "k-con-05",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15014.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-con-06",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15025.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "fact_coverage": 0.0
+        },
+        {
+          "id": "k-fact-01",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15035.0,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-02",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15024.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-03",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15013.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-04",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15019.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-05",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15029.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-fact-06",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15019.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-gap-01",
+          "category": "partial",
+          "answerable": true,
+          "latency_ms": 15014.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-gap-02",
+          "category": "partial",
+          "answerable": true,
+          "latency_ms": 15010.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-gap-03",
+          "category": "partial",
+          "answerable": true,
+          "latency_ms": 15015.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-01",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 15019.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9674679834891693,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-02",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 15012.0,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9060254355346823,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-03",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 15016.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-04",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 15020.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-hop-05",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 15017.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-01",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 15017.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-02",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 15008.0,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-03",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 15023.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-04",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 15021.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-05",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 15019.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-id-06",
+          "category": "identifier",
+          "answerable": true,
+          "latency_ms": 15016.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-ins-01",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15016.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-02",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15015.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-03",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15020.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-04",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15013.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-05",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15017.9,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-06",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15014.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-07",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15023.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-08",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15009.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-09",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15012.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-ins-10",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15010.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "k-proc-01",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 15023.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-proc-02",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 15014.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-proc-03",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 15019.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-01",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15020.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-02",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15008.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-03",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15022.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-04",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15008.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-05",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15020.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9469024295259745,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-06",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15012.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-07",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15010.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-08",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15025.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6509209298071326,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-09",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15017.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-tab-10",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15010.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-ver-01",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15022.7,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-ver-02",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15016.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-ver-03",
+          "category": "conflict",
+          "answerable": true,
+          "latency_ms": 15018.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-xdoc-01",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 15009.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-xdoc-02",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 15013.9,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9060254355346823,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-xdoc-03",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 15010.9,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8048099750039491,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-xdoc-04",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 15023.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9060254355346823,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "k-xdoc-05",
+          "category": "cross_document",
+          "answerable": true,
+          "latency_ms": 15018.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-cmp-01",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15036.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6934264036172708,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-cmp-02",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15033.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-fact-01",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15023.0,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-fact-02",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15021.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-fact-03",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15017.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-fact-04",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15022.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-hop-01",
+          "category": "multi_hop",
+          "answerable": true,
+          "latency_ms": 15009.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-ins-01",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15010.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "p-ins-02",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15020.6,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "p-proc-01",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 15013.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-tab-01",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15020.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "p-tab-02",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15022.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-cmp-01",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15010.3,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-cmp-02",
+          "category": "comparison",
+          "answerable": true,
+          "latency_ms": 15012.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-01",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15017.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-02",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15030.5,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-03",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15012.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-04",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15009.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-fact-05",
+          "category": "factual",
+          "answerable": true,
+          "latency_ms": 15014.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-ins-01",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15023.4,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "s-ins-02",
+          "category": "insufficient",
+          "answerable": false,
+          "latency_ms": 15022.2,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5
+        },
+        {
+          "id": "s-proc-01",
+          "category": "procedural",
+          "answerable": true,
+          "latency_ms": 15013.8,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "fact_coverage": 1.0
+        },
+        {
+          "id": "s-tab-01",
+          "category": "table",
+          "answerable": true,
+          "latency_ms": 15024.1,
+          "fallbacks": [
+            "rerank_timeout"
+          ],
+          "top_score": 0.0,
+          "final_count": 5,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "fact_coverage": 1.0
+        }
+      ]
+    }
+  ],
+  "report": "benchmarks\\latency\\baseline-c1.json",
+  "k": 5,
+  "finished_at": "2026-10-22 06:00:51Z"
+}

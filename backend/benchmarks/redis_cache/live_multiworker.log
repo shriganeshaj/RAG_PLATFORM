@@ -1,0 +1,10 @@
+stack up: http://127.0.0.1:51539, 3 workers, prefix mwfaa15b53:
+PASS  L1a first request computes (retrieval miss)  {"ms": 13484, "trace": "miss"}
+PASS  L1b the next 12 requests, on fresh connections, are all served from the cache  {"requests": 12, "ok": 12, "failed": 0, "retrieval_hits": 12, "rerank_hits": 12, "rerank_sources": {"hit": 12}, "retrieval_sources": {"hit": 12}, "served_by_redis": 12, "p50_ms": 3049, "max_ms": 4371, "errors": [], "identical_ranking": true}
+PASS  L2a document deleted through the API  {"status": 204, "victim_chunks_in_ranking": 15}
+PASS  L2b no worker serves the deleted document's chunks after the delete  {"requests": 12, "ok": 12, "failed": 0, "retrieval_hits": 11, "rerank_hits": 11, "rerank_sources": {"collapsed": 1, "": 1, "peer": 1, "hit": 9}, "retrieval_sources": {"collapsed": 1, "miss": 1, "peer": 1, "hit": 9}, "served_by_redis": 10, "p50_ms": 2712, "max_ms": 4066, "errors": [], "served_deleted
+PASS  L2c the new ranking is itself cached and consistent  {"hits": 11}
+PASS  L3a Redis shut down mid-run: every request still succeeds  {"requests": 8, "ok": 8, "failed": 0, "retrieval_hits": 0, "rerank_hits": 2, "rerank_sources": {"": 6, "collapsed": 2}, "retrieval_sources": {"None": 4, "miss": 4}, "served_by_redis": 0, "p50_ms": 9165, "max_ms": 9327, "errors": []}
+PASS  L3b ...and none of them was served by Redis (sharing with a concurrent identical request in the same worker is not Redis)  {"rerank_sources": {"": 6, "collapsed": 2}, "retrieval_sources": {"None": 4, "miss": 4}}
+PASS  L3c Redis restarted: caching resumes without a restart of the app  {"requests": 9, "ok": 9, "failed": 0, "retrieval_hits": 8, "rerank_hits": 8, "rerank_sources": {"": 1, "hit": 8}, "retrieval_sources": {"miss": 1, "hit": 8}, "served_by_redis": 8, "p50_ms": 903, "max_ms": 1894, "errors": []}
+wrote benchmarks\redis_cache\live_multiworker.json

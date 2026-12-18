@@ -1,0 +1,3 @@
+O: paired cold-path overhead
+S: hit-path scaling
+wrote benchmarks\redis_cache\results_overhead.json

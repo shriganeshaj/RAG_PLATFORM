@@ -1,0 +1,30 @@
+A: cache disabled
+B: enabled, cold
+C: enabled, warm (identical repeat)
+D: different filters
+E: different tenants
+F: concurrent users x6
+G: Redis unavailable
+Cache tier: Redis INFO failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis GET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis GET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+Cache tier: Redis SET failed (TimeoutError); running uncached for 5s.
+H: embedding micro-benchmark
+wrote benchmarks\redis_cache\results.json

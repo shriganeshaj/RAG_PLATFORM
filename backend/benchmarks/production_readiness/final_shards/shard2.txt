@@ -1,0 +1,12 @@
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 62%]
+........................................................................ [ 83%]
+.........................................................                [100%]
+============================= slowest 5 durations =============================
+4.77s call     tests/test_production_readiness.py::test_a_super_admin_gets_the_health_detail
+3.71s setup    tests/test_production_readiness.py::test_a_manager_without_a_grant_gets_a_restricted_traces_text_redacted
+2.77s teardown tests/test_production_readiness.py::test_chat_is_limited_per_user_with_retry_after
+2.29s call     tests/test_spellcheck.py::test_chat_spellcheck_output_feeds_into_rewrite
+2.29s call     tests/test_production_readiness.py::test_chat_is_limited_per_user_with_retry_after
+345 passed in 121.74s (0:02:01)

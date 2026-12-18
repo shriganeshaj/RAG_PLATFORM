@@ -1,0 +1,4 @@
+GET /healthz             n=  800 p50=   38.89ms p95=   61.96ms rps=   189.7 5xx=0
+GET /api/auth/me         n=  800 p50=   78.01ms p95=  126.33ms rps=    97.6 5xx=0
+GET /api/collections     n=  800 p50=  140.98ms p95=  228.32ms rps=    54.6 5xx=0
+POST /api/auth/login     n=   80 p50=  718.04ms p95=  857.13ms rps=    10.6 5xx=0

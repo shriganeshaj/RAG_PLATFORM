@@ -1,0 +1,37 @@
+# Optional: Headroom (https://docs.headroomlabs.ai) as the evidence-compression
+# provider for /api/chat (COMPRESSION_PROVIDER=headroom).
+#
+#   pip install -r requirements/compression.txt
+#
+# NOT required to run the app. The built-in "extractive" compressor is the
+# default, has zero extra dependencies, and measured 49.6% token savings on this
+# platform's own retrieved evidence.
+#
+# ── Read this before installing ─────────────────────────────────────────────
+# 1) DEPENDENCY COST. `pip install headroom-ai` resolves ~21 packages and
+#    UPGRADES pydantic 2.9.2 -> 2.13.5, pydantic-settings, httpx and tiktoken,
+#    and adds boto3/botocore, litellm, openai and aiohttp. This project pins
+#    pydantic==2.9.2 and langchain-core 0.2.x against it, so installing into the
+#    main environment is a deliberate compatibility decision — re-run the full
+#    test suite afterwards. A separate virtualenv or the Headroom proxy keeps
+#    those versions out of this process entirely.
+#
+# 2) MEASURED BENEFIT ON THIS CORPUS: NONE. headroom-ai 0.39.1 routes by content
+#    TYPE and has no compressor for prose. Measured against this platform's own
+#    content shapes:
+#        prose (user or tool message)   ratio 0.000   transforms=['router:noop']
+#        JSON array of retrieval hits   ratio 0.308   transforms=['router:mixed']
+#        log lines                      ratio 0.984   transforms=['router:log']
+#        Python source                  ratio 0.000   router:noop (needs [code])
+#    This platform's evidence is prose extracted from PDFs, so Headroom is a
+#    no-op on it today. It earns its keep on a corpus of tool outputs, API
+#    payloads, logs or config.
+#
+# 3) Two Headroom defaults must be overridden or it silently does nothing;
+#    HeadroomCompressor already does (compress_user_messages=True,
+#    protect_recent=0), because retrieved evidence travels in a user message and
+#    every message in a RAG prompt counts as "recent".
+#
+# On Windows, Headroom logs that it is using its pure-Python content detector
+# because the native Magika/ONNX path is disabled by default. That is expected.
+headroom-ai>=0.39.1,<0.40

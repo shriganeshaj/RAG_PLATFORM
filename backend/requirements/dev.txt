@@ -1,0 +1,7 @@
+# Development and CI only: what is needed to run the test suite. The application and the
+# Docker image install requirements.txt alone.
+#
+#   pip install -r requirements/dev.txt     (includes requirements.txt)
+#   python -m pytest
+-r ../requirements.txt
+pytest==7.4.3

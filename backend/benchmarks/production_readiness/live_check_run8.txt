@@ -1,0 +1,7 @@
+
+== F. a hard kill mid-ingestion does not leave the document 'processing' forever ==
+PASS recovery: upload accepted
+PASS recovery: the document is mid-ingestion when the process is killed
+PASS recovery: after the restart the document is 'failed' with a reason, not stuck 'processing' (with Redis still holding the old running job record)
+
+3/3 checks passed
