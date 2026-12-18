@@ -1,0 +1,131 @@
+{
+ "workers": 3,
+ "passed": 5,
+ "total": 8,
+ "results": [
+  {
+   "scenario": "s1 provider budget is shared across workers",
+   "passed": true,
+   "evidence": {
+    "global_on": {
+     "ok": 18,
+     "of": 18,
+     "mock_max_active": 4,
+     "max_active_by_purpose": {
+      "rerank": 4,
+      "generation": 3,
+      "judge": 2,
+      "followups": 1
+     },
+     "arrivals": {
+      "rerank": 39,
+      "generation": 18,
+      "judge": 32,
+      "followups": 14
+     }
+    },
+    "global_off_control": {
+     "ok": 18,
+     "of": 18,
+     "mock_max_active": 12,
+     "max_active_by_purpose": {
+      "rerank": 12,
+      "generation": 6,
+      "followups": 3,
+      "judge": 6
+     },
+     "arrivals": {
+      "rerank": 40,
+      "generation": 18,
+      "followups": 18,
+      "judge": 46
+     }
+    }
+   },
+   "seconds": 106.2
+  },
+  {
+   "scenario": "s2 background work stays under its cross-worker cap",
+   "passed": true,
+   "evidence": {
+    "judge_max_active": 2,
+    "background_cap": 3,
+    "chats_ok": 18,
+    "ttft_p50": 34942.6,
+    "ttft_p95": 47508.2
+   },
+   "seconds": 91.9
+  },
+  {
+   "scenario": "s3 a client disconnect ends the provider-side generation",
+   "passed": false,
+   "evidence": {
+    "aborted_at_ms": 22145,
+    "generation_arrivals": 1,
+    "generation_hangups_seen_by_provider": 0,
+    "generation_completed_anyway": 1,
+    "provider_active_after": 0
+   },
+   "seconds": 62.7
+  },
+  {
+   "scenario": "s4 a hung rerank ends at its deadline and is hung up on",
+   "passed": true,
+   "evidence": {
+    "chat_ok": true,
+    "seconds": 18.5,
+    "rerank_arrivals": 2,
+    "rerank_hangups_seen_by_provider": 2,
+    "provider_active_after": 0,
+    "degraded": [
+     "rerank_timeout"
+    ]
+   },
+   "seconds": 44.3
+  },
+  {
+   "scenario": "s5 chats survive an unreachable Redis and the degradation is counted",
+   "passed": true,
+   "evidence": {
+    "chats_ok": 9,
+    "of": 9,
+    "degraded_acquisitions_on_one_worker": 29,
+    "mock_max_active": 8,
+    "bound_without_redis": 12
+   },
+   "seconds": 56.3
+  },
+  {
+   "scenario": "s6 a killed worker neither blocks the others nor leaks slots",
+   "passed": false,
+   "evidence": {
+    "killed_pid": 28388,
+    "ok_during_kill": "15/15",
+    "leases_left_in_redis": 2,
+    "after_kill_ok": "7/8",
+    "mock_max_active": 4,
+    "workers_alive_after": 3
+   },
+   "seconds": 169.3
+  },
+  {
+   "scenario": "s7 no duplicated or lost background evaluation",
+   "passed": true,
+   "evidence": {
+    "chats": 12,
+    "judge_calls_in_traces": 48,
+    "judge_arrivals_at_provider": 48,
+    "followups_arrivals": 12
+   },
+   "seconds": 86.1
+  },
+  {
+   "scenario": "s8",
+   "passed": false,
+   "evidence": {
+    "error": "KeyError: 'versions'"
+   },
+   "seconds": 2819.3
+  }
+ ]
+}

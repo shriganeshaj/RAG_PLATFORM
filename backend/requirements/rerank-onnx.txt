@@ -1,0 +1,7 @@
+# Optional: RERANK_BACKEND=onnx (local cross-encoder run by ONNX Runtime, int8-quantised).
+# `onnx` + torch + transformers are needed only for the ONE-TIME export of the HF checkpoint to
+# data/models/onnx/*.onnx; a deployment that ships the exported file needs only onnxruntime + tokenizers.
+onnxruntime>=1.18
+onnx>=1.16,<1.18
+transformers>=4.40
+torch>=2.2

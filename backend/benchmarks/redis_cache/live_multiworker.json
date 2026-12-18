@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "when": "2026-11-04 14:43:34",
+  "workers": 3,
+  "chat_model": "MOCK (real gateway unavailable)",
+  "embedding": "real BGE endpoint",
+  "reranker": "local ONNX MiniLM (not the default LLM reranker)",
+  "question": "In what two separate places can a RAG pipeline go wrong?"
+ },
+ "checks": [
+  {
+   "name": "L1a first request computes (retrieval miss)",
+   "status": "PASS",
+   "ms": 13484,
+   "trace": "miss"
+  },
+  {
+   "name": "L1b the next 12 requests, on fresh connections, are all served from the cache",
+   "status": "PASS",
+   "requests": 12,
+   "ok": 12,
+   "failed": 0,
+   "retrieval_hits": 12,
+   "rerank_hits": 12,
+   "rerank_sources": {
+    "hit": 12
+   },
+   "retrieval_sources": {
+    "hit": 12
+   },
+   "served_by_redis": 12,
+   "p50_ms": 3049,
+   "max_ms": 4371,
+   "errors": [],
+   "identical_ranking": true
+  },
+  {
+   "name": "L2a document deleted through the API",
+   "status": 204,
+   "victim_chunks_in_ranking": 15
+  },
+  {
+   "name": "L2b no worker serves the deleted document's chunks after the delete",
+   "status": "PASS",
+   "requests": 12,
+   "ok": 12,
+   "failed": 0,
+   "retrieval_hits": 11,
+   "rerank_hits": 11,
+   "rerank_sources": {
+    "collapsed": 1,
+    "": 1,
+    "peer": 1,
+    "hit": 9
+   },
+   "retrieval_sources": {
+    "collapsed": 1,
+    "miss": 1,
+    "peer": 1,
+    "hit": 9
+   },
+   "served_by_redis": 10,
+   "p50_ms": 2712,
+   "max_ms": 4066,
+   "errors": [],
+   "served_deleted": 0
+  },
+  {
+   "name": "L2c the new ranking is itself cached and consistent",
+   "status": "PASS",
+   "hits": 11
+  },
+  {
+   "name": "L3a Redis shut down mid-run: every request still succeeds",
+   "status": "PASS",
+   "requests": 8,
+   "ok": 8,
+   "failed": 0,
+   "retrieval_hits": 0,
+   "rerank_hits": 2,
+   "rerank_sources": {
+    "": 6,
+    "collapsed": 2
+   },
+   "retrieval_sources": {
+    "None": 4,
+    "miss": 4
+   },
+   "served_by_redis": 0,
+   "p50_ms": 9165,
+   "max_ms": 9327,
+   "errors": []
+  },
+  {
+   "name": "L3b ...and none of them was served by Redis (sharing with a concurrent identical request in the same worker is not Redis)",
+   "status": "PASS",
+   "rerank_sources": {
+    "": 6,
+    "collapsed": 2
+   },
+   "retrieval_sources": {
+    "None": 4,
+    "miss": 4
+   }
+  },
+  {
+   "name": "L3c Redis restarted: caching resumes without a restart of the app",
+   "status": "PASS",
+   "requests": 9,
+   "ok": 9,
+   "failed": 0,
+   "retrieval_hits": 8,
+   "rerank_hits": 8,
+   "rerank_sources": {
+    "": 1,
+    "hit": 8
+   },
+   "retrieval_sources": {
+    "miss": 1,
+    "hit": 8
+   },
+   "served_by_redis": 8,
+   "p50_ms": 903,
+   "max_ms": 1894,
+   "errors": []
+  }
+ ],
+ "L1": {
+  "first": {
+   "ms": 13484,
+   "retrieval_cache_hit": false,
+   "rerank_cache_hit": false
+  },
+  "warm": {
+   "requests": 12,
+   "ok": 12,
+   "failed": 0,
+   "retrieval_hits": 12,
+   "rerank_hits": 12,
+   "rerank_sources": {
+    "hit": 12
+   },
+   "retrieval_sources": {
+    "hit": 12
+   },
+   "served_by_redis": 12,
+   "p50_ms": 3049,
+   "max_ms": 4371,
+   "errors": []
+  }
+ },
+ "L2": {
+  "victim_document": "doc_6d9f09fb5fdd",
+  "after_delete": {
+   "requests": 12,
+   "ok": 12,
+   "failed": 0,
+   "retrieval_hits": 11,
+   "rerank_hits": 11,
+   "rerank_sources": {
+    "collapsed": 1,
+    "": 1,
+    "peer": 1,
+    "hit": 9
+   },
+   "retrieval_sources": {
+    "collapsed": 1,
+    "miss": 1,
+    "peer": 1,
+    "hit": 9
+   },
+   "served_by_redis": 10,
+   "p50_ms": 2712,
+   "max_ms": 4066,
+   "errors": []
+  }
+ },
+ "L3": {
+  "before_outage": {
+   "requests": 6,
+   "ok": 6,
+   "failed": 0,
+   "retrieval_hits": 6,
+   "rerank_hits": 6,
+   "rerank_sources": {
+    "hit": 6
+   },
+   "retrieval_sources": {
+    "hit": 6
+   },
+   "served_by_redis": 6,
+   "p50_ms": 2409,
+   "max_ms": 2803,
+   "errors": []
+  },
+  "during_outage": {
+   "requests": 8,
+   "ok": 8,
+   "failed": 0,
+   "retrieval_hits": 0,
+   "rerank_hits": 2,
+   "rerank_sources": {
+    "": 6,
+    "collapsed": 2
+   },
+   "retrieval_sources": {
+    "None": 4,
+    "miss": 4
+   },
+   "served_by_redis": 0,
+   "p50_ms": 9165,
+   "max_ms": 9327,
+   "errors": []
+  },
+  "after_restart": {
+   "requests": 9,
+   "ok": 9,
+   "failed": 0,
+   "retrieval_hits": 8,
+   "rerank_hits": 8,
+   "rerank_sources": {
+    "": 1,
+    "hit": 8
+   },
+   "retrieval_sources": {
+    "miss": 1,
+    "hit": 8
+   },
+   "served_by_redis": 8,
+   "p50_ms": 903,
+   "max_ms": 1894,
+   "errors": []
+  },
+  "redis_restarted_pid": 10160
+ },
+ "health_cache_tier": {
+  "available": true,
+  "categories": {
+   "answer": {
+    "hit": 0,
+    "miss": 0,
+    "hit_rate": null,
+    "bypass": 0,
+    "error": 0
+   },
+   "embedding": {
+    "hit": 0,
+    "miss": 1,
+    "hit_rate": 0.0,
+    "bypass": 2,
+    "error": 0
+   },
+   "rerank": {
+    "hit": 9,
+    "miss": 1,
+    "hit_rate": 0.9,
+    "bypass": 2,
+    "error": 1
+   },
+   "retrieval_dense": {
+    "hit": 0,
+    "miss": 0,
+    "hit_rate": null,
+    "bypass": 0,
+    "error": 0
+   },
+   "retrieval_exact": {
+    "hit": 0,
+    "miss": 0,
+    "hit_rate": null,
+    "bypass": 0,
+    "error": 0
+   },
+   "retrieval_final": {
+    "hit": 9,
+    "miss": 1,
+    "hit_rate": 0.9,
+    "bypass": 0,
+    "error": 2
+   },
+   "retrieval_sparse": {
+    "hit": 0,
+    "miss": 0,
+    "hit_rate": null,
+    "bypass": 0,
+    "error": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,437 @@
+{
+  "note": "LLM = mock endpoint (the real gateway returned 404). Retrieval, embeddings, storage and diagnostics are real.",
+  "requests_per_phase": 36,
+  "concurrency": 4,
+  "phase_a": {
+    "health": {
+      "traces": 37,
+      "success_rate": 0.8919,
+      "degraded_rate": 0.1081,
+      "failure_rate": 0.0,
+      "pipeline_ms": {
+        "n": 37,
+        "mean": 5405.75,
+        "p50": 5779.16,
+        "p95": 7569.29,
+        "p99": 8037.37,
+        "max": 8100.32
+      },
+      "request_ms": {
+        "n": 37,
+        "mean": 5853.3,
+        "p50": 5924.48,
+        "p95": 8055.29,
+        "p99": 9943.81,
+        "max": 10942.46
+      }
+    },
+    "stage_p50_p95_ms": {
+      "query_validation": [
+        0.91,
+        12.19
+      ],
+      "query_rewriting": [
+        22.85,
+        287.16
+      ],
+      "summary_route": [
+        0.0,
+        1.0
+      ],
+      "retrieval": [
+        2668.71,
+        5058.94
+      ],
+      "embedding": [
+        204.0,
+        1347.87
+      ],
+      "dense_retrieval": [
+        36.29,
+        827.02
+      ],
+      "sparse_retrieval": [
+        71.63,
+        308.64
+      ],
+      "exact_retrieval": [
+        28.15,
+        312.85
+      ],
+      "hybrid_fusion": [
+        0.47,
+        0.76
+      ],
+      "retrieval_expansion": [
+        158.59,
+        1030.89
+      ],
+      "reranking": [
+        515.35,
+        1462.0
+      ],
+      "candidate_filtering": [
+        0.0,
+        1.42
+      ],
+      "context_construction": [
+        19.57,
+        41.92
+      ],
+      "compression": [
+        null,
+        null
+      ],
+      "generation": [
+        448.9,
+        1221.8
+      ],
+      "output_guard": [
+        0.0,
+        2.82
+      ],
+      "evaluation": [
+        1015.4,
+        1458.86
+      ],
+      "response_delivery": [
+        52.25,
+        519.97
+      ]
+    }
+  },
+  "phase_b": {
+    "findings": [
+      {
+        "rule": "request_degraded_rate_increase",
+        "stage": "",
+        "severity": "high",
+        "title": "Requests degraded: 11.1% -> 54.8%",
+        "confidence": "medium"
+      },
+      {
+        "rule": "fallback_rate_increase",
+        "stage": "reranking",
+        "severity": "high",
+        "title": "Fallback 'rerank_timeout' on 49.3% of requests (was 0.0%)",
+        "confidence": "medium"
+      },
+      {
+        "rule": "reranker_degraded_or_timing_out",
+        "stage": "reranking",
+        "severity": "high",
+        "title": "Reranking fell back to retrieval order on 49.3% of requests (36/73)",
+        "confidence": "medium"
+      },
+      {
+        "rule": "stage_timeout_rate_increase",
+        "stage": "reranking",
+        "severity": "high",
+        "title": "Reranking: timed out rate 0.0% -> 49.3%",
+        "confidence": "medium"
+      },
+      {
+        "rule": "tail_latency_is_queueing",
+        "stage": "evaluation",
+        "severity": "medium",
+        "title": "Answer evaluation: the slowest requests spend 100% of their time queued, not executing",
+        "confidence": "low"
+      },
+      {
+        "rule": "stage_degraded_rate_increase",
+        "stage": "reranking",
+        "severity": "medium",
+        "title": "Reranking: degraded rate 0.0% -> 49.3%",
+        "confidence": "medium"
+      },
+      {
+        "rule": "stage_latency_regression",
+        "stage": "reranking",
+        "severity": "medium",
+        "title": "Reranking: p95 latency up 1.822x vs baseline",
+        "confidence": "medium"
+      }
+    ],
+    "insufficient": [
+      {
+        "check": "queueing_share",
+        "stage": "query_rewriting",
+        "verdict": "insufficient_data",
+        "n_current": 18,
+        "reason": "needs >= 30 timed samples with queue data"
+      },
+      {
+        "check": "latency",
+        "stage": "exact_retrieval",
+        "n_current": 26,
+        "n_baseline": 13,
+        "alpha": 0.000625,
+        "verdict": "insufficient_data",
+        "reason": "needs >= 30 samples on both sides (have 26 / 13)"
+      },
+      {
+        "check": "failed_rate",
+        "stage": "exact_retrieval",
+        "events_current": 0,
+        "n_current": 26,
+        "events_baseline": 0,
+        "n_baseline": 13,
+        "rate_current": 0.0,
+        "rate_baseline": 0.0,
+        "verdict": "insufficient_data",
+        "reason": "needs >= 30 samples on both sides"
+      },
+      {
+        "check": "degraded_rate",
+        "stage": "exact_retrieval",
+        "events_current": 0,
+        "n_current": 26,
+        "events_baseline": 0,
+        "n_baseline": 13,
+        "rate_current": 0.0,
+        "rate_baseline": 0.0,
+        "verdict": "insufficient_data",
+        "reason": "needs >= 30 samples on both sides"
+      },
+      {
+        "check": "timed out_rate",
+        "stage": "exact_retrieval",
+        "events_current": 0,
+        "n_current": 26,
+        "events_baseline": 0,
+        "n_baseline": 13,
+        "rate_current": 0.0,
+        "rate_baseline": 0.0,
+        "verdict": "insufficient_data",
+        "reason": "needs >= 30 samples on both sides"
+      }
+    ]
+  },
+  "phase_c": {
+    "findings": [],
+    "insufficient": [
+      {
+        "check": "queueing_share",
+        "stage": "evaluation",
+        "verdict": "insufficient_data",
+        "n_current": 4,
+        "reason": "needs >= 30 timed samples with queue data"
+      },
+      {
+        "check": "queueing_share",
+        "stage": "query_rewriting",
+        "verdict": "insufficient_data",
+        "n_current": 9,
+        "reason": "needs >= 30 timed samples with queue data"
+      },
+      {
+        "check": "latency",
+        "stage": "exact_retrieval",
+        "n_current": 13,
+        "n_baseline": 13,
+        "alpha": 0.000625,
+        "verdict": "insufficient_data",
+        "reason": "needs >= 30 samples on both sides (have 13 / 13)"
+      },
+      {
+        "check": "failed_rate",
+        "stage": "exact_retrieval",
+        "events_current": 0,
+        "n_current": 13,
+        "events_baseline": 0,
+        "n_baseline": 13,
+        "rate_current": 0.0,
+        "rate_baseline": 0.0,
+        "verdict": "insufficient_data",
+        "reason": "needs >= 30 samples on both sides"
+      },
+      {
+        "check": "degraded_rate",
+        "stage": "exact_retrieval",
+        "events_current": 0,
+        "n_current": 13,
+        "events_baseline": 0,
+        "n_baseline": 13,
+        "rate_current": 0.0,
+        "rate_baseline": 0.0,
+        "verdict": "insufficient_data",
+        "reason": "needs >= 30 samples on both sides"
+      }
+    ]
+  },
+  "phase_d": {
+    "http_codes": [
+      500
+    ],
+    "failed_traces": 8,
+    "top_failed_stages": [
+      {
+        "stage": "generation",
+        "count": 8
+      },
+      {
+        "stage": "evaluation",
+        "count": 4
+      }
+    ]
+  },
+  "checks": [
+    {
+      "check": "A: all baseline requests answered",
+      "passed": true,
+      "detail": "36/36 HTTP 200"
+    },
+    {
+      "check": "A: every request produced a trace record",
+      "passed": true,
+      "detail": "traces=37"
+    },
+    {
+      "check": "A: at least 12 of the 15 required stages are observed on real requests",
+      "passed": true,
+      "detail": "13/15; missing=['claim_verification', 'citation_validation']"
+    },
+    {
+      "check": "A: request time is stamped on traces (trace id reaches the request row)",
+      "passed": true,
+      "detail": "request_ms n=37"
+    },
+    {
+      "check": "A: telemetry_requests.trace_id is populated for chat requests (was NULL for every request before the fix)",
+      "passed": true,
+      "detail": "37/37"
+    },
+    {
+      "check": "A: stage 'retrieval' has measured percentiles",
+      "passed": true,
+      "detail": "n=37 p50=2668.71 ms"
+    },
+    {
+      "check": "A: stage 'embedding' has measured percentiles",
+      "passed": true,
+      "detail": "n=37 p50=204.0 ms"
+    },
+    {
+      "check": "A: stage 'dense_retrieval' has measured percentiles",
+      "passed": true,
+      "detail": "n=37 p50=36.29 ms"
+    },
+    {
+      "check": "A: stage 'sparse_retrieval' has measured percentiles",
+      "passed": true,
+      "detail": "n=37 p50=71.63 ms"
+    },
+    {
+      "check": "A: stage 'hybrid_fusion' has measured percentiles",
+      "passed": true,
+      "detail": "n=37 p50=0.47 ms"
+    },
+    {
+      "check": "A: stage 'reranking' has measured percentiles",
+      "passed": true,
+      "detail": "n=37 p50=515.35 ms"
+    },
+    {
+      "check": "A: stage 'generation' has measured percentiles",
+      "passed": true,
+      "detail": "n=37 p50=448.9 ms"
+    },
+    {
+      "check": "A: stage 'query_validation' has measured percentiles",
+      "passed": true,
+      "detail": "n=37 p50=0.91 ms"
+    },
+    {
+      "check": "A: model calls persisted by purpose (generation and rerank)",
+      "passed": true,
+      "detail": "purposes=['generation', 'judge', 'rerank', 'spellcheck']"
+    },
+    {
+      "check": "A: baseline rerank is healthy (no degraded rerank stage)",
+      "passed": true,
+      "detail": "degraded_rate=0.0"
+    },
+    {
+      "check": "A: cold/warm tagging separates the first requests",
+      "passed": true,
+      "detail": "cold=2 warm=35"
+    },
+    {
+      "check": "A: baseline pinned from phase A",
+      "passed": true,
+      "detail": "36 traces"
+    },
+    {
+      "check": "B: requests still answered (degraded, not failed)",
+      "passed": true,
+      "detail": "36/36"
+    },
+    {
+      "check": "B: degraded requests are listed as degraded, not success",
+      "passed": true,
+      "detail": "degraded traces=40"
+    },
+    {
+      "check": "B: the degraded stage is named",
+      "passed": true,
+      "detail": "36 traces name 'reranking'"
+    },
+    {
+      "check": "B: drill-down shows the rerank timeout, reason and hypotheses",
+      "passed": true,
+      "detail": "status=degraded reason=rerank_timeout deadline=2500.0"
+    },
+    {
+      "check": "B: the rerank model call shows its outcome",
+      "passed": true,
+      "detail": "outcome=timed_out"
+    },
+    {
+      "check": "B: a regression finding is raised for reranking against the pinned baseline",
+      "passed": true,
+      "detail": "rules=[('fallback_rate_increase', 'reranking'), ('reranker_degraded_or_timing_out', 'reranking'), ('stage_degraded_rate_increase', 'reranking'), ('stage_latency_regression', 'reranking'), ('stage_timeout_rate_increase', 'reranking')]"
+    },
+    {
+      "check": "B: the finding carries severity, trace ids, evidence, baseline, causes, steps, confidence and the hypothesis label",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "C: no regression is reported when conditions match the baseline (false-positive check on the real pipeline)",
+      "passed": true,
+      "detail": "regressions=[]"
+    },
+    {
+      "check": "B (library, exact window): the degraded phase is flagged against the baseline",
+      "passed": true,
+      "detail": "['fallback_rate_increase', 'stage_timeout_rate_increase', 'stage_degraded_rate_increase', 'stage_latency_regression']"
+    },
+    {
+      "check": "D: the outage produced HTTP failures",
+      "passed": true,
+      "detail": "8/8 failed; codes=[500]"
+    },
+    {
+      "check": "D: failed requests are captured as failed traces (previously they left no record)",
+      "passed": true,
+      "detail": "failed traces=8"
+    },
+    {
+      "check": "D: the failed trace names its failed stage and how it ended",
+      "passed": true,
+      "detail": "failed_stage=generation terminal=aborted reason=LLMUnavailable"
+    },
+    {
+      "check": "D: failures raise the failure rate in the pipeline health overview",
+      "passed": true,
+      "detail": "failure_rate=0.0684"
+    },
+    {
+      "check": "anonymous callers are refused",
+      "passed": true,
+      "detail": "HTTP 401"
+    }
+  ],
+  "passed": 31,
+  "failed": 0
+}

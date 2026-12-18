@@ -1,0 +1,15 @@
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 56%]
+........................................................................ [ 71%]
+........................................................................ [ 85%]
+........................................................................ [ 99%]
+...                                                                      [100%]
+============================= slowest 5 durations =============================
+4.49s call     tests/test_grounding_integration.py::test_the_generator_is_told_which_subject_has_no_evidence
+3.47s call     tests/test_streaming.py::test_stream_endpoint_emits_meta_sources_deltas_and_done
+3.32s call     tests/test_streaming.py::test_stream_endpoint_falls_back_to_linear_when_langgraph_unavailable
+3.13s call     tests/test_grounding_integration.py::test_a_dangling_citation_in_a_streamed_answer_is_reported_in_done
+2.96s call     tests/test_grounding_integration.py::test_a_fully_supported_question_adds_nothing_to_the_generators_instructions
+507 passed in 327.41s (0:05:27)

@@ -1,0 +1,58 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-multipart==0.0.31
+httpx==0.27.2
+chromadb==0.5.5
+numpy==1.26.4
+pypdf==6.19.0
+python-docx==1.1.2
+
+# Multimodal / structure-aware parsing.
+#   pdfplumber : table detection with bounding boxes, and text lines with
+#                positions (the basis for caption detection and for excluding a
+#                table's region from text extraction). Permissively licensed
+#                (MIT), unlike PyMuPDF/AGPL, and it transitively provides
+#                Pillow + pypdfium2 — both pinned explicitly below since this
+#                code imports them directly.
+#   pypdfium2  : rasterizes a PDF page so figure regions can be cropped out of
+#                the render. Cropping a render (rather than pulling embedded
+#                image XObjects) is what captures charts drawn as vector
+#                graphics, which are not embedded images at all.
+#   Pillow     : crop / downscale / re-encode extracted figures.
+#   openpyxl   : XLSX worksheets -> table nodes.
+pdfplumber==0.11.10
+pypdfium2==5.14.0
+Pillow==12.3.0
+openpyxl==3.1.2
+python-dotenv==1.2.2
+tiktoken==0.7.0
+langfuse==4.14.2
+
+# Application telemetry & auth.
+#   sqlalchemy : ORM for the telemetry tables and the users table. One
+#                TELEMETRY_DB_URL switches the whole layer from SQLite (default,
+#                zero setup) to Postgres, with no code change.
+#   bcrypt     : password hashing, used DIRECTLY. passlib is deliberately NOT
+#                used — passlib 1.7.4 is broken against bcrypt 5.x (it reads the
+#                removed bcrypt.__about__.__version__ and then raises on any
+#                password over 72 bytes).
+#   python-jose: JWT signing/verification for bearer tokens.
+sqlalchemy==2.0.35
+bcrypt==5.0.0
+python-jose==3.4.0
+# Optional: only needed when TELEMETRY_DB_URL points at Postgres.
+# psycopg[binary]==3.2.3
+
+
+# Optional shared state (cache, rate limiter, stop flags, progress). Only used when
+# REDIS_URL is set; see docker-compose.yml at the repo root.
+redis==5.0.1
+
+# Security pins (pip-audit, 2026-10-19). Held back on purpose, see docs/PRODUCTION_READINESS.md:
+#   fastapi 0.115 / starlette 0.38: advisories fixed only in starlette >= 0.40 / 0.47 / 1.x. A move
+#       across that range changes startup-hook and middleware behaviour; do it as its own change
+#       with the full suite. The request-size middleware (app/core/hardening.py) and the nginx
+#       caps are the mitigation for the multipart ones meanwhile.
+#   chromadb 0.5.5, python-jose (ecdsa): advisories with no fixed release.

@@ -1,0 +1,37 @@
+{
+  "label": "current_noredis3",
+  "results": {
+    "GET /healthz": {
+      "n": 800,
+      "errors": 0,
+      "p50_ms": 36.69,
+      "p95_ms": 66.06,
+      "p99_ms": 78.83,
+      "rps": 197.1
+    },
+    "GET /api/auth/me": {
+      "n": 800,
+      "errors": 0,
+      "p50_ms": 69.87,
+      "p95_ms": 110.86,
+      "p99_ms": 155.81,
+      "rps": 106.9
+    },
+    "GET /api/collections": {
+      "n": 800,
+      "errors": 0,
+      "p50_ms": 118.08,
+      "p95_ms": 223.93,
+      "p99_ms": 272.96,
+      "rps": 62.1
+    },
+    "POST /api/auth/login": {
+      "n": 80,
+      "errors": 0,
+      "p50_ms": 729.28,
+      "p95_ms": 868.39,
+      "p99_ms": 890.08,
+      "rps": 10.5
+    }
+  }
+}

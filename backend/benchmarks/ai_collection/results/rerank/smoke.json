@@ -1,0 +1,148 @@
+{
+ "label": "smoke",
+ "budget": 20,
+ "n": 3,
+ "rows": {
+  "retrieval": {
+   "rp-01": {
+    "category": "factual",
+    "ms": 0.0,
+    "calls": 0,
+    "fallbacks": [],
+    "kept": 20,
+    "best_gold_rank": 1,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0,
+    "ndcg@10": 1.0,
+    "fact_cov@5": 1.0,
+    "fact_cov@10": 1.0
+   },
+   "rp-02": {
+    "category": "exact_number",
+    "ms": 0.0,
+    "calls": 0,
+    "fallbacks": [],
+    "kept": 20,
+    "best_gold_rank": 1,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0,
+    "ndcg@10": 1.0,
+    "fact_cov@5": 1.0,
+    "fact_cov@10": 1.0
+   },
+   "rp-03": {
+    "category": "exact_number",
+    "ms": 0.0,
+    "calls": 0,
+    "fallbacks": [],
+    "kept": 20,
+    "best_gold_rank": 2,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr": 0.5,
+    "ndcg@5": 0.6309297535714575,
+    "ndcg@10": 0.6309297535714575,
+    "fact_cov@5": 1.0,
+    "fact_cov@10": 1.0
+   }
+  },
+  "llm_batched": {
+   "rp-01": {
+    "category": "factual",
+    "ms": 7156.6,
+    "calls": 2,
+    "fallbacks": [],
+    "kept": 8,
+    "best_gold_rank": 1,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0,
+    "ndcg@10": 1.0,
+    "fact_cov@5": 1.0,
+    "fact_cov@10": 1.0
+   },
+   "rp-02": {
+    "category": "exact_number",
+    "ms": 4892.6,
+    "calls": 2,
+    "fallbacks": [],
+    "kept": 1,
+    "best_gold_rank": 1,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0,
+    "ndcg@10": 1.0,
+    "fact_cov@5": 1.0,
+    "fact_cov@10": 1.0
+   },
+   "rp-03": {
+    "category": "exact_number",
+    "ms": 6442.8,
+    "calls": 3,
+    "fallbacks": [],
+    "kept": 2,
+    "best_gold_rank": 1,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0,
+    "ndcg@10": 1.0,
+    "fact_cov@5": 1.0,
+    "fact_cov@10": 1.0
+   }
+  },
+  "xenc": {
+   "rp-01": {
+    "category": "factual",
+    "ms": 39742.3,
+    "calls": 0,
+    "fallbacks": [],
+    "kept": 1,
+    "best_gold_rank": 1,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0,
+    "ndcg@10": 1.0,
+    "fact_cov@5": 1.0,
+    "fact_cov@10": 1.0
+   },
+   "rp-02": {
+    "category": "exact_number",
+    "ms": 59288.0,
+    "calls": 0,
+    "fallbacks": [],
+    "kept": 7,
+    "best_gold_rank": 1,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0,
+    "ndcg@10": 1.0,
+    "fact_cov@5": 1.0,
+    "fact_cov@10": 1.0
+   },
+   "rp-03": {
+    "category": "exact_number",
+    "ms": 101328.6,
+    "calls": 0,
+    "fallbacks": [],
+    "kept": 5,
+    "best_gold_rank": 1,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0,
+    "ndcg@10": 1.0,
+    "fact_cov@5": 1.0,
+    "fact_cov@10": 1.0
+   }
+  }
+ }
+}

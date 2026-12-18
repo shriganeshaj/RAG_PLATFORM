@@ -1,0 +1,191 @@
+{
+  "label": "subset15-after-reliability-grounded",
+  "profile": "grounded",
+  "k": 5,
+  "collection": "coll_b41fdf7d552a",
+  "dataset": "subset_items.json",
+  "n_chunks": 1250,
+  "n_documents": 7,
+  "concurrency": 1,
+  "finished_at": "2026-11-02 16:09:53Z",
+  "elapsed_s": 39.4,
+  "server_env": {
+    "CACHE_ENABLED": "false",
+    "AUTH_ENABLED": "false",
+    "RATE_LIMIT_ENABLED": "false",
+    "APP_ENV": "development",
+    "ENTITY_EXTRACTION_ENABLED": "false",
+    "FOLLOWUP_SUGGESTIONS_ENABLED": "false",
+    "CLAIM_VERIFICATION_ENABLED": "true",
+    "ANSWER_PLANNING_ENABLED": "true",
+    "CITATION_ALIGNMENT_ENABLED": "true",
+    "ANSWER_REPAIR_ENABLED": "true",
+    "RETRIEVAL_ROUTING_ENABLED": "true",
+    "RERANK_TIMEOUT_MS": "120000"
+  },
+  "versions": {
+    "embedding_model": "BAAI/bge-m3",
+    "embedding_version": "BAAI/bge-m3@1024",
+    "chunker_version": "a3b04f00ad456f2a",
+    "retriever_version": "82bd844f28710c2b",
+    "reranker_version": "23e7c675e78738c7",
+    "index_version": "a2c4654b934eee2f",
+    "prompt_version": "v2",
+    "prompt_digest": "30c9d7f5cee54f38",
+    "generator_model": "google/gemma-4-E4B-it",
+    "generation_config_version": "c97782861907e25c",
+    "compression_version": "acdbf7271d147fa1",
+    "pipeline_version": "7a83720ad6b356bc",
+    "app_version": "1.0.0"
+  },
+  "n_errors": 15,
+  "unmatched_gold_facts": [],
+  "overall": {
+    "n": 0,
+    "n_answerable": 0,
+    "n_unanswerable": 0,
+    "answer_fact_recall": null,
+    "cand_recall": null,
+    "cand_precision": null,
+    "cand_hit_rate": null,
+    "cand_mrr": null,
+    "cand_ndcg": null,
+    "cand_map": null,
+    "cand_fact_coverage": null,
+    "rerank_recall": null,
+    "rerank_precision": null,
+    "rerank_hit_rate": null,
+    "rerank_mrr": null,
+    "rerank_ndcg": null,
+    "rerank_fact_coverage": null,
+    "context_recall": null,
+    "context_precision": null,
+    "context_size": null,
+    "citation_precision": null,
+    "citation_recall": null,
+    "judge_faithfulness": null,
+    "judge_answer_relevance": null,
+    "judge_context_precision": null,
+    "judge_context_recall": null,
+    "claim_support_rate": null,
+    "answer_accuracy": null,
+    "false_abstention_rate": null,
+    "correct_abstention_rate": null,
+    "hallucinated_answer_rate": null,
+    "abstention_accuracy": null,
+    "must_not_claim_violations": 0,
+    "invalid_citation_markers": 0,
+    "answers_with_citations": null,
+    "gap_acknowledged_rate": null,
+    "conflict_flagged_rate": null
+  },
+  "by_category": {},
+  "latency": {},
+  "rows": [
+    {
+      "id": "ml-08",
+      "category": "definition",
+      "answerable": true,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 1992.4589000002015
+    },
+    {
+      "id": "ml-13",
+      "category": "multi_hop",
+      "answerable": true,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 2924.638500000583
+    },
+    {
+      "id": "rp-01",
+      "category": "factual",
+      "answerable": true,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 4879.947399997036
+    },
+    {
+      "id": "rp-02",
+      "category": "exact_number",
+      "answerable": true,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 2192.4691000021994
+    },
+    {
+      "id": "rp-03",
+      "category": "exact_number",
+      "answerable": true,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 1954.0841999987606
+    },
+    {
+      "id": "rp-05",
+      "category": "table",
+      "answerable": true,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 2343.891300006362
+    },
+    {
+      "id": "rp-07",
+      "category": "definition",
+      "answerable": true,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 2305.0290000028326
+    },
+    {
+      "id": "rp-08",
+      "category": "procedural",
+      "answerable": true,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 2542.8873999990174
+    },
+    {
+      "id": "rp-09",
+      "category": "factual",
+      "answerable": true,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 2696.400900000299
+    },
+    {
+      "id": "rp-11",
+      "category": "comparison",
+      "answerable": true,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 3390.2460999961477
+    },
+    {
+      "id": "rp-16",
+      "category": "cross_doc",
+      "answerable": true,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 3036.3432000012835
+    },
+    {
+      "id": "rp-17",
+      "category": "cross_doc",
+      "answerable": true,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 2837.7468999970006
+    },
+    {
+      "id": "rp-18",
+      "category": "unanswerable",
+      "answerable": false,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 2752.2088999976404
+    },
+    {
+      "id": "rp-19",
+      "category": "unanswerable",
+      "answerable": false,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 1664.287500003411
+    },
+    {
+      "id": "rp-20",
+      "category": "unanswerable",
+      "answerable": false,
+      "error": "HTTP 500: Internal Server Error",
+      "wall_ms": 1867.2466999996686
+    }
+  ]
+}

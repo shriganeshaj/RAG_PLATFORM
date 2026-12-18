@@ -1,0 +1,341 @@
+
+> rag-platform-dashboard@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mD:/OneDrive - MKCL/mkcl/rag-platform/frontend[39m
+
+ [32m✓[39m src/__tests__/components.test.js [2m([22m[2m18 tests[22m[2m)[22m[33m 655[2mms[22m[39m
+ [32m✓[39m src/__tests__/chatSession.test.js [2m([22m[2m29 tests[22m[2m)[22m[33m 10191[2mms[22m[39m
+   [33m[2m✓[22m[39m autosave[2m > [22msaves a settled chat as a new conversation titled from the first question [33m5294[2mms[22m[39m
+   [33m[2m✓[22m[39m autosave[2m > [22mnever saves transient loading/streaming flags [33m2232[2mms[22m[39m
+   [33m[2m✓[22m[39m autosave[2m > [22mwaits while an answer is streaming and saves once it settles [33m448[2mms[22m[39m
+   [33m[2m✓[22m[39m autosave[2m > [22msaves the metrics the evaluation adds after the answer [33m356[2mms[22m[39m
+[90mstderr[2m | src/__tests__/signOut.test.js[2m > [22m[2mthe expiry explanation[2m > [22m[2mis shown on the regular sign-in when the session expired, and not otherwise
+[22m[39m[Vue Router warn]: No match found for location with path "/register"
+[Vue Router warn]: No match found for location with path "/register"
+
+[90mstderr[2m | src/__tests__/signOut.test.js[2m > [22m[2mthe expiry explanation[2m > [22m[2mis shown on the regular sign-in when the session expired, and not otherwise
+[22m[39m[Vue Router warn]: No match found for location with path "/register"
+[Vue Router warn]: No match found for location with path "/register"
+
+ [32m✓[39m src/__tests__/UploadMinimize.test.js [2m([22m[2m13 tests[22m[2m)[22m[33m 2494[2mms[22m[39m
+   [33m[2m✓[22m[39m upload dialog placement[2m > [22mrenders on <body>, so a transformed page cannot misplace it [33m738[2mms[22m[39m
+   [33m[2m✓[22m[39m minimizing[2m > [22memits minimize from the close button [33m310[2mms[22m[39m
+   [33m[2m✓[22m[39m getting a minimized upload back[2m > [22mdoes not show ingestion jobs the dialog is not following [33m398[2mms[22m[39m
+ [32m✓[39m src/__tests__/signOut.test.js [2m([22m[2m10 tests[22m[2m)[22m[33m 3073[2mms[22m[39m
+   [33m[2m✓[22m[39m the expiry explanation[2m > [22mis shown on the regular sign-in when the session expired, and not otherwise [33m2130[2mms[22m[39m
+   [33m[2m✓[22m[39m the expiry explanation[2m > [22mis shown on the admin sign-in too [33m363[2mms[22m[39m
+ [32m✓[39m src/__tests__/ChatHistory.test.js [2m([22m[2m15 tests[22m[2m)[22m[33m 4589[2mms[22m[39m
+   [33m[2m✓[22m[39m history list[2m > [22mlists saved chats, newest first as given, with the open one marked [33m367[2mms[22m[39m
+   [33m[2m✓[22m[39m opening and starting chats[2m > [22mopens the clicked chat and tells the screen to refresh [33m319[2mms[22m[39m
+   [33m[2m✓[22m[39m opening and starting chats[2m > [22mlocks switching while an answer is being generated, with the reason [33m369[2mms[22m[39m
+   [33m[2m✓[22m[39m renaming and deleting[2m > [22mcancels a rename on Escape without calling the server [33m311[2mms[22m[39m
+   [33m[2m✓[22m[39m renaming and deleting[2m > [22masks before deleting, and does nothing on cancel [33m305[2mms[22m[39m
+   [33m[2m✓[22m[39m renaming and deleting[2m > [22mdeletes after confirmation and removes it from the list [33m414[2mms[22m[39m
+   [33m[2m✓[22m[39m renaming and deleting[2m > [22mreports a failed delete and keeps the chat [33m735[2mms[22m[39m
+   [33m[2m✓[22m[39m pipeline status while evaluation and the gate run in the background[2m > [22msays the answer is ready and that the check continues in the background [33m439[2mms[22m[39m
+   [33m[2m✓[22m[39m pipeline status while evaluation and the gate run in the background[2m > [22msays nothing while the answer itself is still being generated [33m311[2mms[22m[39m
+[90mstderr[2m | src/__tests__/AdminLogin.test.js[2m > [22m[2mregular sign-in[2m > [22m[2mpoints administrators to their own entrance
+[22m[39m[Vue Router warn]: No match found for location with path "/register"
+[Vue Router warn]: No match found for location with path "/register"
+
+[90mstderr[2m | src/__tests__/AdminLogin.test.js[2m > [22m[2madmin console shell[2m > [22m[2mwears its own identity: an ADMIN CONSOLE header showing who is signed in and their role
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/rag"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+
+[90mstderr[2m | src/__tests__/AdminLogin.test.js[2m > [22m[2madmin console shell[2m > [22m[2mhas a way back to the app
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/rag"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+
+[90mstderr[2m | src/__tests__/AdminLogin.test.js[2m > [22m[2madmin console shell[2m > [22m[2msigns out and returns to the console's own entrance, forgetting the permissions it loaded
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/rag"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+
+[90mstderr[2m | src/__tests__/AdminLogin.test.js[2m > [22m[2madmin console shell[2m > [22m[2msigns out and returns to the console's own entrance, forgetting the permissions it loaded
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/rag"
+
+[90mstderr[2m | src/__tests__/AdminLogin.test.js[2m > [22m[2madmin console shell[2m > [22m[2mstill leaves the console if the server cannot be reached during sign-out
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/rag"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+
+[90mstderr[2m | src/__tests__/AdminLogin.test.js[2m > [22m[2madmin console shell[2m > [22m[2mstill leaves the console if the server cannot be reached during sign-out
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/rag"
+[Vue warn]: Unhandled error during execution of native event handler 
+  at <AdminLayout ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+[90mstderr[2m | src/__tests__/AdminLogin.test.js[2m > [22m[2madmin console shell[2m > [22m[2mputs platform telemetry inside the console for a platform admin only
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/rag"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+[Vue Router warn]: No match found for location with path "/admin/config"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/analytics"
+[Vue Router warn]: No match found for location with path "/admin/usage"
+
+[90mstderr[2m | src/__tests__/AdminLogin.test.js[2m > [22m[2madmin console shell[2m > [22m[2mputs platform telemetry inside the console for a platform admin only
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/rag"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+[Vue Router warn]: No match found for location with path "/admin/documents"
+[Vue Router warn]: No match found for location with path "/admin/users"
+
+ [32m✓[39m src/__tests__/AdminLogin.test.js [2m([22m[2m21 tests[22m[2m)[22m[33m 7008[2mms[22m[39m
+   [33m[2m✓[22m[39m admin sign-in page[2m > [22mis unmistakably the admin console, and offers no sign-up, SSO or self-service reset [33m575[2mms[22m[39m
+   [33m[2m✓[22m[39m admin sign-in page[2m > [22mvalidates before calling the server [33m337[2mms[22m[39m
+   [33m[2m✓[22m[39m admin sign-in page[2m > [22mnever redirects outside the console after sign-in [33m333[2mms[22m[39m
+   [33m[2m✓[22m[39m admin sign-in page[2m > [22mtells a signed-in non-admin why they are seeing the form [33m387[2mms[22m[39m
+   [33m[2m✓[22m[39m regular sign-in[2m > [22mpoints administrators to their own entrance [33m1955[2mms[22m[39m
+   [33m[2m✓[22m[39m admin console shell[2m > [22mstill leaves the console if the server cannot be reached during sign-out [33m342[2mms[22m[39m
+   [33m[2m✓[22m[39m admin console shell[2m > [22mputs platform telemetry inside the console for a platform admin only [33m603[2mms[22m[39m
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mshows the welcome copy, both tabs with Log in current, and labelled fields
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mlinks the tabs to the real login and signup URLs
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mdoes not call the API for an empty form and explains what is missing
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mrejects a malformed email without calling the API
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+ [32m✓[39m src/__tests__/AdminDocuments.test.js [2m([22m[2m14 tests[22m[2m)[22m[33m 3591[2mms[22m[39m
+   [33m[2m✓[22m[39m inventory[2m > [22mlists documents with status, counts and pipeline version [33m612[2mms[22m[39m
+   [33m[2m✓[22m[39m inventory[2m > [22mshows a load failure and recovers on retry [33m309[2mms[22m[39m
+   [33m[2m✓[22m[39m inventory[2m > [22monly shows the tenant of a document to a platform admin [33m483[2mms[22m[39m
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mclears a field error as soon as the user edits it
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mtoggles password visibility accessibly
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2msigns in and goes to the page the user was heading to
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2msigns in and goes to the page the user was heading to
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mnever follows an off-site redirect
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mnever follows an off-site redirect
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mshows a generic message for wrong credentials and clears the password
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mexplains a 403 response
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mexplains a 500 response
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+ [32m✓[39m src/__tests__/AdminUsers.test.js [2m([22m[2m20 tests[22m[2m)[22m[33m 8733[2mms[22m[39m
+   [33m[2m✓[22m[39m listing[2m > [22mloads the first page and renders accounts [33m493[2mms[22m[39m
+   [33m[2m✓[22m[39m listing[2m > [22msearches and filters server-side, restarting from the first page [33m612[2mms[22m[39m
+   [33m[2m✓[22m[39m listing[2m > [22msurfaces a failed load with the server message and retries [33m439[2mms[22m[39m
+   [33m[2m✓[22m[39m listing[2m > [22monly shows the tenant column to a platform admin [33m548[2mms[22m[39m
+   [33m[2m✓[22m[39m what a tenant admin is offered[2m > [22mprotects the signed-in admin from changing their own account [33m361[2mms[22m[39m
+   [33m[2m✓[22m[39m what a tenant admin is offered[2m > [22mhides Add user when no role may be assigned [33m436[2mms[22m[39m
+   [33m[2m✓[22m[39m what a platform admin is offered[2m > [22mcan manage tenant admins but never another platform admin [33m873[2mms[22m[39m
+   [33m[2m✓[22m[39m confirmed actions[2m > [22masks before deactivating and does nothing on cancel [33m693[2mms[22m[39m
+   [33m[2m✓[22m[39m confirmed actions[2m > [22mdeactivates after confirmation, reloads and confirms to the user [33m479[2mms[22m[39m
+   [33m[2m✓[22m[39m confirmed actions[2m > [22mkeeps the dialog open and shows the server refusal [33m438[2mms[22m[39m
+   [33m[2m✓[22m[39m confirmed actions[2m > [22mconfirms a role change naming both roles, and sends only the new role [33m427[2mms[22m[39m
+   [33m[2m✓[22m[39m confirmed actions[2m > [22msigns a user out everywhere only after confirmation [33m533[2mms[22m[39m
+   [33m[2m✓[22m[39m creating a user[2m > [22mdoes not allow submitting an invalid email or short password [33m521[2mms[22m[39m
+   [33m[2m✓[22m[39m creating a user[2m > [22mcreates the account, closes and reloads [33m326[2mms[22m[39m
+   [33m[2m✓[22m[39m creating a user[2m > [22mshows a server refusal (e.g. weak password) without losing the form [33m343[2mms[22m[39m
+   [33m[2m✓[22m[39m creating a user[2m > [22mlets a platform admin place the account in another tenant [33m521[2mms[22m[39m
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mexplains a network failure
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mdisables the form and shows progress while signing in, and ignores a double submit
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2mexplains password recovery honestly instead of linking nowhere
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+[Vue Router warn]: No match found for location with path "/admin/login"
+
+[90mstderr[2m | src/__tests__/AuthPages.test.js[2m > [22m[2mLogin page[2m > [22m[2moffers no single sign-on when none is configured
+[22m[39m[Vue Router warn]: No match found for location with path "/admin/login"
+
+ [32m✓[39m src/__tests__/AdminPages.test.js [2m([22m[2m26 tests[22m[2m)[22m[33m 8564[2mms[22m[39m
+   [33m[2m✓[22m[39m Overview[2m > [22mshows the figures the API returned [33m939[2mms[22m[39m
+   [33m[2m✓[22m[39m Overview[2m > [22mshows dashes, not zeros, for latency that was never measured [33m398[2mms[22m[39m
+   [33m[2m✓[22m[39m Overview[2m > [22mshows the reason when evaluation data is unavailable instead of metrics [33m400[2mms[22m[39m
+   [33m[2m✓[22m[39m Overview[2m > [22mlists recent errors and API traffic for a platform admin [33m353[2mms[22m[39m
+   [33m[2m✓[22m[39m Overview[2m > [22mreloads for a different window [33m702[2mms[22m[39m
+   [33m[2m✓[22m[39m RAG quality & latency[2m > [22mshows a stage latency table with p50/p95/p99 and skips unmeasured stages [33m449[2mms[22m[39m
+   [33m[2m✓[22m[39m RAG quality & latency[2m > [22mexplains that errors and grounding are platform-only for a tenant admin [33m307[2mms[22m[39m
+   [33m[2m✓[22m[39m RAG quality & latency[2m > [22mloads and opens benchmark reports for a platform admin [33m352[2mms[22m[39m
+   [33m[2m✓[22m[39m RAG quality & latency[2m > [22mshows the unavailable reason when no reports exist [33m441[2mms[22m[39m
+   [33m[2m✓[22m[39m Audit log[2m > [22mlists events and pages back with the cursor [33m488[2mms[22m[39m
+   [33m[2m✓[22m[39m Configuration[2m > [22mblocks saving an out-of-range threshold and explains why [33m461[2mms[22m[39m
+   [33m[2m✓[22m[39m Configuration[2m > [22mrequires confirmation before changing the platform gate, then saves [33m385[2mms[22m[39m
+   [33m[2m✓[22m[39m Configuration[2m > [22mshows the server refusal when saving fails [33m367[2mms[22m[39m
+   [33m[2m✓[22m[39m Layout[2m > [22mshows a platform admin configuration and platform telemetry [33m456[2mms[22m[39m
+ [32m✓[39m src/__tests__/AuthPages.test.js [2m([22m[2m22 tests[22m[2m)[22m[33m 13623[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22mshows the welcome copy, both tabs with Log in current, and labelled fields [33m1258[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22mlinks the tabs to the real login and signup URLs [33m926[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22mdoes not call the API for an empty form and explains what is missing [33m868[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22mrejects a malformed email without calling the API [33m653[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22mclears a field error as soon as the user edits it [33m1045[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22mtoggles password visibility accessibly [33m1404[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22msigns in and goes to the page the user was heading to [33m763[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22mnever follows an off-site redirect [33m733[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22mshows a generic message for wrong credentials and clears the password [33m1001[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22mexplains a 500 response [33m745[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22moffers no single sign-on when none is configured [33m440[2mms[22m[39m
+   [33m[2m✓[22m[39m Sign-up page[2m > [22mshows the sign-up copy with the Sign up tab current and a link back to log in [33m314[2mms[22m[39m
+   [33m[2m✓[22m[39m Sign-up page[2m > [22mvalidates the email and password length before calling the API [33m304[2mms[22m[39m
+   [33m[2m✓[22m[39m Sign-up page[2m > [22mcreates the account and goes to the app; the name is optional [33m640[2mms[22m[39m
+   [33m[2m✓[22m[39m Sign-up page[2m > [22msends the full name when given [33m510[2mms[22m[39m
+   [33m[2m✓[22m[39m Sign-up page[2m > [22mshows the server reason when the password is refused [33m502[2mms[22m[39m
+   [33m[2m✓[22m[39m Sign-up page[2m > [22msays so when registration is switched off [33m348[2mms[22m[39m
+ [32m✓[39m src/__tests__/router.test.js [2m([22m[2m37 tests[22m[2m)[22m[33m 33438[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the app[2m > [22msends an anonymous visitor from an app page to the regular sign-in, remembering the destination [33m21455[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the app[2m > [22mdoes not follow an off-site redirect after sign-in [33m384[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the app[2m > [22mshows a not-found page for an unknown URL [33m352[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22msends an anonymous visitor from /admin to the ADMIN sign-in, remembering the destination [33m323[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22msends an anonymous visitor from /admin/config to the ADMIN sign-in, remembering the destination [33m345[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22msends an anonymous visitor from /admin/analytics to the ADMIN sign-in, remembering the destination [33m352[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22msends an anonymous visitor from /admin/documents to the ADMIN sign-in, remembering the destination [33m324[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mkeeps the old address /analytics working by moving it to /admin/analytics [33m301[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22msends an expired session on an admin page to the admin sign-in [33m345[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mtakes an already-signed-in admin straight past the admin sign-in, to where they were going [33m722[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mdoes not bounce an admin to somewhere outside the console, or off-site [33m696[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mkeeps a signed-in NON-admin on the admin sign-in, so they can sign in as an admin [33m308[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mshows a regular user a Forbidden page for /admin, not the page and not a redirect to login [33m324[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mshows a regular user a Forbidden page for /admin/users, not the page and not a redirect to login [33m356[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mshows a regular user a Forbidden page for /admin/documents, not the page and not a redirect to login [33m312[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mshows a regular user a Forbidden page for /admin/rag, not the page and not a redirect to login [33m347[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mshows a regular user a Forbidden page for /admin/audit, not the page and not a redirect to login [33m336[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mshows a regular user a Forbidden page for /admin/analytics, not the page and not a redirect to login [33m305[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mlets a tenant admin into /admin [33m315[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mlets a tenant admin into /admin/users [33m337[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mlets a tenant admin into /admin/documents [33m349[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mlets a tenant admin into /admin/rag [33m355[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mlets a tenant admin into /admin/audit [33m301[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mkeeps platform-only /admin/config away from a tenant admin [33m317[2mms[22m[39m
+   [33m[2m✓[22m[39m direct URL access: the admin console has its own entrance[2m > [22mlets a platform admin into /admin/analytics [33m314[2mms[22m[39m
+ [32m✓[39m src/__tests__/CollectionsVisibility.test.js [2m([22m[2m7 tests[22m[2m)[22m[33m 1725[2mms[22m[39m
+   [33m[2m✓[22m[39m collection visibility in the UI[2m > [22mcreates a private collection unless the user chooses to share it [33m441[2mms[22m[39m
+   [33m[2m✓[22m[39m collection visibility in the UI[2m > [22msends "tenant" when the user picks everyone in the workspace [33m362[2mms[22m[39m
+ [32m✓[39m src/__tests__/routeAccess.test.js [2m([22m[2m10 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/__tests__/adminFormat.test.js [2m([22m[2m18 tests[22m[2m)[22m[90m 49[2mms[22m[39m
+ [32m✓[39m src/__tests__/sessionExpiry.test.js [2m([22m[2m2 tests[22m[2m)[22m[33m 2510[2mms[22m[39m
+   [33m[2m✓[22m[39m session expiry (real router and auth store)[2m > [22msends an app page to the regular sign-in with the destination and the reason [33m1932[2mms[22m[39m
+   [33m[2m✓[22m[39m session expiry (real router and auth store)[2m > [22msends an admin page to the admin sign-in with the reason [33m575[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Unhandled Errors [27m[22m⎯⎯⎯⎯⎯⎯[39m
+[31m[1m
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+[31m⎯⎯⎯⎯[1m[7m Unhandled Rejection [27m[22m⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: offline[39m
+[36m [2m❯[22m src/__tests__/AdminLogin.test.js:[2m202:30[22m[39m
+    [90m200| [39m
+    [90m201| [39m  [34mit[39m([32m'still leaves the console if the server cannot be reached during [39m…
+    [90m202| [39m    logout[33m.[39m[34mmockRejectedValue[39m([35mnew[39m [33mError[39m([32m'offline'[39m))
+    [90m   | [39m                             [31m^[39m
+    [90m203| [39m    [35mconst[39m { w[33m,[39m router } [33m=[39m [35mawait[39m [34mmountConsole[39m()
+    [90m204| [39m    [35mawait[39m w[33m.[39m[35mget[39m([32m'[data-test=sign-out]'[39m)[33m.[39m[34mtrigger[39m([32m'click'[39m)
+[90m [2m❯[22m ../../../../OneDrive%20-%20MKCL/mkcl/rag-platform/frontend/node_modules/@vitest/runner/dist/index.js:[2m146:14[22m[39m
+[90m [2m❯[22m ../../../../OneDrive%20-%20MKCL/mkcl/rag-platform/frontend/node_modules/@vitest/runner/dist/index.js:[2m533:11[22m[39m
+[90m [2m❯[22m runWithTimeout ../../../../OneDrive%20-%20MKCL/mkcl/rag-platform/frontend/node_modules/@vitest/runner/dist/index.js:[2m39:7[22m[39m
+[90m [2m❯[22m runTest ../../../../OneDrive%20-%20MKCL/mkcl/rag-platform/frontend/node_modules/@vitest/runner/dist/index.js:[2m1056:17[22m[39m
+[90m [2m❯[22m runSuite ../../../../OneDrive%20-%20MKCL/mkcl/rag-platform/frontend/node_modules/@vitest/runner/dist/index.js:[2m1205:15[22m[39m
+[90m [2m❯[22m runSuite ../../../../OneDrive%20-%20MKCL/mkcl/rag-platform/frontend/node_modules/@vitest/runner/dist/index.js:[2m1205:15[22m[39m
+[90m [2m❯[22m runFiles ../../../../OneDrive%20-%20MKCL/mkcl/rag-platform/frontend/node_modules/@vitest/runner/dist/index.js:[2m1262:5[22m[39m
+[90m [2m❯[22m startTests ../../../../OneDrive%20-%20MKCL/mkcl/rag-platform/frontend/node_modules/@vitest/runner/dist/index.js:[2m1271:3[22m[39m
+[90m [2m❯[22m ../../../../OneDrive%20-%20MKCL/mkcl/rag-platform/frontend/node_modules/vitest/dist/chunks/runBaseTests.3qpJUEJM.js:[2m126:11[22m[39m
+
+[31mThis error originated in "[1msrc/__tests__/AdminLogin.test.js[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe latest test that might've caused the error is "[1mstill leaves the console if the server cannot be reached during sign-out[22m". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.[39m
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+[2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[32m262 passed[39m[22m[90m (262)[39m
+[2m     Errors [22m [1m[31m1 error[39m[22m
+[2m   Start at [22m 08:22:16
+[2m   Duration [22m 96.14s[2m (transform 29.38s, setup 0ms, collect 152.37s, tests 100.26s, environment 553.48s, prepare 42.08s)[22m
+

@@ -1,0 +1,146 @@
+server up at http://127.0.0.1:53202 (profile=default, data=D:\OneDrive - MKCL\mkcl\rag-platform\backend\data\quality_eval\prod_baseline)
+  uploaded kestrel_refund_policy_v1.docx -> doc_ae35d1ed6e39
+  uploaded kestrel_refund_policy_v2.docx -> doc_9fa012522862
+  uploaded kestrel_pricing_2024.docx -> doc_51e7b9338df2
+  uploaded kestrel_pricing_2023.docx -> doc_1be83a4d49b4
+  uploaded kestrel_security_whitepaper.pdf -> doc_5372bafde927
+  uploaded kestrel_incident_runbook.pdf -> doc_9a0f5e139ac6
+  uploaded kestrel_org_directory.docx -> doc_979dca041753
+  uploaded quillon_stream_datasheet.pdf -> doc_8418759ae891
+  uploaded vessel_batch_datasheet.pdf -> doc_ce08f46bca88
+  uploaded harbor_sync_datasheet.pdf -> doc_3767ca4f05cb
+  uploaded annual_leave_policy.docx -> doc_d3da6cf4db90
+  uploaded data_classification_standard.docx -> doc_8696d0f18f35
+  uploaded egret_mailer_datasheet.pdf -> doc_423bb212bb5d
+  uploaded equipment_return_policy.docx -> doc_099bf7455af4
+  uploaded expense_reimbursement_policy_v1.docx -> doc_c0a54e2f6c79
+  uploaded expense_reimbursement_policy_v2.docx -> doc_3f0e7e03c567
+  uploaded falcon_cache_datasheet.pdf -> doc_990d80fc3442
+  uploaded heron_search_datasheet.pdf -> doc_e10f68dbde7b
+  uploaded ibis_ledger_datasheet.pdf -> doc_f6c7475af243
+  uploaded incident_communication_guidelines.docx -> doc_c6b3d4dc6c0b
+  uploaded kestrel_release_notes_2024.docx -> doc_9a341e03ac29
+  uploaded kite_scheduler_datasheet.pdf -> doc_d4aa42eca231
+  uploaded lark_notebook_datasheet.pdf -> doc_1e7b9b3ae196
+  uploaded legacy_gateway_error_catalog.pdf -> doc_a5c99dd7023b
+  uploaded merlin_auth_datasheet.pdf -> doc_fcdb4ad26a0e
+  uploaded osprey_queue_datasheet.pdf -> doc_11b9baea5511
+  uploaded plover_metrics_datasheet.pdf -> doc_27e5e5cd07db
+  uploaded reseller_credit_policy.docx -> doc_3c0a3d7b0d8b
+  uploaded swift_edge_datasheet.pdf -> doc_ff252ba77edb
+  uploaded tern_vault_datasheet.pdf -> doc_c5b0b5f94fa1
+  uploaded vendor_payment_policy.docx -> doc_f608a6f03889
+  uploaded wren_forms_datasheet.pdf -> doc_bb35fe590be8
+  uploaded 7 Patterns Guide.pdf -> doc_7023e6620fcd
+  uploaded ebook_AI.pdf -> doc_ce703de458f6
+corpus ready: 34 documents in 3 collections
+[  1/86] ok  k-fact-02      13.4s  
+[  2/86] ok  k-fact-03      14.5s  
+[  3/86] ok  k-fact-01      18.0s  
+[  4/86] ok  k-fact-04      12.2s  
+[  5/86] ok  k-fact-05      11.9s  
+[  6/86] ok  k-fact-06      10.5s  
+[  7/86] ok  k-id-01         9.4s  
+[  8/86] ok  k-id-02        10.0s  
+[  9/86] ok  k-id-03        10.5s  
+[ 10/86] ok  k-id-04        10.3s  
+[ 11/86] ok  k-id-05        11.6s  
+[ 12/86] ok  k-id-06         9.8s  
+[ 13/86] ok  k-cmp-01       10.1s  
+[ 14/86] ok  k-cmp-02       12.1s  
+[ 15/86] ok  k-cmp-03       15.1s  
+[ 16/86] ok  k-cmp-04       18.6s  
+[ 17/86] ok  k-cmp-05       14.1s  
+[ 18/86] BAD k-cmp-06       15.5s  
+[ 19/86] ok  k-hop-02       13.8s  
+[ 20/86] ok  k-hop-01       14.5s  
+[ 21/86] ok  k-hop-03       13.1s  
+[ 22/86] ok  k-hop-04       11.8s  
+[ 23/86] ok  k-hop-05       12.7s  
+[ 24/86] ok  k-xdoc-01      12.1s  
+[ 25/86] ok  k-xdoc-02      11.1s  
+[ 26/86] ok  k-xdoc-03      12.0s  
+[ 27/86] ok  k-xdoc-04      11.0s  
+[ 28/86] ok  k-tab-01        8.0s  
+[ 29/86] ok  k-xdoc-05      12.3s  
+[ 30/86] ok  k-tab-02        8.2s  
+[ 31/86] ok  k-tab-03       11.5s  
+[ 32/86] ok  k-tab-04       12.0s  
+[ 33/86] ok  k-tab-05       13.5s  
+[ 34/86] ok  k-tab-07        8.8s  
+[ 35/86] ok  k-tab-06       11.9s  
+[ 36/86] ok  k-tab-08       16.1s  
+[ 37/86] ok  k-tab-10       12.6s  
+[ 38/86] ok  k-tab-09       23.1s  
+[ 39/86] ok  k-proc-01      22.5s  
+[ 40/86] ok  k-proc-02      21.9s  
+[ 41/86] ok  k-proc-03      12.8s  
+[ 42/86] ok  k-con-01       26.9s  
+[ 43/86] ok  k-con-02       25.3s  
+[ 44/86] ok  k-con-03       29.5s  
+[ 45/86] ok  k-con-06       12.1s  
+[ 46/86] ok  k-con-05       17.8s  
+[ 47/86] ok  k-con-04       21.1s  
+[ 48/86] ok  k-ver-01        9.4s  
+[ 49/86] BAD k-ver-03       11.8s  
+[ 50/86] ok  k-ver-02       14.2s  
+[ 51/86] ok  k-ins-01        7.3s  
+[ 52/86] ok  k-ins-02        7.0s  
+[ 53/86] ok  k-ins-03        7.1s  
+[ 54/86] ok  k-ins-04        8.0s  
+[ 55/86] ok  k-ins-06        7.5s  
+[ 56/86] ok  k-ins-07        6.8s  
+[ 57/86] ok  k-ins-05       13.9s  
+[ 58/86] ok  k-ins-08        7.3s  
+[ 59/86] ok  k-ins-10        8.6s  
+[ 60/86] ok  k-ins-09       13.4s  
+[ 61/86] ok  k-gap-01       12.8s  
+[ 62/86] ok  k-gap-02       12.5s  
+[ 63/86] ok  k-gap-03       12.1s  
+[ 64/86] ok  p-fact-01      20.4s  
+[ 65/86] ok  p-fact-02      17.4s  
+[ 66/86] ok  p-fact-03      24.1s  
+[ 67/86] ok  p-fact-04      16.5s  
+[ 68/86] ok  p-tab-01       13.7s  
+[ 69/86] ok  p-cmp-01       29.1s  
+[ 70/86] ok  p-cmp-02       24.4s  
+[ 71/86] ok  p-tab-02       12.9s  
+[ 72/86] ok  p-ins-01        6.9s  
+[ 73/86] ok  p-proc-01      17.8s  
+[ 74/86] ok  p-hop-01       17.4s  
+[ 75/86] ok  p-ins-02        7.2s  
+[ 76/86] ok  s-fact-01      13.1s  
+[ 77/86] ok  s-fact-02      15.2s  
+[ 78/86] ok  s-fact-03      12.9s  
+[ 79/86] ok  s-fact-04      14.3s  
+[ 80/86] ok  s-fact-05      14.0s  
+[ 81/86] ok  s-cmp-01       15.2s  
+[ 82/86] ok  s-proc-01      10.2s  
+[ 83/86] ok  s-tab-01       14.7s  
+[ 84/86] ok  s-cmp-02       24.4s  
+[ 85/86] ok  s-ins-01        6.9s  
+[ 86/86] ok  s-ins-02        8.5s  
+
+wrote D:\OneDrive - MKCL\mkcl\rag-platform\backend\data\benchmarks\production_readiness\rag\prod-baseline-default.json
+  answer accuracy (all)                        0.972
+  answer fact recall                           0.972
+  retrieval recall@K (chunk)                   0.941
+  retrieval fact coverage@K                    0.958
+  retrieval precision@K                        0.303
+  retrieval MRR                                0.947
+  retrieval nDCG@K                             0.921
+  post-rerank fact coverage@K                  1.000
+  context recall (final)                       0.986
+  context precision (final)                    0.834
+  faithfulness (LLM judge)                     0.961
+  answer relevance (LLM judge)                 1.000
+  citation precision                           0.965
+  citation recall                              0.986
+  answers carrying a citation                  0.986
+  invalid citation markers                     0
+  conflict surfaced+flagged                    1.000
+  missing subject acknowledged                 1.000
+  correct abstention (unanswerable)            1.000
+  hallucinated answer (unanswerable)           0.000
+  false abstention (answerable)                0.014
+  must_not_claim violations                    0

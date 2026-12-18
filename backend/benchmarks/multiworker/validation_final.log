@@ -1,0 +1,82 @@
+[PASS] s1 provider budget is shared across workers: {"global_on": {"ok": 18, "of": 18, "mock_max_active": 4, "max_active_by_purpose": {"rerank": 4, "generation": 2, "judge": 2, "followups": 1}, "arrivals": {"rerank": 50, "generation": 18, "judge": 40, "followups": 18}}, "global_off_control": {"ok": 18, "of": 18, "mock_max_active": 10, "max_active_by_purpose": {"rerank": 9, "generation": 4, "followups": 2, "judge": 4}, "arrivals": {"rerank": 50, "generation": 18, "followups": 18, "judge": 49}}}
+[PASS] s2 background work stays under its cross-worker cap: {"judge_max_active": 2, "background_cap": 3, "chats_ok": 18, "ttft_p50": 33669.9, "ttft_p95": 47827.4}
+[PASS] s3 a client disconnect ends the provider-side generation: {"aborted_at_ms": 17604, "generation_arrivals": 1, "generation_hangups_seen_by_provider": 1, "generation_completed_anyway": 0, "provider_active_after": 0}
+[PASS] s4 a hung rerank ends at its deadline and is hung up on: {"chat_ok": true, "seconds": 20.8, "rerank_arrivals": 2, "rerank_hangups_seen_by_provider": 2, "provider_active_after": 0, "degraded": ["vector_timeout", "rerank_timeout"]}
+[PASS] s5 chats survive an unreachable Redis and the degradation is counted: {"chats_ok": 9, "of": 9, "degraded_acquisitions_on_one_worker": 15, "mock_max_active": 12, "bound_without_redis": 12}
+[PASS] s6 a killed worker neither blocks the others nor leaks slots: {"killed_pid": 24464, "ok_during_kill": "12/15", "live_leases_left_in_redis": 0, "after_kill_ok": "8/8", "mock_max_active": 4, "workers_alive_after": 3, "failure_errors": ["ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host", "ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host", "ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host"]}
+[PASS] s7 no duplicated or lost background evaluation: {"chats": 12, "judge_calls_in_traces": 48, "judge_arrivals_at_provider": 48, "followups_arrivals": 12}
+Exception in thread Thread-109 (worker):
+Traceback (most recent call last):
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_transports\default.py", line 72, in map_httpcore_exceptions
+    yield
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_transports\default.py", line 236, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\http11.py", line 136, in handle_request
+    raise exc
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\http11.py", line 217, in _receive_event
+    data = self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_backends\sync.py", line 126, in read
+    with map_exceptions(exc_map):
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1045, in _bootstrap_inner
+    self.run()
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\OneDrive - MKCL\mkcl\rag-platform\backend\scripts\mw_harness.py", line 248, in worker
+    results[i] = fn(i)
+                 ^^^^^
+  File "D:\OneDrive - MKCL\mkcl\rag-platform\backend\scripts\multiworker_check.py", line 254, in one
+    lab = c.get(st.base + "/api/mcp/thresholds/effective", headers=hd).json().get("label")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 1066, in get
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 837, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 926, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 954, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 991, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 1027, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_transports\default.py", line 235, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_transports\default.py", line 89, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout: timed out
+[FAIL] s8: {"error": "TypeError: 'NoneType' object is not subscriptable"}
+
+7/8 scenarios passed

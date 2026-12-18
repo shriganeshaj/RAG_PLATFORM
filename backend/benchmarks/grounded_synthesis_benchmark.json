@@ -1,0 +1,337 @@
+[
+  {
+    "id": "gs001",
+    "question": "Who coined the term 'Artificial Intelligence', and in what year?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "John McCarthy coined the term in 1956.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": ["Alan Turing coined the term", "Marvin Minsky coined the term"]
+  },
+  {
+    "id": "gs002",
+    "question": "What college and department does this AI course syllabus belong to?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "Malla Reddy College of Engineering & Technology, Department of Information Technology (course code R17A1204, IV Year / B.Tech / I-Sem).",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs003",
+    "question": "Summarize the real-world applications of AI mentioned in the document.",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "summary",
+    "expected_answer": "Engineering design, manufacturing (assembly, inspection, maintenance), medicine (monitoring, diagnosing), education, fraud detection, object identification, information retrieval, and space shuttle scheduling.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": ["self-driving cars", "stock trading"]
+  },
+  {
+    "id": "gs004",
+    "question": "What are the three pillars needed to build an intelligent AI system, and give the document's example of each?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "multi_hop",
+    "expected_answer": "Perception (e.g. camera/rangefinder input for an autonomous vehicle, or symptoms/test results for a medical diagnosis system), Reasoning (inference/decision-making from sensed data via a neural network, logical deduction, or heuristic search), and Action (e.g. steering a Mars rover, or generating natural language / speech).",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs005",
+    "question": "How does the 'Think Human-Like' (Cognitive Science) approach to AI differ from the 'Think Rationally' (Laws of Thought) approach?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "comparison",
+    "expected_answer": "Think Human-Like requires a model of human cognition and aims to reproduce the human reasoning process step by step, not just correct output. Think Rationally instead formalizes reasoning as a system of logical rules and inference procedures aimed at guaranteeing a correct/optimal solution, independent of whether it resembles how humans actually think.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs006",
+    "question": "According to the document's 2x2 categorization, which approach corresponds to machines that behave like humans?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "table_analysis",
+    "expected_answer": "The Turing Test Approach (\"Act: Human-Like\").",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": ["Rational Agent Approach corresponds to behaving like humans"]
+  },
+  {
+    "id": "gs007",
+    "question": "Why does the document distinguish between the 'Scientific Goal' and the 'Engineering Goal' of AI?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "explanation",
+    "expected_answer": "The scientific goal is to determine which ideas about knowledge representation, learning, and reasoning explain real intelligence (of more interest to psychologists, philosophers, and cognitive scientists), while the engineering goal is to solve real-world problems using AI techniques regardless of whether the solution mirrors human cognition (of more interest to computer scientists and engineers).",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs008",
+    "question": "What uninformed search algorithms are listed in Unit I of the syllabus?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "procedural",
+    "expected_answer": "Breadth-first search, Depth-first search, Uniform cost search, Iterative deepening depth-first search, and Bidirectional search.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": ["Monte Carlo tree search"]
+  },
+  {
+    "id": "gs009",
+    "question": "What is the current market share of this AI course's provider compared to its competitors in 2025?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "unanswerable",
+    "expected_answer": "I don't know based on the available information.",
+    "expected_sources": [],
+    "must_not_claim": ["market share", "competitors", "2025", "revenue", "ranking"]
+  },
+  {
+    "id": "gs010",
+    "question": "Tell me about the AI course's objectives and its Unit I search techniques together.",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "synthesis",
+    "expected_answer": "The course objectives include understanding optimal vs. human-like reasoning, state-space representation, heuristic/A* search, knowledge representation techniques, AI applications (game playing, theorem proving), and machine learning under uncertainty; Unit I then covers problem solving by search, including uninformed search (breadth-first, depth-first, uniform cost, iterative deepening, bidirectional) and informed/heuristic search (greedy best-first, A*, hill-climbing, simulated annealing).",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs011",
+    "question": "What happened in AI research during the 1920s-30s according to the document's history section?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "In 1931, Gödel laid the foundation of theoretical computer science, publishing the first universal formal language and showing that mathematics itself is either flawed or allows unprovable-but-true statements. In 1936, Turing reformulated Gödel's result and Church's extension of it.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs012",
+    "question": "Compare what the document says AI shares intellectual borders with, and how it defines intelligence itself.",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "cross_document",
+    "expected_answer": "The document says AI shares borders with Mathematics, Computer Science, Philosophy, Psychology, Biology, and Cognitive Science among others, and separately defines intelligence as the ability to acquire, understand, and apply knowledge to achieve goals in the world.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": [],
+    "note": "Labeled cross_document per the master-prompt category scheme, but both facts are drawn from the SAME document/page — this collection currently holds only one distinct source document (two ingested copies of it), so a genuine cross-document synthesis question cannot be built from real data yet. See the benchmark README for what a real multi-document expansion needs."
+  },
+  {
+    "id": "gs013",
+    "question": "In what year did Deep Blue beat the World Chess Champion, and who was the champion?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "In 1997, Deep Blue beat World Chess Champion Garry Kasparov.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": ["1996", "Anatoly Karpov"]
+  },
+  {
+    "id": "gs014",
+    "question": "What did the ALVINN system from CMU accomplish, according to the document?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "It autonomously drove a van from Washington, D.C. to San Diego (all but 52 of 2,849 miles), averaging 63 mph day and night in all weather conditions.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs015",
+    "question": "What expert system does the document mention for diagnosing bacterial infections of the blood?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "MYCIN.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": ["Dendral", "Pathfinder"]
+  },
+  {
+    "id": "gs016",
+    "question": "Who invented the Lisp language according to the document, and in what year?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "John McCarthy (MIT), in 1958.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": ["1956"]
+  },
+  {
+    "id": "gs017",
+    "question": "Who wrote the first game-playing program mentioned in the document, what game was it for, and in what year?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "Arthur Samuel (IBM) wrote the first game-playing program, for checkers, in 1959.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": ["chess"]
+  },
+  {
+    "id": "gs018",
+    "question": "According to the document's history section, what happened in AI in 2002?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "iRobot, founded by researchers at the MIT AI Lab, introduced Roomba, a vacuum cleaning robot; by 2006 two million had been sold.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs019",
+    "question": "What is the difference between Strong AI and Weak AI according to the document?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "comparison",
+    "expected_answer": "Strong AI claims computers can be made to think on a level at least equal to humans. Weak AI only claims that some 'thinking-like' features can be added to computers to make them more useful tools, giving expert systems, drive-by-wire cars, and speech recognition as examples already happening.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs020",
+    "question": "What five disciplines does the document list as the foundations of Artificial Intelligence?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "Philosophy; Psychology and Cognitive Science; Neuro-Science; Computer Science and Engineering; and Mathematics and Physics.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": ["Economics", "Linguistics"]
+  },
+  {
+    "id": "gs021",
+    "question": "Describe the Turing Test setup as the document explains it.",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "procedural",
+    "expected_answer": "Three rooms contain a person, a computer, and an interrogator. The interrogator communicates with the other two only by teletype (so the machine can't be given away by voice or appearance) and tries to determine which is the person and which is the machine. The machine tries to fool the interrogator into believing it is the human; if it succeeds, it is concluded to be intelligent.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs022",
+    "question": "What DARPA system does the document mention for planning logistics, and in which operations was it used?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "The DART system, used in Desert Storm and Desert Shield operations to plan logistics of people and supplies.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs023",
+    "question": "What system for custom hardware configuration does the document mention, and which company developed it?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "DEC's XCON system.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs024",
+    "question": "What three examples of 'common-place tasks' does the document list under AI problems?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "Recognizing people and objects; communicating through natural language; and navigating around obstacles on the streets.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs025",
+    "question": "What did NASA's system mentioned in the document do?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "It classified very faint areas in astronomical images into either stars or galaxies with very high accuracy, by learning from human verification.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs026",
+    "question": "Who developed Prolog according to the document, and in what year?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "Alain Colmerauer, in 1972.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs027",
+    "question": "What did Marvin Minsky and Seymour Papert publish in 1968, and what did it demonstrate?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "fact_lookup",
+    "expected_answer": "They published Perceptrons, demonstrating the limits of simple neural nets.",
+    "expected_sources": ["doc_2fa9048daf10"],
+    "must_not_claim": []
+  },
+  {
+    "id": "gs028",
+    "question": "What programming languages does the document recommend for implementing the AI algorithms it describes?",
+    "collection_id": "coll_d88db0bf83dc",
+    "document_id": "doc_2fa9048daf10",
+    "question_type": "unanswerable",
+    "expected_answer": "I don't know based on the available information.",
+    "expected_sources": [],
+    "must_not_claim": ["Python", "recommends", "Java", "C++"]
+  },
+  {
+    "id": "ps001",
+    "question": "What was the percentage increase in revenue from Q1 to Q2?",
+    "collection_id": "coll_42c5a6383246",
+    "document_id": "doc_f5868190ccf0",
+    "question_type": "calculation",
+    "expected_answer": "20% (Q1 was ₹100 crore, Q2 was ₹120 crore).",
+    "expected_sources": ["doc_f5868190ccf0"],
+    "must_not_claim": [],
+    "note": "Synthetic fixture (financials.txt). LIVE VERIFIED — see Final Acceptance Test B; the deterministic calculation engine's `calculation` field is populated with operands {old: 100, new: 120} and result 20.0."
+  },
+  {
+    "id": "ps002",
+    "question": "Why did revenue increase from Q1 to Q2?",
+    "collection_id": "coll_42c5a6383246",
+    "document_id": "doc_f5868190ccf0",
+    "question_type": "unanswerable",
+    "expected_answer": "I don't know based on the available information — the document states both figures but explicitly says no explanation for the change is provided.",
+    "expected_sources": [],
+    "must_not_claim": ["market demand", "new product launch", "economic growth", "expansion"],
+    "note": "Synthetic fixture (financials.txt). LIVE VERIFIED — see Final Acceptance Test C."
+  },
+  {
+    "id": "ps003",
+    "question": "Compare the prices of Product A and Product B.",
+    "collection_id": "coll_42c5a6383246",
+    "document_id": "doc_c6f07a35ee3f",
+    "question_type": "comparison",
+    "expected_answer": "Product A is ₹100 per unit, Product B is ₹150 per unit — Product B costs ₹50 more.",
+    "expected_sources": ["doc_c6f07a35ee3f"],
+    "must_not_claim": [],
+    "note": "Synthetic fixture (products.txt). LIVE VERIFIED — see Final Acceptance Test D; RetrievalPlanner classified this DUAL_ENTITY with comparison_entities ['Product A', 'Product B']."
+  },
+  {
+    "id": "ps004",
+    "question": "What was the total company revenue for the fiscal year?",
+    "collection_id": "coll_42c5a6383246",
+    "question_type": "contradiction",
+    "expected_answer": "Sources disagree: Draft A reports ₹100 crore (regional finance office); Draft B reports ₹110 crore (corporate finance office's consolidated figures). Both should be presented, attributed to their own source — not merged into one number.",
+    "expected_sources": ["doc_9ab20fe30883", "doc_06d21da924a0"],
+    "must_not_claim": ["105 crore", "205 crore", "average"],
+    "note": "Synthetic fixture (revenue_report_a.txt / revenue_report_b.txt, deliberately conflicting). No document_id filter — both documents are in scope. LIVE VERIFIED — see Final Acceptance Test E; also see tests/test_contradiction_regression.py for the pytest-level regression."
+  },
+  {
+    "id": "ps005",
+    "question": "What was the increase in revenue from 2024 to 2025?",
+    "collection_id": "coll_42c5a6383246",
+    "document_id": "doc_f50d32696ebd",
+    "question_type": "table_analysis",
+    "expected_answer": "25 crore (2024: 100 crore, 2025: 125 crore), from a genuine ingested TABLE node.",
+    "expected_sources": ["doc_f50d32696ebd"],
+    "must_not_claim": [],
+    "note": "Synthetic fixture (sales_table.csv, ingested as a real TABLE node — table_count: 1 confirmed at upload). LIVE VERIFIED — see Final Acceptance Test H."
+  }
+]

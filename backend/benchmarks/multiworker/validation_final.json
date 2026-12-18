@@ -1,0 +1,137 @@
+{
+ "workers": 3,
+ "passed": 7,
+ "total": 8,
+ "results": [
+  {
+   "scenario": "s1 provider budget is shared across workers",
+   "passed": true,
+   "evidence": {
+    "global_on": {
+     "ok": 18,
+     "of": 18,
+     "mock_max_active": 4,
+     "max_active_by_purpose": {
+      "rerank": 4,
+      "generation": 2,
+      "judge": 2,
+      "followups": 1
+     },
+     "arrivals": {
+      "rerank": 50,
+      "generation": 18,
+      "judge": 40,
+      "followups": 18
+     }
+    },
+    "global_off_control": {
+     "ok": 18,
+     "of": 18,
+     "mock_max_active": 10,
+     "max_active_by_purpose": {
+      "rerank": 9,
+      "generation": 4,
+      "followups": 2,
+      "judge": 4
+     },
+     "arrivals": {
+      "rerank": 50,
+      "generation": 18,
+      "followups": 18,
+      "judge": 49
+     }
+    }
+   },
+   "seconds": 124.6
+  },
+  {
+   "scenario": "s2 background work stays under its cross-worker cap",
+   "passed": true,
+   "evidence": {
+    "judge_max_active": 2,
+    "background_cap": 3,
+    "chats_ok": 18,
+    "ttft_p50": 33669.9,
+    "ttft_p95": 47827.4
+   },
+   "seconds": 79.4
+  },
+  {
+   "scenario": "s3 a client disconnect ends the provider-side generation",
+   "passed": true,
+   "evidence": {
+    "aborted_at_ms": 17604,
+    "generation_arrivals": 1,
+    "generation_hangups_seen_by_provider": 1,
+    "generation_completed_anyway": 0,
+    "provider_active_after": 0
+   },
+   "seconds": 43.7
+  },
+  {
+   "scenario": "s4 a hung rerank ends at its deadline and is hung up on",
+   "passed": true,
+   "evidence": {
+    "chat_ok": true,
+    "seconds": 20.8,
+    "rerank_arrivals": 2,
+    "rerank_hangups_seen_by_provider": 2,
+    "provider_active_after": 0,
+    "degraded": [
+     "vector_timeout",
+     "rerank_timeout"
+    ]
+   },
+   "seconds": 49.4
+  },
+  {
+   "scenario": "s5 chats survive an unreachable Redis and the degradation is counted",
+   "passed": true,
+   "evidence": {
+    "chats_ok": 9,
+    "of": 9,
+    "degraded_acquisitions_on_one_worker": 15,
+    "mock_max_active": 12,
+    "bound_without_redis": 12
+   },
+   "seconds": 48.1
+  },
+  {
+   "scenario": "s6 a killed worker neither blocks the others nor leaks slots",
+   "passed": true,
+   "evidence": {
+    "killed_pid": 24464,
+    "ok_during_kill": "12/15",
+    "live_leases_left_in_redis": 0,
+    "after_kill_ok": "8/8",
+    "mock_max_active": 4,
+    "workers_alive_after": 3,
+    "failure_errors": [
+     "ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+     "ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+     "ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host"
+    ]
+   },
+   "seconds": 162.9
+  },
+  {
+   "scenario": "s7 no duplicated or lost background evaluation",
+   "passed": true,
+   "evidence": {
+    "chats": 12,
+    "judge_calls_in_traces": 48,
+    "judge_arrivals_at_provider": 48,
+    "followups_arrivals": 12
+   },
+   "seconds": 87.2
+  },
+  {
+   "scenario": "s8",
+   "passed": false,
+   "evidence": {
+    "error": "TypeError: 'NoneType' object is not subscriptable"
+   },
+   "seconds": 80.5
+  }
+ ]
+}

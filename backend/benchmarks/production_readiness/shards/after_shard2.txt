@@ -1,0 +1,12 @@
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 62%]
+........................................................................ [ 83%]
+........................................................                 [100%]
+============================= slowest 5 durations =============================
+3.23s call     tests/test_production_readiness.py::test_a_super_admin_gets_the_health_detail
+3.00s call     tests/test_vector_partitioning.py::test_migration_copies_without_destroying_the_legacy_index
+2.89s teardown tests/test_production_readiness.py::test_manager_without_a_grant_cannot_read_a_restricted_document
+2.89s setup    tests/test_production_readiness.py::test_a_manager_without_a_grant_gets_a_restricted_traces_text_redacted
+2.80s call     tests/test_production_readiness.py::test_identical_upload_does_not_clone_from_or_reveal_a_hidden_document
+344 passed in 174.72s (0:02:54)

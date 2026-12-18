@@ -1,0 +1,442 @@
+@import './tokens.css';
+
+/* Theme changes are instant by default; a transition here would make every
+   surface, border and text color animate at once, which reads as a glitch. */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.01em;
+}
+
+button {
+  font-family: var(--font-body);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Shared utilities ─────────────────────────────────────────────────────── */
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-faint {
+  color: var(--color-text-faint);
+}
+
+/* ── Panel — glass-like card: soft shadow + border, generous radius ───────── */
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.readout-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+/* ── Status badges — soft pill, color reinforced by label text ────────────── */
+.badge-base {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+.badge-nominal {
+  background: var(--color-allow-dim);
+  color: var(--color-allow);
+  border: 1px solid var(--color-allow-line);
+}
+
+.badge-warning {
+  background: var(--color-warn-dim);
+  color: var(--color-warn);
+  border: 1px solid var(--color-warn-line);
+}
+
+.badge-critical {
+  background: var(--color-block-dim);
+  color: var(--color-block);
+  border: 1px solid var(--color-block-line);
+}
+
+.badge-standby {
+  background: var(--color-surface-raised);
+  color: var(--color-text-faint);
+  border: 1px solid var(--color-border);
+}
+
+.badge-info {
+  background: var(--color-accent-weak);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent-border);
+}
+
+/* ── Progress / fill bar ──────────────────────────────────────────────────── */
+.progress-bar {
+  height: 6px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--gradient-accent);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+.progress-bar-fill.warning { background: var(--color-warn); }
+.progress-bar-fill.critical { background: var(--color-block); }
+
+/* ── Alert banner ─────────────────────────────────────────────────────────── */
+.alert-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--color-block-dim);
+  border: 1px solid var(--color-block-line);
+  border-left: 3px solid var(--color-block);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-block);
+}
+
+/* ── Brand / primary-action gradient surface ─────────────────────────────── */
+.gradient-surface {
+  background: var(--gradient-accent);
+  color: var(--color-accent-contrast);
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE PAGE METRICS
+   Content pages share one container rule (.page: space-7 padding, 1180px max)
+   so they line up with each other. Below tablet width that padding is most of
+   the viewport, so it steps down here — once, centrally, rather than being
+   re-solved in each view.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .page { padding: var(--space-5) var(--space-4) !important; }
+}
+
+@media (max-width: 560px) {
+  .page { padding: var(--space-4) var(--space-3) !important; }
+}
+
+/* Wide content must scroll inside its own box, never widen the page. A table
+   or chart that overflows the body is what breaks a layout on a laptop screen. */
+.table-wrap,
+.data-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   POLISH LAYER
+   Motion, depth and finish applied on top of the token system above. Nothing
+   here introduces a new colour: accent colour comes from the --color-accent /
+   --gradient-accent tokens, which the accent picker (App.vue) can swap at
+   runtime. Every animation is short, and the reduced-motion rule earlier in
+   this file turns them all off for users who ask for that.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@keyframes ui-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ui-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ui-scale-in {
+  from { opacity: 0; transform: scale(0.97) translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ui-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(24px, -18px) scale(1.06); }
+}
+
+@keyframes ui-shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+/* Page entrance — every route remounts its view, so this plays on navigation.
+   Children stagger in behind it. */
+.page {
+  animation: ui-fade-up 0.42s var(--ease-out) both;
+}
+
+.page > .stat-grid > *,
+.page > .panel-grid > *,
+.page > .chart-grid > *,
+.page > .two-col > *,
+.page > .profile-card,
+.page > .section-title {
+  animation: ui-fade-up 0.45s var(--ease-out) both;
+}
+.page > .stat-grid > :nth-child(2),
+.page > .panel-grid > :nth-child(2),
+.page > .chart-grid > :nth-child(2) { animation-delay: 0.05s; }
+.page > .stat-grid > :nth-child(3),
+.page > .panel-grid > :nth-child(3),
+.page > .chart-grid > :nth-child(3) { animation-delay: 0.1s; }
+.page > .stat-grid > :nth-child(4) { animation-delay: 0.15s; }
+.page > .stat-grid > :nth-child(5) { animation-delay: 0.2s; }
+.page > .stat-grid > :nth-child(6) { animation-delay: 0.25s; }
+.page > .stat-grid > :nth-child(7) { animation-delay: 0.3s; }
+.page > .stat-grid > :nth-child(8) { animation-delay: 0.35s; }
+
+/* Cards: lift on hover so interactive surfaces read as interactive. */
+.data-tile,
+.chart-card,
+.profile-card,
+.panel-card,
+.panel {
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+.data-tile:hover,
+.chart-card:hover,
+.panel-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent-border);
+}
+
+/* Stat tiles carry a thin accent rule along the top edge — the brand, in small doses. */
+.data-tile {
+  position: relative;
+  overflow: hidden;
+}
+.data-tile::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--gradient-accent);
+  opacity: 0.85;
+}
+
+/* Buttons: a small press response, and consistent colour transitions. */
+button {
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s,
+              box-shadow 0.15s, filter 0.15s, transform 0.12s var(--ease-out);
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Primary actions get a soft sheen on hover — the brand gradient, brightened. */
+.btn-primary,
+.btn-action-promote,
+.auth-nav-btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after,
+.auth-nav-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.btn-primary:hover:not(:disabled)::after,
+.auth-nav-btn-primary:hover::after {
+  opacity: 1;
+  animation: ui-shimmer 0.9s linear;
+}
+
+/* Tables: quieter headers and a row highlight that tracks the accent colour. */
+.data-table th {
+  background: var(--color-surface-sunken);
+}
+.data-table tr {
+  transition: background-color 0.15s;
+}
+.data-table tbody tr:hover td {
+  background: var(--color-accent-weak);
+}
+
+/* Tags and badges: a little more weight, so status reads at a glance. */
+.badge-base,
+.tag {
+  letter-spacing: 0.02em;
+}
+
+/* Focus: one consistent, accent-coloured ring everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Scrollbars follow the surface, not the OS default grey. */
+* {
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+/* Headings: a little tighter, so titles look designed rather than default. */
+.page-title {
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* ── Panel fit ────────────────────────────────────────────────────────────
+   Grid children may shrink below their content width, and a card stretches to
+   its row so neighbours line up. Without min-width: 0, a wide chart or table
+   pushes its own grid cell wider than the container. */
+.stat-grid,
+.panel-grid,
+.chart-grid,
+.two-col {
+  align-items: stretch;
+}
+.stat-grid > *,
+.panel-grid > *,
+.chart-grid > *,
+.two-col > * {
+  min-width: 0;
+}
+.data-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 92px;
+}
+.chart-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.chart-card > .chart-body {
+  flex: 1;
+  min-height: 0;
+}
+.table-wrap {
+  border-radius: var(--radius-md);
+}
+
+
+/* ── THEMED SCROLLBARS ───────────────────────────────────────────────────────
+   Every scrolling panel (chats, documents, conversation, evidence) gets a thin rounded bar that
+   only shows what is needed: no arrow buttons, a quiet track, a clear thumb on hover. */
+* { scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--color-text-faint); border: 3px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+*::-webkit-scrollbar-corner { background: transparent; }

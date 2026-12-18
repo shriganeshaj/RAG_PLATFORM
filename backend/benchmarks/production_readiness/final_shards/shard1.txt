@@ -1,0 +1,21 @@
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 41%]
+........................................................................ [ 55%]
+........................................................................ [ 69%]
+........................................................................ [ 82%]
+........................................................................ [ 96%]
+.................                                                        [100%]
+============================== warnings summary ===============================
+tests/test_production_hardening.py::test_a_decompression_bomb_png_is_not_decoded
+  C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\PIL\Image.py:3451: DecompressionBombWarning: Image size (169000000 pixels) exceeds limit of 100000000 pixels, could be decompression bomb DOS attack.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations =============================
+2.09s call     tests/test_admin_gate.py::test_regular_admin_cannot_demote_another_admin
+2.06s call     tests/test_admin_gate.py::test_nobody_can_grant_super_admin_through_the_api
+2.04s teardown tests/test_admin_gate.py::test_anonymous_callers_are_refused_admin_endpoints[GET-/api/auth/admin/users]
+1.88s call     tests/test_admin_gate.py::test_regular_admin_can_manage_ordinary_users
+1.83s call     tests/test_admin_gate.py::test_regular_admin_cannot_promote_users_to_admin
+521 passed, 1 warning in 227.86s (0:03:47)

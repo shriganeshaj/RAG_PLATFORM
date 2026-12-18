@@ -1,0 +1,182 @@
+
+== A. authentication and roles / B. tenant isolation / C. trace access (live) ==
+PASS anonymous: /healthz and /readyz are open
+PASS anonymous: /api/health is a bare status
+PASS anonymous: GET /api/collections is refused
+PASS anonymous: GET /api/auth/me is refused
+PASS anonymous: GET /api/traces is refused
+PASS anonymous: GET /api/progress is refused
+PASS anonymous: GET /api/admin/capabilities is refused
+PASS anonymous: GET /api/analytics/overview is refused
+PASS anonymous: GET /api/audit is refused
+PASS anonymous: GET /api/mcp/thresholds is refused
+PASS anonymous: GET /api/metrics/summary is refused
+PASS anonymous: GET /api/entities is refused
+PASS anonymous: POST /api/chat is refused
+PASS anonymous: POST /api/upload is refused
+PASS viewer_a   GET  /api/auth/me -> (200,)
+PASS user_a     GET  /api/auth/me -> (200,)
+PASS manager_a  GET  /api/auth/me -> (200,)
+PASS admin_a    GET  /api/auth/me -> (200,)
+PASS root       GET  /api/auth/me -> (200,)
+PASS viewer_a   GET  /api/collections -> (200,)
+PASS user_a     GET  /api/collections -> (200,)
+PASS manager_a  GET  /api/collections -> (200,)
+PASS admin_a    GET  /api/collections -> (200,)
+PASS root       GET  /api/collections -> (200,)
+PASS manager_a  GET  /api/traces -> (200,)
+PASS admin_a    GET  /api/traces -> (200,)
+PASS root       GET  /api/traces -> (200,)
+PASS viewer_a   GET  /api/traces -> (403,)
+PASS user_a     GET  /api/traces -> (403,)
+PASS manager_a  GET  /api/metrics/summary -> (200,)
+PASS admin_a    GET  /api/metrics/summary -> (200,)
+PASS root       GET  /api/metrics/summary -> (200,)
+PASS viewer_a   GET  /api/metrics/summary -> (403,)
+PASS user_a     GET  /api/metrics/summary -> (403,)
+PASS admin_a    GET  /api/admin/capabilities -> (200,)
+PASS root       GET  /api/admin/capabilities -> (200,)
+PASS manager_a  GET  /api/admin/capabilities -> (403,)
+PASS user_a     GET  /api/admin/capabilities -> (403,)
+PASS viewer_a   GET  /api/admin/capabilities -> (403,)
+PASS admin_a    GET  /api/audit -> (200,)
+PASS root       GET  /api/audit -> (200,)
+PASS manager_a  GET  /api/audit -> (403,)
+PASS user_a     GET  /api/audit -> (403,)
+PASS viewer_a   GET  /api/audit -> (403,)
+PASS admin_a    GET  /api/auth/admin/users -> (200,)
+PASS root       GET  /api/auth/admin/users -> (200,)
+PASS manager_a  GET  /api/auth/admin/users -> (403,)
+PASS user_a     GET  /api/auth/admin/users -> (403,)
+PASS viewer_a   GET  /api/auth/admin/users -> (403,)
+PASS root       GET  /api/analytics/overview -> (200,)
+PASS admin_a    GET  /api/analytics/overview -> (403,)
+PASS manager_a  GET  /api/analytics/overview -> (403,)
+PASS user_a     GET  /api/analytics/overview -> (403,)
+PASS viewer_a   GET  /api/analytics/overview -> (403,)
+PASS root       GET  /api/admin/config -> (200,)
+PASS admin_a    GET  /api/admin/config -> (403,)
+PASS manager_a  GET  /api/admin/config -> (403,)
+PASS user_a     GET  /api/admin/config -> (403,)
+PASS root       PUT  /api/mcp/thresholds -> (200,)
+PASS admin_a    PUT  /api/mcp/thresholds -> (403,)
+PASS manager_a  PUT  /api/mcp/thresholds -> (403,)
+PASS user_a     PUT  /api/mcp/thresholds -> (403,)
+PASS viewer_a   PUT  /api/mcp/thresholds -> (403,)
+PASS user_a     POST /api/collections -> (200,)
+PASS manager_a  POST /api/collections -> (200,)
+PASS admin_a    POST /api/collections -> (200,)
+PASS root       POST /api/collections -> (200,)
+PASS viewer_a   POST /api/collections -> (403,)
+PASS /api/health: a tenant manager gets a bare status
+PASS /api/health: a super_admin gets the platform detail
+PASS user_a: uploads a document to their own collection
+PASS the uploaded document is ingested and ready (real embedding endpoint, TLS verification ON)
+PASS tenant_b user cannot reach tenant A's data: GET /api/collections/<A>
+PASS tenant_b user cannot reach tenant A's data: GET /api/documents
+PASS tenant_b user cannot reach tenant A's data: GET /api/documents/<doc>
+PASS tenant_b user cannot reach tenant A's data: GET /api/documents/<doc>/nodes
+PASS tenant_b user cannot reach tenant A's data: DELETE /api/documents/<doc>
+PASS tenant_b user cannot reach tenant A's data: DELETE /api/collections/<A>
+PASS tenant_b user cannot reach tenant A's data: POST /api/chat
+PASS tenant_b user cannot reach tenant A's data: POST /api/chat/stream
+PASS tenant_b user cannot reach tenant A's data: POST /api/summarize
+PASS tenant_b user cannot reach tenant A's data: GET /api/entities
+PASS tenant_b user cannot reach tenant A's data: GET /api/collections/<A>/grants
+PASS tenant_b user cannot reach tenant A's data: PATCH /api/collections/<A>/visibility
+PASS tenant_b user cannot reach tenant A's data: GET /api/progress/<doc>
+PASS tenant_b user cannot reach tenant A's data: POST /api/evaluate/compare
+PASS tenant_b user cannot upload into tenant A's collection
+PASS tenant_b's collection list does not contain tenant A's
+PASS tenant_b admin cannot list tenant A's users
+PASS tenant_b ADMIN cannot read tenant A's documents either
+PASS user2_a: cannot list documents of user_a's PRIVATE collection
+PASS manager_a: cannot list documents of user_a's PRIVATE collection
+PASS viewer_a: cannot list documents of user_a's PRIVATE collection
+PASS admin_a (tenant admin): can
+PASS user_a: still can
+PASS owner restricts a document to themselves
+PASS manager cannot read the restricted document
+PASS manager cannot LIST its grants
+PASS manager cannot grant THEMSELVES access to it
+PASS ...and still cannot read it afterwards
+PASS manager cannot delete it
+PASS user_a: asks a question (real LLM)
+PASS user_a (plain 'user' role) can read the verdict of their OWN answer
+PASS ...with the answer and the quality-gate decision
+PASS ...but without the prompt / retrieved passages
+PASS a different plain user cannot read that trace
+PASS tenant_b cannot read that trace
+FAIL a manager can read it (operational access) with the spans
+PASS a plain user still cannot LIST traces
+
+== D. oversized request bodies ==
+PASS declared 50 GB anonymous upload: 413 immediately (not 401, nothing read)
+FAIL chunked 40 MB anonymous upload (limit 5): refused 413, cut off mid-stream   [status=400 sent=40MB]
+Traceback (most recent call last):
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_transports\default.py", line 72, in map_httpcore_exceptions
+    yield
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_transports\default.py", line 116, in __iter__
+    for part in self._httpcore_stream:
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\connection_pool.py", line 407, in __iter__
+    raise exc from None
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\connection_pool.py", line 403, in __iter__
+    for part in self._stream:
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\http11.py", line 342, in __iter__
+    raise exc
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\http11.py", line 334, in __iter__
+    for chunk in self._connection._receive_response_body(**kwargs):
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\http11.py", line 203, in _receive_response_body
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\http11.py", line 217, in _receive_event
+    data = self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_backends\sync.py", line 126, in read
+    with map_exceptions(exc_map):
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\OneDrive - MKCL\mkcl\rag-platform\backend\scripts\check_production_readiness.py", line 553, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "D:\OneDrive - MKCL\mkcl\rag-platform\backend\scripts\check_production_readiness.py", line 533, in main
+    part_bodies(work)
+  File "D:\OneDrive - MKCL\mkcl\rag-platform\backend\scripts\check_production_readiness.py", line 361, in part_bodies
+    r = httpx.post(f"{srv.base}/api/auth/login", content=b"{" + b" " * (2 * 1024 * 1024) + b"}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_api.py", line 331, in post
+    return request(
+           ^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_api.py", line 118, in request
+    return client.request(
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 837, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 940, in send
+    raise exc
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 934, in send
+    response.read()
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_models.py", line 815, in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_models.py", line 831, in iter_bytes
+    for raw_bytes in self.iter_raw():
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_models.py", line 885, in iter_raw
+    for raw_stream_bytes in self.stream:
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 127, in __iter__
+    for chunk in self._stream:
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_transports\default.py", line 115, in __iter__
+    with map_httpcore_exceptions():
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_transports\default.py", line 89, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host

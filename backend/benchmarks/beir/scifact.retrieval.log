@@ -1,0 +1,7 @@
+[scifact] 5183 indexed documents, 300 test queries
+  dense (BGE-M3 only)          nDCG@10=0.6476  R@10=0.7934  Hit@10=0.8100  MRR@10=0.6105  p95=2449.9ms
+  sparse (BM25 / FTS5 only)    nDCG@10=0.6493  R@10=0.8006  Hit@10=0.8200  MRR@10=0.6067  p95=121.6ms
+  hybrid RRF                   nDCG@10=0.6835  R@10=0.8519  Hit@10=0.8667  MRR@10=0.6383  p95=352.7ms
+  hybrid weighted              nDCG@10=0.6878  R@10=0.8303  Hit@10=0.8433  MRR@10=0.6533  p95=329.8ms
+
+Wrote D:\OneDrive - MKCL\mkcl\rag-platform\backend\benchmarks\beir\results\scifact-retrieval.json/.md

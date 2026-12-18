@@ -1,0 +1,124 @@
+{
+  "collection": "coll_b41fdf7d552a",
+  "n_questions": 63,
+  "n_chunks": 764,
+  "top_n": 20,
+  "strategies": {
+    "hybrid_rrf": {
+      "errors": 0,
+      "latency_ms": {
+        "p50": 183.9,
+        "p90": 243.8,
+        "p95": 252.9,
+        "max": 3461.4,
+        "mean": 246.4
+      },
+      "at_k": {
+        "1": {
+          "hit_rate": 0.5714,
+          "recall": 0.5317,
+          "precision": 0.5714,
+          "mrr": 0.5714,
+          "ndcg": 0.5714,
+          "map": 0.5714,
+          "fact_coverage": 0.5556
+        },
+        "3": {
+          "hit_rate": 0.7937,
+          "recall": 0.7315,
+          "precision": 0.2857,
+          "mrr": 0.6587,
+          "ndcg": 0.6616,
+          "map": 0.6248,
+          "fact_coverage": 0.7381
+        },
+        "5": {
+          "hit_rate": 0.8571,
+          "recall": 0.7791,
+          "precision": 0.1841,
+          "mrr": 0.6746,
+          "ndcg": 0.6829,
+          "map": 0.636,
+          "fact_coverage": 0.7857
+        },
+        "10": {
+          "hit_rate": 0.9365,
+          "recall": 0.8479,
+          "precision": 0.1032,
+          "mrr": 0.6857,
+          "ndcg": 0.7084,
+          "map": 0.6475,
+          "fact_coverage": 0.8651
+        }
+      },
+      "hit_rate_at_5_by_category": {
+        "comparison": 1.0,
+        "cross_doc": 1.0,
+        "definition": 0.7778,
+        "exact_number": 0.9231,
+        "factual": 0.7143,
+        "multi_hop": 1.0,
+        "procedural": 0.875,
+        "table": 0.75
+      }
+    },
+    "sparse": {
+      "errors": 0,
+      "latency_ms": {
+        "p50": 68.7,
+        "p90": 80.8,
+        "p95": 84.4,
+        "max": 91.2,
+        "mean": 68.3
+      },
+      "at_k": {
+        "1": {
+          "hit_rate": 0.5397,
+          "recall": 0.4735,
+          "precision": 0.5397,
+          "mrr": 0.5397,
+          "ndcg": 0.5397,
+          "map": 0.5397,
+          "fact_coverage": 0.5
+        },
+        "3": {
+          "hit_rate": 0.7619,
+          "recall": 0.6997,
+          "precision": 0.2804,
+          "mrr": 0.6429,
+          "ndcg": 0.6368,
+          "map": 0.6005,
+          "fact_coverage": 0.7063
+        },
+        "5": {
+          "hit_rate": 0.8889,
+          "recall": 0.8108,
+          "precision": 0.1937,
+          "mrr": 0.6722,
+          "ndcg": 0.6836,
+          "map": 0.6257,
+          "fact_coverage": 0.8175
+        },
+        "10": {
+          "hit_rate": 0.9206,
+          "recall": 0.8624,
+          "precision": 0.1063,
+          "mrr": 0.6771,
+          "ndcg": 0.7041,
+          "map": 0.6371,
+          "fact_coverage": 0.881
+        }
+      },
+      "hit_rate_at_5_by_category": {
+        "comparison": 1.0,
+        "cross_doc": 1.0,
+        "definition": 0.7778,
+        "exact_number": 1.0,
+        "factual": 0.7857,
+        "multi_hop": 1.0,
+        "procedural": 0.875,
+        "table": 0.75
+      }
+    }
+  }
+}

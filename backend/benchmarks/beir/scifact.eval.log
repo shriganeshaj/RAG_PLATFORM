@@ -1,0 +1,352 @@
+[scifact] 5183 indexed documents, 300 test queries
+  dense (BGE-M3 only)          nDCG@10=0.4839  R@10=0.5829  Hit@10=0.5967  MRR@10=0.4594  p95=6914.3ms
+  sparse (BM25 / FTS5 only)    nDCG@10=0.6493  R@10=0.8006  Hit@10=0.8200  MRR@10=0.6067  p95=637.5ms
+  hybrid RRF                   nDCG@10=0.6835  R@10=0.8519  Hit@10=0.8667  MRR@10=0.6383  p95=242.2ms
+  hybrid weighted              nDCG@10=0.6877  R@10=0.8303  Hit@10=0.8433  MRR@10=0.6532  p95=226.7ms
+Over token budget (chat): prompt 8096 + max_output 400 + margin 256 = 8752 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 7550 + max_output 400 + margin 256 = 8206 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8907 + max_output 400 + margin 256 = 9563 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8683 + max_output 400 + margin 256 = 9339 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8811 + max_output 400 + margin 256 = 9467 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8656 + max_output 400 + margin 256 = 9312 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8116 + max_output 400 + margin 256 = 8772 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8841 + max_output 400 + margin 256 = 9497 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8618 + max_output 400 + margin 256 = 9274 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8054 + max_output 400 + margin 256 = 8710 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7727 + max_output 400 + margin 256 = 8383 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7576 + max_output 400 + margin 256 = 8232 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7825 + max_output 400 + margin 256 = 8481 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 9297 + max_output 400 + margin 256 = 9953 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8181 + max_output 400 + margin 256 = 8837 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8129 + max_output 400 + margin 256 = 8785 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7867 + max_output 400 + margin 256 = 8523 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8144 + max_output 400 + margin 256 = 8800 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 9110 + max_output 400 + margin 256 = 9766 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 9196 + max_output 400 + margin 256 = 9852 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 9214 + max_output 400 + margin 256 = 9870 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 9514 + max_output 400 + margin 256 = 10170 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8564 + max_output 400 + margin 256 = 9220 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7606 + max_output 400 + margin 256 = 8262 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7603 + max_output 400 + margin 256 = 8259 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 7987 + max_output 400 + margin 256 = 8643 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 10588 + max_output 400 + margin 256 = 11244 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8165 + max_output 400 + margin 256 = 8821 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8832 + max_output 400 + margin 256 = 9488 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 7943 + max_output 400 + margin 256 = 8599 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8449 + max_output 400 + margin 256 = 9105 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 9288 + max_output 400 + margin 256 = 9944 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8019 + max_output 400 + margin 256 = 8675 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 9549 + max_output 400 + margin 256 = 10205 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7785 + max_output 400 + margin 256 = 8441 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7862 + max_output 400 + margin 256 = 8518 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8417 + max_output 400 + margin 256 = 9073 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 9284 + max_output 400 + margin 256 = 9940 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8387 + max_output 400 + margin 256 = 9043 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8991 + max_output 400 + margin 256 = 9647 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7755 + max_output 400 + margin 256 = 8411 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 7616 + max_output 400 + margin 256 = 8272 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8004 + max_output 400 + margin 256 = 8660 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7988 + max_output 400 + margin 256 = 8644 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8619 + max_output 400 + margin 256 = 9275 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7615 + max_output 400 + margin 256 = 8271 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7778 + max_output 400 + margin 256 = 8434 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7717 + max_output 400 + margin 256 = 8373 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8309 + max_output 400 + margin 256 = 8965 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8733 + max_output 400 + margin 256 = 9389 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8404 + max_output 400 + margin 256 = 9060 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8871 + max_output 400 + margin 256 = 9527 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 9251 + max_output 400 + margin 256 = 9907 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8324 + max_output 400 + margin 256 = 8980 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7772 + max_output 400 + margin 256 = 8428 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8814 + max_output 400 + margin 256 = 9470 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8368 + max_output 400 + margin 256 = 9024 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 9076 + max_output 400 + margin 256 = 9732 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 8114 + max_output 400 + margin 256 = 8770 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8283 + max_output 400 + margin 256 = 8939 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 9397 + max_output 400 + margin 256 = 10053 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 7963 + max_output 400 + margin 256 = 8619 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8467 + max_output 400 + margin 256 = 9123 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8383 + max_output 400 + margin 256 = 9039 > window 8192 - warn mode, sending anyway.
+Over token budget (chat): prompt 7581 + max_output 400 + margin 256 = 8237 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8377 + max_output 400 + margin 256 = 9033 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8860 + max_output 400 + margin 256 = 9516 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8827 + max_output 400 + margin 256 = 9483 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 8478 + max_output 400 + margin 256 = 9134 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Over token budget (chat): prompt 7880 + max_output 400 + margin 256 = 8536 > window 8192 - warn mode, sending anyway.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.
+Reranker exceeded 15.0s; keeping retrieval order for this request.

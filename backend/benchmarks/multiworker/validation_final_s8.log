@@ -1,0 +1,78 @@
+Exception in thread Thread-76 (worker):
+Traceback (most recent call last):
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_transports\default.py", line 72, in map_httpcore_exceptions
+    yield
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_transports\default.py", line 236, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\http11.py", line 136, in handle_request
+    raise exc
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_sync\http11.py", line 217, in _receive_event
+    data = self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_backends\sync.py", line 126, in read
+    with map_exceptions(exc_map):
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1045, in _bootstrap_inner
+    self.run()
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\OneDrive - MKCL\mkcl\rag-platform\backend\scripts\mw_harness.py", line 248, in worker
+    results[i] = fn(i)
+                 ^^^^^
+  File "D:\OneDrive - MKCL\mkcl\rag-platform\backend\scripts\multiworker_check.py", line 281, in put
+    return httpx.put(st.base + "/api/mcp/thresholds", json={"context_precision_min": 0.0, "faithfulness_min": 0.6 + i / 100}, headers=hd, timeout=60).status_code
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_api.py", line 376, in put
+    return request(
+           ^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_api.py", line 118, in request
+    return client.request(
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 837, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 926, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 954, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 991, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 1027, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_transports\default.py", line 235, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_transports\default.py", line 89, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout: timed out
+[FAIL] s8 a threshold change reaches every worker; concurrent writers stay consistent: {"with_redis": {"read_latency_s_p50": 2.5, "changes": [{"to": "platform:v1", "stale_seconds_after_write_returned": 0.0, "reads_until_all_current": 24}, {"to": "platform:v2", "stale_seconds_after_write_returned": 0.0, "reads_until_all_current": 24}, {"to": "platform:v3", "stale_seconds_after_write_returned": 0.0, "reads_until_all_current": 24}], "concurrent_put_codes": [200, 200, 200, 200, 200, 200, 200, 200], "versions_after": [11, 10, 9], "active_rows": 1}, "without_redis": {"read_latency_s_p50": 2.7, "changes": [{"to": "platform:v1", "stale_seconds_after_write_returned": 0.0, "reads_until_all_current": 24}, {"to": "platform:v2", "stale_seconds_after_write_returned": 0.0, "reads_until_all_c
+
+0/1 scenarios passed

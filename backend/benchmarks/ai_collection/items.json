@@ -1,0 +1,1532 @@
+[
+ {
+  "id": "rp-01",
+  "category": "factual",
+  "question": "In what two separate places can a RAG pipeline go wrong?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "ragas",
+    "anchor": [
+     "two independent failure surfaces"
+    ],
+    "answer_all": [
+     "retrieval",
+     "generation"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-02",
+  "category": "exact_number",
+  "question": "What default weighting does RAGAS apply when blending factual overlap and semantic similarity in its answer correctness score?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "ragas",
+    "anchor": [
+     "Weights default to 0.75"
+    ],
+    "answer_all": [
+     "0.75",
+     "0.25"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-03",
+  "category": "exact_number",
+  "question": "In the handbook bot project, how large were the chunks and how much did they overlap when splitting the PDFs?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "ragas",
+    "anchor": [
+     "chunk_size=500, chunk_overlap=80"
+    ],
+    "answer_all": [
+     "500",
+     "80"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-04",
+  "category": "exact_number",
+  "question": "What name has the answer_relevancy metric been given in recent RAGAS releases?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "ragas",
+    "anchor": [
+     "renamed Response Relevancy in current Ragas releases"
+    ],
+    "answer": [
+     "Response Relevancy"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-05",
+  "category": "table",
+  "question": "In the before/after comparison of the handbook bot, what faithfulness did the improved retriever reach, compared with the first version?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "ragas",
+    "anchor": [
+     "Faithfulness | 0.93 | 0.94"
+    ],
+    "answer": [
+     "0.94"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-06",
+  "category": "table",
+  "question": "According to the prompting vs RAG vs fine-tuning comparison, which approach is strongest for matching a domain tone or style?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "patterns",
+    "anchor": [
+     "Domain tone / style | Moderate | Weak | Strong"
+    ],
+    "answer": [
+     "Fine-tuning"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-07",
+  "category": "definition",
+  "question": "Which RAGAS measure is considered the one that catches hallucination, and what does it check?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "ragas",
+    "anchor": [
+     "anti-hallucination metric"
+    ],
+    "answer": [
+     "Faithfulness"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-08",
+  "category": "procedural",
+  "question": "How does RAGAS go about producing a synthetic test set from my own documents?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "ragas",
+    "anchor": [
+     "builds a lightweight knowledge graph from your documents"
+    ],
+    "answer": [
+     "knowledge graph"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-09",
+  "category": "factual",
+  "question": "Which of the three observability signals ties retrieval, tool calls and generation of a single request into one timeline?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "patterns",
+    "anchor": [
+     "traces connect every step of one request"
+    ],
+    "answer": [
+     "traces"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-10",
+  "category": "factual",
+  "question": "Why isn't one moderation prompt enough to keep an AI system safe?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "patterns",
+    "anchor": [
+     "can be bypassed by the same injection/jailbreak techniques"
+    ],
+    "answer": [
+     "bypassed",
+     "same injection"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-11",
+  "category": "comparison",
+  "question": "How do exact-match and semantic caching differ in hit rate and risk?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "patterns",
+    "anchor": [
+     "Semantic caching keys on the meaning of the query"
+    ],
+    "answer_all": [
+     "hit rate",
+     "stale"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-12",
+  "category": "comparison",
+  "question": "What separates the judge-LLM family of RAGAS metrics from the computational family in terms of cost and nuance?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "ragas",
+    "anchor": [
+     "Use embeddings, string similarity, or set operations"
+    ],
+    "answer_all": [
+     "cheaper",
+     "nuance"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-13",
+  "category": "factual",
+  "question": "When the handbook bot scored well on faithfulness but poorly on context scores, which component was blamed and what two changes were made to fix it?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "ragas",
+    "anchor": [
+     "points squarely at the retriever, not the generator"
+    ],
+    "answer": [
+     "retriever"
+    ]
+   },
+   {
+    "doc": "ragas",
+    "anchor": [
+     "CohereRerank(model",
+     "top_n=4"
+    ],
+    "answer": [
+     "rerank"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": "multi-fact"
+ },
+ {
+  "id": "rp-14",
+  "category": "factual",
+  "question": "In the guide's examples, what caused the support bot's P95 latency to double, and what finally clears out stale answers for the pricing FAQ bot?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "patterns",
+    "anchor": [
+     "order lookup",
+     "started timing out"
+    ],
+    "answer": [
+     "order lookup"
+    ]
+   },
+   {
+    "doc": "patterns",
+    "anchor": [
+     "TTL-based invalidation clears"
+    ],
+    "answer": [
+     "TTL"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": "multi-fact"
+ },
+ {
+  "id": "rp-15",
+  "category": "factual",
+  "question": "Which metric is recommended for cheap always-on production monitoring, and which one is especially useful for medical, legal or finance content?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "ragas",
+    "anchor": [
+     "fast, low-cost sanity metric to run on every single request"
+    ],
+    "answer": [
+     "Answer Similarity"
+    ]
+   },
+   {
+    "doc": "ragas",
+    "anchor": [
+     "especially useful for fact-dense, entity-heavy domains"
+    ],
+    "answer": [
+     "Entities Recall",
+     "Entity Recall"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": "multi-fact"
+ },
+ {
+  "id": "rp-16",
+  "category": "cross_doc",
+  "question": "Which ranking-oriented retrieval metrics does the 7-patterns guide say to track for RAG, and which RAGAS metric is the anti-hallucination one?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "patterns",
+    "anchor": [
+     "Precision@K / Recall@K / MRR"
+    ],
+    "answer": [
+     "MRR"
+    ]
+   },
+   {
+    "doc": "ragas",
+    "anchor": [
+     "anti-hallucination metric"
+    ],
+    "answer": [
+     "Faithfulness"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-17",
+  "category": "cross_doc",
+  "question": "What bias does the patterns guide warn about in LLM judges, and what does RAGAS advise regarding the judge model when comparing scores?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "patterns",
+    "anchor": [
+     "LLM-as-a-judge bias toward verbose answers"
+    ],
+    "answer": [
+     "verbose"
+    ]
+   },
+   {
+    "doc": "ragas",
+    "anchor": [
+     "Comparing scores across different judge models",
+     "Keep the judge fixed"
+    ],
+    "answer": [
+     "judge fixed"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-18",
+  "category": "unanswerable",
+  "question": "Which open-source license is RAGAS distributed under?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-19",
+  "category": "unanswerable",
+  "question": "What exact cosine similarity cutoff should I set for a semantic cache?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "rp-20",
+  "category": "unanswerable",
+  "question": "How many dollars would it cost to run a full RAGAS evaluation on 500 samples?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-01",
+  "category": "factual",
+  "question": "What was the key factor that let Docker overtake LXC even though Linux already had container functionality?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "easy collaboration and sharing through a registry"
+    ],
+    "answer": [
+     "registry",
+     "registries"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-02",
+  "category": "exact_number",
+  "question": "By what factor did Dr. Patterson say Python is slower than equivalent matrix operations written in C?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "Python is 64,000 times slower than equivalent matrix operations"
+    ],
+    "answer": [
+     "64,000",
+     "64000"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-03",
+  "category": "exact_number",
+  "question": "What grype option makes a CI container scan fail when vulnerabilities of a given severity are found?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "grype --fail-on=high centos:8"
+    ],
+    "answer": [
+     "--fail-on",
+     "fail-on=high"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-04",
+  "category": "exact_number",
+  "question": "For batch ML on Google Compute Engine, how long can preemptible VMs run and how much cost can they save?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "preemptible VMs, available for up to 24 hours"
+    ],
+    "answer_all": [
+     "24 hours",
+     "80%"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-05",
+  "category": "table",
+  "question": "In the LinkedIn job openings chart for Q4 2020, how many Azure-related openings were shown?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "AWS: 83K; Azure: 51K"
+    ],
+    "answer": [
+     "51K"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": "table figure chunk"
+ },
+ {
+  "id": "ml-06",
+  "category": "table",
+  "question": "On the Azure create-compute-cluster screen, what hourly cost is listed for the Standard_D1 virtual machine?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "Standard_D1: 1 Core",
+     "$0.02/hr"
+    ],
+    "answer": [
+     "$0.02",
+     "0.02/hr"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": "table/screenshot chunk"
+ },
+ {
+  "id": "ml-07",
+  "category": "factual",
+  "question": "In the matrix multiply speedup chart, what relative speedup over native Python is reached once SIMD instructions are added?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "Matrix Multiply Speedup Over Native Python",
+     "62806"
+    ],
+    "answer": [
+     "62806",
+     "62,806"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": "figure chunk"
+ },
+ {
+  "id": "ml-08",
+  "category": "definition",
+  "question": "What does data drift mean in the context of monitoring ML models?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "the delta between changes in the data"
+    ],
+    "answer": [
+     "changes in the data",
+     "delta"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-09",
+  "category": "procedural",
+  "question": "If I do not want to enable SSH on a container, how do I get an interactive shell inside one that is already running?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "using the container ID and the exec subcommand"
+    ],
+    "answer": [
+     "exec",
+     "docker exec"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-10",
+  "category": "comparison",
+  "question": "How does the way traffic reaches the new model differ between a canary rollout and a blue-green rollout?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "A blue-green deployment is a strategy",
+     "A canary deployment strategy is a bit more involved"
+    ],
+    "answer": [
+     "progressively",
+     "percentage"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-11",
+  "category": "exact_number",
+  "question": "What exact pylint command does the Makefile's lint target run in the Python scaffolding example?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "pylint --disable=R,C hello.py"
+    ],
+    "answer": [
+     "pylint --disable=R,C",
+     "disable=R,C"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-12",
+  "category": "factual",
+  "question": "Which four areas does the author say should carry equal weight in a successful MLOps effort?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "software engineering, data engineering, modeling, and the business problem"
+    ],
+    "answer_all": [
+     "software engineering",
+     "data engineering",
+     "modeling",
+     "business"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-13",
+  "category": "multi_hop",
+  "question": "Which Python framework does the introductory chapter name as a popular choice for microservices, and which port does the packaged RoBERTa sentiment app listen on?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "One of the most popular Python-based microservice frameworks",
+     "is Flask"
+    ],
+    "answer": [
+     "Flask"
+    ]
+   },
+   {
+    "doc": "mlops",
+    "anchor": [
+     "port=5000, debug=True"
+    ],
+    "answer": [
+     "5000"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-14",
+  "category": "multi_hop",
+  "question": "Which authentication type does Azure Kubernetes Service enable by default, and what is the default value of the role flag when sharing an Azure ML workspace with a service principal?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "AKS has key-based auth enabled by default"
+    ],
+    "answer": [
+     "key-based",
+     "key"
+    ]
+   },
+   {
+    "doc": "mlops",
+    "anchor": [
+     "The default value for the --",
+     "role flag is",
+     "contributor"
+    ],
+    "answer": [
+     "contributor"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-15",
+  "category": "multi_hop",
+  "question": "According to the book, what share of the overall automation effort does AutoML represent, and how many features did Uber keep in its feature store?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "AutoML is 5% of a gigan",
+     "tic process of automation"
+    ],
+    "answer": [
+     "5%"
+    ]
+   },
+   {
+    "doc": "mlops",
+    "anchor": [
+     "Uber explains",
+     "10,000 features in the Feature Store"
+    ],
+    "answer": [
+     "10,000"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-16",
+  "category": "multi_hop",
+  "question": "At what CPU or memory usage does a SageMaker production endpoint auto-scale, and roughly how much does Amazon S3 storage cost per GB?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "mlops",
+    "anchor": [
+     "exceed more than 75% of their total CPU or memory"
+    ],
+    "answer": [
+     "75%"
+    ]
+   },
+   {
+    "doc": "mlops",
+    "anchor": [
+     "pricing of S3 approaches a penny per GB"
+    ],
+    "answer": [
+     "penny"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ml-17",
+  "category": "unanswerable",
+  "question": "How do I set up Prometheus and Grafana dashboards to track my model's inference latency?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [],
+  "note": "Prometheus/Grafana absent from doc"
+ },
+ {
+  "id": "ml-18",
+  "category": "unanswerable",
+  "question": "Which DVC commands should I use to version my training datasets alongside Git?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [],
+  "note": "DVC absent from doc"
+ },
+ {
+  "id": "ml-19",
+  "category": "unanswerable",
+  "question": "How do I deploy a model behind NVIDIA Triton Inference Server with dynamic batching?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [],
+  "note": "Triton absent from doc"
+ },
+ {
+  "id": "ml-20",
+  "category": "unanswerable",
+  "question": "What GDPR requirements apply to storing personal data used for model training?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [],
+  "note": "GDPR absent from doc"
+ },
+ {
+  "id": "ab-01",
+  "category": "exact_number",
+  "question": "How many bytes of KV cache does Llama 3 70B need for each token of context in bf16?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "adv",
+    "anchor": [
+     "2 x 80 x 8 x 128 x 2",
+     "320KB per token"
+    ],
+    "answer": [
+     "327,680",
+     "320KB"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-02",
+  "category": "exact_number",
+  "question": "Under the Chinchilla compute-optimal rule, roughly how many training tokens should you use per model parameter?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "adv",
+    "anchor": [
+     "approximately 20 tokens per parameter",
+     "Llama 3 8B was trained on 15T"
+    ],
+    "answer": [
+     "20 tokens",
+     "20"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-03",
+  "category": "definition",
+  "question": "In LoRA, why is one of the two low-rank matrices set to all zeros at the start of training?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "adv",
+    "anchor": [
+     "B is initialised to zero",
+     "starts from the base model exactly"
+    ],
+    "answer": [
+     "contributes nothing",
+     "base model exactly",
+     "starts from the base model"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-04",
+  "category": "definition",
+  "question": "What property makes Matryoshka embeddings special, and how can you exploit it at search time?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "adv",
+    "anchor": [
+     "first k dimensions of the vector",
+     "loss applied at multiple truncation lengths"
+    ],
+    "answer": [
+     "first k dimensions",
+     "truncat"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-05",
+  "category": "procedural",
+  "question": "What steps would you follow to roll out a re-chunked vector index with zero downtime and an easy rollback?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "adv",
+    "anchor": [
+     "dual-write new documents to both",
+     "flip an alias"
+    ],
+    "answer_all": [
+     "dual-write",
+     "alias"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-06",
+  "category": "procedural",
+  "question": "My RAG system's accuracy has stalled around 70 percent. What should I do first to find out why?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "adv",
+    "anchor": [
+     "Error analysis on 100 failures",
+     "single most valuable hour"
+    ],
+    "answer": [
+     "100 failures",
+     "error analysis"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-07",
+  "category": "factual",
+  "question": "Why can the same prompt produce slightly different outputs on a GPU even with greedy decoding?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "adv",
+    "anchor": [
+     "Floating-point addition is not associative"
+    ],
+    "answer": [
+     "not associative",
+     "batch size"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-08",
+  "category": "exact_number",
+  "question": "By what factor does product quantisation shrink a 1024-dimensional float32 vector in the worked example?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "adv",
+    "anchor": [
+     "A 1024-dim float32",
+     "64x compression"
+    ],
+    "answer": [
+     "64x",
+     "64 bytes"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-09",
+  "category": "factual",
+  "question": "What memory-waste figures are reported for vLLM's block-based KV cache storage?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "basic",
+    "anchor": [
+     "memory waste drops from 60-80%",
+     "under 4%"
+    ],
+    "answer": [
+     "under 4%",
+     "4%"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-10",
+  "category": "definition",
+  "question": "What are the main techniques that make QLoRA memory-efficient?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "basic",
+    "anchor": [
+     "NF4 (4-bit NormalFloat)",
+     "Double quantisation"
+    ],
+    "answer": [
+     "NF4",
+     "double quantisation",
+     "paged optimisers"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-11",
+  "category": "definition",
+  "question": "How does byte pair encoding build its vocabulary?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "basic",
+    "anchor": [
+     "Merge the most frequent pair into a new symbol",
+     "Repeat until you reach the target vocabulary size"
+    ],
+    "answer": [
+     "most frequent pair",
+     "merge"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-12",
+  "category": "comparison",
+  "question": "How do bi-encoders and cross-encoders differ in how they score a query against a document?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "basic",
+    "anchor": [
+     "Bi-encoder: encodes the query and the document separately",
+     "Cross-encoder: concatenates the query and document"
+    ],
+    "answer": [
+     "concatenates the query and document",
+     "separately",
+     "one input"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-13",
+  "category": "procedural",
+  "question": "How should a client handle HTTP 429 rate-limit errors from an LLM API?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "basic",
+    "anchor": [
+     "Retry with exponential backoff AND jitter",
+     "Respect the Retry-After header"
+    ],
+    "answer": [
+     "exponential backoff",
+     "jitter"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "ab-14",
+  "category": "cross_doc",
+  "question": "What kinds of capabilities can an MCP server expose, and who controls each kind?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "basic",
+    "anchor": [
+     "Servers expose three primitive types",
+     "Tools - functions the model can call"
+    ],
+    "answer_all": [
+     "Tools",
+     "Resources",
+     "Prompts"
+    ]
+   },
+   {
+    "doc": "adv",
+    "anchor": [
+     "Primitives: tools (model-controlled actions)",
+     "resources (application-controlled"
+    ],
+    "answer": [
+     "user-controlled",
+     "application-controlled",
+     "model-controlled"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": "basic lists primitives; adv gives who controls each"
+ },
+ {
+  "id": "ab-15",
+  "category": "cross_doc",
+  "question": "Compare the per-token KV cache footprint of Llama 3 8B and Llama 3 70B at 16-bit precision.",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "basic",
+    "anchor": [
+     "131,072 bytes",
+     "128KB per token"
+    ],
+    "answer": [
+     "128KB",
+     "131,072"
+    ]
+   },
+   {
+    "doc": "adv",
+    "anchor": [
+     "2 x 80 x 8 x 128 x 2",
+     "320KB per token"
+    ],
+    "answer": [
+     "320KB",
+     "327,680"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": "8B in basic Q71, 70B in adv Q6"
+ },
+ {
+  "id": "ab-16",
+  "category": "unanswerable",
+  "question": "How does a random forest differ from a single decision tree?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [
+   "bagging",
+   "ensemble of trees"
+  ],
+  "note": "decision tree / random forest absent from both docs"
+ },
+ {
+  "id": "ab-17",
+  "category": "unanswerable",
+  "question": "What is the Falcon model family and which organisation released it?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [
+   "Technology Innovation Institute",
+   "TII"
+  ],
+  "note": "Falcon absent from both docs"
+ },
+ {
+  "id": "ab-18",
+  "category": "unanswerable",
+  "question": "How do you provision GPU clusters for LLM serving using Terraform?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [
+   "terraform apply",
+   "provider block"
+  ],
+  "note": "Terraform / IaC absent from both docs"
+ },
+ {
+  "id": "cs-01",
+  "category": "exact_number",
+  "question": "When fusing several ranked lists with reciprocal rank fusion, what value of the smoothing constant is the standard default?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "coding",
+    "anchor": [
+     "k=60 is the standard default",
+     "RRF needs no score normalisation"
+    ],
+    "answer": [
+     "60"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-02",
+  "category": "factual",
+  "question": "Which standard-library function can I use in Python 3.12 to split an iterable into fixed-size batches instead of writing my own generator?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "coding",
+    "anchor": [
+     "Python 3.12 has itertools.batched"
+    ],
+    "answer": [
+     "itertools.batched",
+     "batched"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-03",
+  "category": "factual",
+  "question": "For fuzzy entity-name matching against a canonical list, which faster C++-backed library does the guide recommend over a hand-written edit-distance function?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "coding",
+    "anchor": [
+     "Use rapidfuzz",
+     "C++ implementation orders of magnitude faster"
+    ],
+    "answer": [
+     "rapidfuzz"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-04",
+  "category": "exact_number",
+  "question": "How many bytes of KV cache does Llama 3 8B need per token according to the worked capacity example?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "coding",
+    "anchor": [
+     "Llama 3 8B: layers=32, kv_heads=8, head_dim=128"
+    ],
+    "answer": [
+     "131072",
+     "128KB"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-05",
+  "category": "factual",
+  "question": "In the scenario about cutting a GenAI bill, what share of total spend did the content-hash check on nightly re-summarisation remove?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "sysdesign",
+    "anchor": [
+     "a content-hash check removed 62% of total spend"
+    ],
+    "answer": [
+     "62%"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-06",
+  "category": "exact_number",
+  "question": "With binary quantisation plus rescoring, how much memory did 30 million vectors take afterwards?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "sysdesign",
+    "anchor": [
+     "30M vectors from ~123GB to ~3.8GB"
+    ],
+    "answer": [
+     "3.8GB"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-07",
+  "category": "definition",
+  "question": "What amount of yearly downtime does a four-nines availability target allow?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "sysdesign",
+    "anchor": [
+     "Four nines means under 53 minutes of downtime per year"
+    ],
+    "answer": [
+     "53 minutes"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-08",
+  "category": "definition",
+  "question": "Which three settings cause most production incidents when running a self-hosted LLM on Kubernetes?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "sysdesign",
+    "anchor": [
+     "The three settings that cause most production incidents",
+     "startup probe threshold, the preStop sleep"
+    ],
+    "answer_all": [
+     "startup probe",
+     "preStop",
+     "autoscaling metric"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-09",
+  "category": "definition",
+  "question": "How can I give each customer their own fine-tuned behaviour without running 50 separate deployments?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "sysdesign",
+    "anchor": [
+     "Per-customer fine-tuned behaviour without 50 deployments",
+     "Multi-LoRA serving"
+    ],
+    "answer": [
+     "Multi-LoRA",
+     "adapters"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-10",
+  "category": "comparison",
+  "question": "How much slower was querying 12 shards compared with routing to 3 in the 100-million-document RAG design, and was the result better or worse?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "sysdesign",
+    "anchor": [
+     "querying 12 shards instead of 3 was 4x slower"
+    ],
+    "answer": [
+     "4x"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-11",
+  "category": "procedural",
+  "question": "How would I build a token-bucket rate limiter that stays atomic across many application instances?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "coding",
+    "anchor": [
+     "atomically across many application instances",
+     "Allow a burst of B requests"
+    ],
+    "answer": [
+     "Lua",
+     "LUA"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-12",
+  "category": "procedural",
+  "question": "How do I make an LLM-as-judge comparison of two answers resistant to position bias?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "coding",
+    "anchor": [
+     "Running both orders and requiring agreement",
+     "single most effective bias control"
+    ],
+    "answer": [
+     "both orders",
+     "swapped",
+     "swap"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-13",
+  "category": "procedural",
+  "question": "What should my RAG system do, step by step, when the vector database goes down?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "sysdesign",
+    "anchor": [
+     "Fall back to a keyword search over a secondary store",
+     "Serve from the retrieval cache for repeated queries"
+    ],
+    "answer": [
+     "keyword search",
+     "retrieval cache"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-14",
+  "category": "cross_doc",
+  "question": "What similarity threshold gave a 0.6% wrong-answer rate in the semantic cache example, and at what fraction of the normal input price are cached prompt prefixes billed?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "coding",
+    "anchor": [
+     "At 0.92 our wrong-answer rate was 4%",
+     "at 0.95 it was 0.6%"
+    ],
+    "answer": [
+     "0.95"
+    ]
+   },
+   {
+    "doc": "sysdesign",
+    "anchor": [
+     "PROMPT CACHING. Stable prefixes at 10% of input price"
+    ],
+    "answer": [
+     "10%"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-15",
+  "category": "cross_doc",
+  "question": "For LLM provider failover with circuit breakers, how granular should each breaker be, and what is the last step of the degradation ladder before an honest failure?",
+  "answerable": true,
+  "facts": [
+   {
+    "doc": "coding",
+    "anchor": [
+     "One breaker per (provider, model)",
+     "A breaker without a fallback just converts slow errors into fast errors"
+    ],
+    "answer": [
+     "provider, model",
+     "(provider, model)"
+    ]
+   },
+   {
+    "doc": "sysdesign",
+    "anchor": [
+     "full -> fallback model -> cached -> retrieval-only -> honest failure"
+    ],
+    "answer": [
+     "retrieval-only",
+     "retrieval only"
+    ]
+   }
+  ],
+  "must_not_claim": [],
+  "note": ""
+ },
+ {
+  "id": "cs-16",
+  "category": "unanswerable",
+  "question": "What is the monthly price of Pinecone's standard plan?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [],
+  "note": "absent: Pinecone not mentioned"
+ },
+ {
+  "id": "cs-17",
+  "category": "unanswerable",
+  "question": "What BLEU score threshold should I use as a release gate for a machine-translation model?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [],
+  "note": "absent: BLEU not mentioned"
+ },
+ {
+  "id": "cs-18",
+  "category": "unanswerable",
+  "question": "How do I tune the alpha parameter for hybrid search in Weaviate?",
+  "answerable": false,
+  "facts": [],
+  "must_not_claim": [],
+  "note": "absent: Weaviate not mentioned"
+ }
+]

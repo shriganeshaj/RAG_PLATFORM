@@ -1,0 +1,59 @@
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 56%]
+........................................................................ [ 71%]
+........................................................................ [ 85%]
+F....................................................................... [ 99%]
+...                                                                      [100%]
+================================== FAILURES ===================================
+_ test_trace_reads_are_confined_to_the_callers_tenant_and_readable_collections _
+
+env = namespace(store=<app.db.metadata_store.MetadataStore object at 0x000002231CF32C10>, vector=<test_tenant_isolation.Part...81388.3212626, last_seen_at=1792381388.3212626), client=<starlette.testclient.TestClient object at 0x000002231152C3D0>)
+
+    def test_trace_reads_are_confined_to_the_callers_tenant_and_readable_collections(env):
+        manager_a = actor(env, "a_manager", "manager")
+        ids = {t["trace_id"] for t in env.client.get("/api/traces", headers=manager_a.headers).json()}
+        # Same tenant, but the private KB's questions and answers are not the
+        # manager's to read.
+        assert ids == {"trace_a"}
+        assert env.client.get("/api/traces/trace_ap", headers=manager_a.headers).status_code == 404
+        assert env.client.get("/api/traces/trace_b", headers=manager_a.headers).status_code == 404
+        assert env.client.get("/api/traces?collection_id=coll_b", headers=manager_a.headers).status_code == 404
+        # A manager knows the private KB exists (they administer the tenant) but may not
+        # read what was asked of it: refused, not merely filtered.
+        assert env.client.get("/api/traces?collection_id=coll_a_priv", headers=manager_a.headers).status_code == 403
+    
+        admin_a = actor(env, "a_admin", "admin")
+        ids = {t["trace_id"] for t in env.client.get("/api/traces", headers=admin_a.headers).json()}
+        assert ids == {"trace_a", "trace_ap"}
+    
+        for who in ("a_user", "a_viewer"):
+            who = actor(env, who, "user" if who == "a_user" else "viewer")
+            assert env.client.get("/api/traces", headers=who.headers).status_code == 403
+>           assert env.client.get("/api/traces/trace_a", headers=who.headers).status_code == 403
+E           AssertionError: assert 404 == 403
+E            +  where 404 = <Response [404 Not Found]>.status_code
+E            +    where <Response [404 Not Found]> = <bound method TestClient.get of <starlette.testclient.TestClient object at 0x000002231152C3D0>>('/api/traces/trace_a', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfNzFmYjg4NGNmYTQ5NDM5NSIsImlhdCI6MTc5MjM...ZlZWY2NzIxMmEzMyIsInNpZCI6IjRiZWFjNzM2ZGM3ODRjY2Q5YTE3N2MyZTYwZTc4YzcwIn0.0HVcl4cleYJEnw18PeoNelTPca2e5wF3A5g-l5engHc'})
+E            +      where <bound method TestClient.get of <starlette.testclient.TestClient object at 0x000002231152C3D0>> = <starlette.testclient.TestClient object at 0x000002231152C3D0>.get
+E            +        where <starlette.testclient.TestClient object at 0x000002231152C3D0> = namespace(store=<app.db.metadata_store.MetadataStore object at 0x000002231CF32C10>, vector=<test_tenant_isolation.Part...81388.3212626, last_seen_at=1792381388.3212626), client=<starlette.testclient.TestClient object at 0x000002231152C3D0>).client
+E            +      and   {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfNzFmYjg4NGNmYTQ5NDM5NSIsImlhdCI6MTc5MjM...ZlZWY2NzIxMmEzMyIsInNpZCI6IjRiZWFjNzM2ZGM3ODRjY2Q5YTE3N2MyZTYwZTc4YzcwIn0.0HVcl4cleYJEnw18PeoNelTPca2e5wF3A5g-l5engHc'} = <test_tenant_isolation.Actor object at 0x000002231B74C110>.headers
+
+tests\test_tenant_isolation.py:580: AssertionError
+----------------------------- Captured log setup ------------------------------
+WARNING  app.core.hardening:hardening.py:185 Insecure setting (acceptable only outside production): RBAC_ENABLED=false: set it to true so the intent is explicit (permissions are enforced whenever authentication is on, but the flag should say so).
+WARNING  app.core.hardening:hardening.py:185 Insecure setting (acceptable only outside production): REGISTRATION_ENABLED=true: anyone who can reach the API can create an account in the default tenant. Set REGISTRATION_ENABLED=false and create accounts as an administrator.
+WARNING  app.main:main.py:309 RBAC_ENABLED=false, but authentication is on, so permissions ARE enforced. Set RBAC_ENABLED=true to make that explicit.
+WARNING  app.main:main.py:288 No super_admin account exists. Create one with: python scripts/provision_admin.py --email you@example.org
+------------------------------ Captured log call ------------------------------
+WARNING  app.auth.authorization:authorization.py:230 Cross-tenant access refused: user tenant=tenant_a, collection coll_b tenant=tenant_b
+WARNING  app.auth.authorization:authorization.py:230 Cross-tenant access refused: user tenant=tenant_a, collection coll_b tenant=tenant_b
+============================= slowest 5 durations =============================
+12.65s call     tests/test_tenant_isolation.py::test_collection_grant_endpoints_are_tenant_and_role_gated
+10.54s call     tests/test_tenant_isolation.py::test_lower_roles_cannot_perform_higher_role_actions
+8.30s setup    tests/test_tenant_isolation.py::test_collection_grant_endpoints_are_tenant_and_role_gated
+8.06s setup    tests/test_tenant_isolation.py::test_cancelling_an_inflight_answer_is_limited_to_the_asker_and_managers
+7.15s call     tests/test_streaming.py::test_stream_endpoint_falls_back_to_linear_when_langgraph_unavailable
+=========================== short test summary info ===========================
+FAILED tests/test_tenant_isolation.py::test_trace_reads_are_confined_to_the_callers_tenant_and_readable_collections
+1 failed, 506 passed in 629.68s (0:10:29)

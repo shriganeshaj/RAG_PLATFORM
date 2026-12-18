@@ -1,0 +1,15 @@
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 56%]
+........................................................................ [ 71%]
+........................................................................ [ 85%]
+........................................................................ [ 99%]
+...                                                                      [100%]
+============================== warnings summary ===============================
+data\quality_eval\ragenv\Lib\site-packages\starlette\formparsers.py:12
+  D:\OneDrive - MKCL\mkcl\rag-platform\backend\data\quality_eval\ragenv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+507 passed, 1 warning in 328.49s (0:05:28)

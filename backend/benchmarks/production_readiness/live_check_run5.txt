@@ -1,0 +1,64 @@
+
+== D. oversized request bodies ==
+FAIL declared 50 GB anonymous upload: 413 immediately (not 401, nothing read)   [413 5.0s]
+PASS chunked 40 MB anonymous upload (limit 5): refused 413, cut off mid-stream
+PASS 2 MB JSON body (limit 1 MB): 413
+PASS a normal small upload is not blocked
+PASS a 6 MB file (limit 5 MB) is refused 413
+PASS a file just UNDER the limit is accepted
+PASS a disallowed file type is refused 415
+FAIL bulk of 4x3 MB (12 MB, bulk limit 8 MB): 413 and nothing saved   [413]
+
+== E. per-user quotas across two worker processes ==
+PASS WITHOUT Redis, two workers admit 10 (twice the limit): the old behaviour, now documented as single-worker only
+FAIL WITH Redis, two workers together admit exactly the limit (5)   [[404, 404, 404, 404, 404, 404, 404, 404, 404, 404]]
+FAIL ...and the rest get 429   [[404, 404, 404, 404, 404, 404, 404, 404, 404, 404]]
+
+== F. a hard kill mid-ingestion does not leave the document 'processing' forever ==
+PASS recovery: upload accepted
+PASS recovery: the document is mid-ingestion when the process is killed
+FAIL recovery: after the restart the document is 'failed' with a reason, not stuck 'processing' (with Redis still holding the old running job record)   [processing / None]
+
+== G. production mode ==
+PASS production + weak JWT secret + open registration: the server REFUSES TO START
+PASS ...and says why
+PASS production: /docs is not served
+PASS production: /redoc is not served
+PASS production: /openapi.json is not served
+PASS production: anonymous is refused
+PASS production: security headers are present
+PASS production: HSTS is sent over HTTPS
+PASS production: a malformed request does not leak a traceback or file paths
+Traceback (most recent call last):
+  File "D:\OneDrive - MKCL\mkcl\rag-platform\backend\scripts\check_production_readiness.py", line 565, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "D:\OneDrive - MKCL\mkcl\rag-platform\backend\scripts\check_production_readiness.py", line 551, in main
+    part_production(work)
+  File "D:\OneDrive - MKCL\mkcl\rag-platform\backend\scripts\check_production_readiness.py", line 521, in part_production
+    mal = a.get("/api/auth/me", headers={"X-Admin-Token": "président"})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 1066, in get
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 824, in request
+    request = self.build_request(
+              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 347, in build_request
+    headers = self._merge_headers(headers)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_client.py", line 410, in _merge_headers
+    merged_headers.update(headers)
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_models.py", line 203, in update
+    headers = Headers(headers)
+              ^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_models.py", line 74, in __init__
+    self._list = [
+                 ^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_models.py", line 78, in <listcomp>
+    normalize_header_value(v, encoding),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shriganeshaj\AppData\Local\Programs\Python\Python311\Lib\site-packages\httpx\_utils.py", line 53, in normalize_header_value
+    return value.encode(encoding or "ascii")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'ascii' codec can't encode character '\xe9' in position 2: ordinal not in range(128)

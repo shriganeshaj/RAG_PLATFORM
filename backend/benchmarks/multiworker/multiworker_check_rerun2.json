@@ -1,0 +1,29 @@
+{
+ "workers": 3,
+ "passed": 1,
+ "total": 2,
+ "results": [
+  {
+   "scenario": "s6 a killed worker neither blocks the others nor leaks slots",
+   "passed": true,
+   "evidence": {
+    "killed_pid": 31652,
+    "ok_during_kill": "15/15",
+    "live_leases_left_in_redis": 0,
+    "after_kill_ok": "8/8",
+    "mock_max_active": 4,
+    "workers_alive_after": 3,
+    "failure_errors": []
+   },
+   "seconds": 164.8
+  },
+  {
+   "scenario": "s8",
+   "passed": false,
+   "evidence": {
+    "error": "AssertionError: [with_redis] PUT to v3: 401 {\"detail\":\"Authentication required.\"}"
+   },
+   "seconds": 39406.4
+  }
+ ]
+}
